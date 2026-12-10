@@ -290,7 +290,7 @@ export default function App() {
         <div className="footer-grid">
           <div><h3>GO <span>TRANSFER</span></h3><p style={{ fontSize: 14, lineHeight: 1.7 }}>The most trusted transfer service in Agadir. Fixed prices, verified drivers, 24/7 WhatsApp support.</p><p>⭐ 4.9/5 - 1,200+ happy travellers</p></div>
           <div><h3>Popular Routes</h3><a href="#">Agadir Airport → Agadir - 200 MAD</a><a href="#">Agadir Airport → Taghazout - 300 MAD</a><a href="#">Agadir Airport → Marrakech - 1200 MAD</a><a href="#">Agadir → Imouzzer - 350 MAD</a></div>
-          <div><h3>Contact</h3><a href={`https://wa.me/${WHATSAPP}`}>💬 WhatsApp: +212 6 00 00 00 00</a><a href="#">📍 Agadir, Morocco</a><a href="#">🕐 Available 24/7</a></div>
+          <div><h3>Contact</h3><a href={`https://wa.me/${WHATSAPP}`}>💬 WhatsApp: +212 6 95205007</a><a href="#">📍 Agadir, Morocco</a><a href="#">🕐 Available 24/7</a></div>
         </div>
         <div className="footer-bottom">© {new Date().getFullYear()} <b style={{ color: "#e0ad59" }}>GO TRANSFER</b> - Made with ❤️ in Agadir • All rights reserved</div>
       </footer>
