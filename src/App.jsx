@@ -2,8 +2,17 @@ import { useState } from "react";
 import traficImg from "./assets/trafic.jpg";
 import { supabase } from "./supabase";
 
-const cities = ["Agadir","Taghazout","Tamraght","Aourir","Imouzzer","Taroudant","Tiznit","Marrakech"];
+// زيد المطار هنا
+const cities = ["Agadir","Agadir Airport","Taghazout","Tamraght","Aourir","Imouzzer","Taroudant","Tiznit","Marrakech","Essaouira"];
+
 const routes = [
+  // الثمن الرسمي ONDA - المطار
+  { from: "Agadir Airport", to: "Agadir", price: 200, time: "25 min", popular: true },
+  { from: "Agadir Airport", to: "Taghazout", price: 300, time: "45 min", popular: true },
+  { from: "Agadir Airport", to: "Tamraght", price: 300, time: "45 min", popular: false },
+  { from: "Agadir Airport", to: "Aourir", price: 250, time: "40 min", popular: false },
+  { from: "Agadir Airport", to: "Marrakech", price: 1200, time: "3h", popular: true },
+  { from: "Agadir Airport", to: "Essaouira", price: 1000, time: "3h", popular: false },
   { from: "Agadir", to: "Taghazout", price: 150, time: "20 min", popular: true },
   { from: "Agadir", to: "Tamraght", price: 120, time: "15 min", popular: true },
   { from: "Agadir", to: "Aourir", price: 100, time: "12 min", popular: false },
@@ -12,7 +21,13 @@ const routes = [
   { from: "Agadir", to: "Tiznit", price: 450, time: "1h 30min", popular: false },
   { from: "Agadir", to: "Marrakech", price: 1200, time: "3h 30min", popular: true },
   { from: "Taghazout", to: "Tamraght", price: 50, time: "8 min", popular: false },
+  // العكس - باش الزبون يقدر يرجع للمطار
+  { from: "Agadir", to: "Agadir Airport", price: 200, time: "25 min", popular: true },
+  { from: "Taghazout", to: "Agadir Airport", price: 300, time: "45 min", popular: false },
+  { from: "Marrakech", to: "Agadir Airport", price: 1200, time: "3h", popular: false },
 ];
+
+// بدل هاد النمرة بالنمرة ديالك الحقيقية
 const WHATSAPP = "212600000000";
 
 const css = `
@@ -20,7 +35,6 @@ const css = `
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Plus Jakarta Sans', Arial, sans-serif; background: #eef0ea; color: #0f2e2b; }
 button, input, select { font: inherit; } button { cursor: pointer; }
-/* HEADER */
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
 .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; color: #0f2e2b; }
 .logo span { color: #d4a017; }
@@ -28,7 +42,6 @@ button, input, select { font: inherit; } button { cursor: pointer; }
 .header-links { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 600; color: #222; }
 .header-links a { color: #222; text-decoration: none; }
 .header-cta { background: #0f2e2b; color: white !important; padding: 10px 18px; border-radius: 30px; }
-/* HERO */
 .hero { margin-top: 64px; background: linear-gradient(120deg, #0a2e2b 0%, #123f3d 45%, #1a5a54 100%); color: white; padding: 55px 6% 80px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center; position: relative; overflow: hidden; }
 .hero::after { content: ""; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(212,160,23,0.35), transparent 70%); top: -150px; right: -100px; }
 .hero-left { position: relative; z-index: 2; }
@@ -50,7 +63,6 @@ button, input, select { font: inherit; } button { cursor: pointer; }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 .float-1 { top: 18px; left: -14px; } .float-2 { bottom: 18px; right: -10px; animation-delay: 1s; }
 .float-1 b, .float-2 b { font-size: 14px; display: block; color: #0f2e2b; } .float-1 small, .float-2 small { color: #555; font-size: 12px; font-weight: 600; }
-/* MAIN */
 .container { width: min(1100px, calc(100% - 32px)); margin: -45px auto 30px; position: relative; z-index: 3; }
 .booking-widget { background: white; border: 2px solid #0f2e2b; border-radius: 22px; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.14); }
 .widget-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -70,7 +82,6 @@ button, input, select { font: inherit; } button { cursor: pointer; }
 .card p { margin: 0; color: #444; font-size: 14px; line-height: 1.6; font-weight: 500; }
 .card-btn { margin-top: 14px; border: 0; padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 14px; }
 .card-btn.gold { background: #e0ad59; color: #1a2e2b; } .card-btn.dark { background: #0f2e2b; color: white; }
-/* SECTIONS */
 .section { width: min(1100px, calc(100% - 32px)); margin: 45px auto; }
 .section h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.5px; color: #0f2e2b; font-weight: 800; }
 .section p.sub { color: #444; margin: 0 0 22px; font-weight: 600; }
@@ -90,7 +101,6 @@ button, input, select { font: inherit; } button { cursor: pointer; }
 .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .testi { background: white; border: 1px solid #d8d8d0; border-radius: 18px; padding: 22px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
 .testi .stars { color: #d4a017; letter-spacing: 2px; } .testi p { color: #333; line-height: 1.7; font-size: 14px; font-weight: 500; } .testi b { font-size: 14px; color: #0f2e2b; } .testi small { color: #666; font-weight: 600; }
-/* FORM - FIXED COLORS */
 .form-card { background: #ffffff; border: 2px solid #0f2e2b; border-radius: 24px; padding: 34px 30px; box-shadow: 0 20px 50px rgba(15,46,43,0.20); max-width: 720px; margin: auto; }
 .form-card h2 { margin: 0; font-size: 26px; color: #0f2e2b; font-weight: 800; } .form-card .description { color: #0f2e2b; margin: 8px 0 0; font-weight: 600; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -120,22 +130,27 @@ export default function App() {
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [booking, setBooking] = useState({ from: "Agadir", to: "Taghazout", date: "", time: "", name: "", phone: "", email: "" });
+  const [booking, setBooking] = useState({ from: "Agadir Airport", to: "Agadir", date: "", time: "", name: "", phone: "", email: "", passengers: "2", bags: "2", flight: "" });
   const [driver, setDriver] = useState({ name: "", phone: "", email: "", license: "", vehicle: "", plate: "" });
-  const [quick, setQuick] = useState("Agadir-Taghazout");
+  const [quick, setQuick] = useState("Agadir Airport-Agadir");
   const selectedRoute = routes.find((r) => r.from === booking.from && r.to === booking.to);
   function updateBooking(e) { const { name, value } = e.target; setBooking((p) => ({ ...p, [name]: value, ...(name === "from" && value === p.to ? { to: p.from } : {}) })); setMessage(""); }
   function updateDriver(e) { const { name, value } = e.target; setDriver((p) => ({ ...p, [name]: value })); setMessage(""); }
   function pickQuick(r) { setQuick(`${r.from}-${r.to}`); setBooking((p) => ({ ...p, from: r.from, to: r.to })); setRole("customer"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
   async function submitBooking(e) {
     e.preventDefault();
     if (!selectedRoute) { setMessage("This route is not available yet."); return; }
     setIsSubmitting(true); setMessage("Submitting...");
     try {
-      const { error } = await supabase.from("transfer_requests").insert({ request_type: "booking", full_name: booking.name, phone: booking.phone, email: booking.email || null, details: { pickup: booking.from, destination: booking.to, travel_date: booking.date, pickup_time: booking.time, price: selectedRoute.price }, status: "pending" });
+      // 1. Save to Supabase = يبان في Admin
+      const { error } = await supabase.from("transfer_requests").insert({ request_type: "booking", full_name: booking.name, phone: booking.phone, email: booking.email || null, details: { pickup: booking.from, destination: booking.to, travel_date: booking.date, pickup_time: booking.time, price: selectedRoute.price, passengers: booking.passengers, bags: booking.bags, flight_number: booking.flight }, status: "pending" });
       if (error) { setMessage("Unable to submit. Please try again."); return; }
-      setMessage("✅ Booking received! We will confirm on WhatsApp in minutes.");
-      setBooking({ from: "Agadir", to: "Taghazout", date: "", time: "", name: "", phone: "", email: "" });
+      // 2. Send to WhatsApp = يوصلك ميساج
+      const text = `🚖 NEW BOOKING - GO TRANSFER%0A%0A👤 Name: ${booking.name}%0A📞 Phone: ${booking.phone}%0A📍 From: ${booking.from}%0A🎯 To: ${booking.to}%0A📅 Date: ${booking.date}%0A🕐 Time: ${booking.time}%0A👥 Passengers: ${booking.passengers}%0A🧳 Bags: ${booking.bags}%0A✈️ Flight: ${booking.flight || "-"}%0A💰 Price: ${selectedRoute.price} MAD (ONDA Official)`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${text}`, "_blank");
+      setMessage("✅ Booking received! Saved in Admin + sent to WhatsApp.");
+      setBooking({ from: "Agadir Airport", to: "Agadir", date: "", time: "", name: "", phone: "", email: "", passengers: "2", bags: "2", flight: "" });
     } catch { setMessage("Connection error."); } finally { setIsSubmitting(false); }
   }
   async function submitDriver(e) {
@@ -155,7 +170,7 @@ export default function App() {
       <a className="wa-float" href={`https://wa.me/${WHATSAPP}?text=Salam GO TRANSFER, bghit nbooki transfer`} target="_blank" rel="noreferrer">💬</a>
       <header className="header">
         <div className="logo">GO <span>TRANSFER</span><small>AGADIR • MOROCCO</small></div>
-        <div className="header-links"><a href="#routes">Popular Routes</a><a href="#why">Why Us</a><a href="#reviews">Reviews</a><a className="header-cta" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">WhatsApp Us →</a></div>
+        <div className="header-links"><a href="#routes">Popular Routes</a><a href="#airport">Airport</a><a href="#why">Why Us</a><a href="#reviews">Reviews</a><a className="header-cta" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">WhatsApp Us →</a></div>
       </header>
 
       {!role && (
@@ -171,7 +186,7 @@ export default function App() {
             <div className="hero-right">
               <div style={{ position: "relative" }}>
                 <div className="hero-img-card"><img src={traficImg} alt="GO TRANSFER Agadir" /></div>
-                <div className="floating-card float-1"><span style={{ fontSize: 26 }}>🚘</span><div><b>Agadir → Taghazout</b><small>20 min • 150 MAD • Fixed</small></div></div>
+                <div className="floating-card float-1"><span style={{ fontSize: 26 }}>✈️</span><div><b>Airport → Agadir</b><small>25 min • 200 MAD • ONDA Official</small></div></div>
                 <div className="floating-card float-2"><span style={{ fontSize: 26 }}>✅</span><div><b>Confirmed in 2 min</b><small>Average response time</small></div></div>
               </div>
             </div>
@@ -179,7 +194,7 @@ export default function App() {
 
           <main className="container">
             <div className="booking-widget">
-              <div className="widget-title"><h2>🚖 Where do you want to go?</h2><span>⚡ Instant Price</span></div>
+              <div className="widget-title"><h2>🚖 Where do you want to go?</h2><span>⚡ Instant Price - ONDA Official</span></div>
               <div className="quick-routes">{routes.filter(r => r.popular).map(r => (<button key={`${r.from}-${r.to}`} className={`quick-chip ${quick === `${r.from}-${r.to}` ? "active" : ""}`} onClick={() => pickQuick(r)}>{r.from} → {r.to} • <small>{r.price} MAD</small></button>))}</div>
               <div className="cards">
                 <div className="card"><div className="card-icon gold">🚘</div><div><h3>I'm a Customer</h3><p>Book your transfer now. Fixed price, verified driver, WhatsApp confirmation.</p><button className="card-btn gold" onClick={() => setRole("customer")}>BOOK A TRANSFER →</button></div></div>
@@ -188,10 +203,16 @@ export default function App() {
             </div>
           </main>
 
+          <section className="section" id="airport">
+            <h2>✈️ Airport Transfer - Official ONDA Price</h2>
+            <p className="sub">Agadir Al Massira Airport (AGA) - Fixed price, meet & greet, no surprises.</p>
+            <div className="popular-grid">{routes.filter(r => r.from === "Agadir Airport").slice(0,4).map(r => (<div key={`${r.from}-${r.to}`} className="pop-card" onClick={() => pickQuick(r)}><img src={traficImg} alt={r.to} /><div className="pop-body"><b>Airport → {r.to}</b><small>⏱️ {r.time} • ONDA Official • Fixed</small><div className="pop-price"><b>{r.price} MAD</b><span>Book →</span></div></div></div>))}</div>
+          </section>
+
           <section className="section" id="routes">
             <h2>🔥 Most Popular Routes</h2>
             <p className="sub">Click any route to book it instantly - price is fixed.</p>
-            <div className="popular-grid">{routes.slice(0,4).map(r => (<div key={`${r.from}-${r.to}`} className="pop-card" onClick={() => pickQuick(r)}><img src={traficImg} alt={r.to} /><div className="pop-body"><b>{r.from} → {r.to}</b><small>⏱️ {r.time} • Comfort car • Air conditioned</small><div className="pop-price"><b>{r.price} MAD</b><span>Book →</span></div></div></div>))}</div>
+            <div className="popular-grid">{routes.filter(r => r.from === "Agadir").slice(0,4).map(r => (<div key={`${r.from}-${r.to}`} className="pop-card" onClick={() => pickQuick(r)}><img src={traficImg} alt={r.to} /><div className="pop-body"><b>{r.from} → {r.to}</b><small>⏱️ {r.time} • Comfort car • Air conditioned</small><div className="pop-price"><b>{r.price} MAD</b><span>Book →</span></div></div></div>))}</div>
           </section>
 
           <section className="section" id="why">
@@ -223,18 +244,21 @@ export default function App() {
             <section className="form-card">
               <button className="secondary" onClick={goHome}>← Back to Home</button>
               <h2>🚘 Book Your Transfer</h2>
-              <p className="description">Fixed price • Confirmation on WhatsApp in minutes</p>
+              <p className="description">Fixed price • ONDA Official • Confirmation on WhatsApp in minutes</p>
               <form onSubmit={submitBooking}>
                 <div className="form-grid">
                   <div className="field"><label>📍 Pickup</label><select name="from" value={booking.from} onChange={updateBooking}>{cities.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
                   <div className="field"><label>🎯 Destination</label><select name="to" value={booking.to} onChange={updateBooking}>{cities.filter(c => c !== booking.from).map(c => <option key={c} value={c}>{c}</option>)}</select></div>
                   <div className="field"><label>📅 Travel Date</label><input type="date" name="date" value={booking.date} onChange={updateBooking} min={new Date().toISOString().split("T")[0]} required /></div>
                   <div className="field"><label>🕐 Pickup Time</label><input type="time" name="time" value={booking.time} onChange={updateBooking} required /></div>
+                  <div className="field"><label>👥 Passengers</label><select name="passengers" value={booking.passengers} onChange={updateBooking}><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7+">7+</option></select></div>
+                  <div className="field"><label>🧳 Bags</label><select name="bags" value={booking.bags} onChange={updateBooking}><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select></div>
+                  <div className="field full"><label>✈️ Flight Number (if Airport)</label><input name="flight" value={booking.flight} onChange={updateBooking} placeholder="Ex: AT 123 - optional" /></div>
                   <div className="field full"><label>👤 Full Name</label><input name="name" value={booking.name} onChange={updateBooking} placeholder="Your full name" required /></div>
                   <div className="field"><label>📞 Phone / WhatsApp</label><input type="tel" name="phone" value={booking.phone} onChange={updateBooking} placeholder="+212" required /></div>
                   <div className="field"><label>✉️ Email</label><input type="email" name="email" value={booking.email} onChange={updateBooking} placeholder="your@email.com" required /></div>
                 </div>
-                <div className="price-box"><strong>Fixed Price • No hidden fees</strong><span className="price">{selectedRoute ? `${selectedRoute.price} MAD` : "Unavailable"}</span></div>
+                <div className="price-box"><strong>Fixed Price • ONDA Official • No hidden fees</strong><span className="price">{selectedRoute ? `${selectedRoute.price} MAD` : "Unavailable"}</span></div>
                 <button className="primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "PLEASE WAIT..." : "REQUEST TRANSFER →"}</button>
               </form>
               {message && <div className="message">{message}</div>}
@@ -265,7 +289,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-grid">
           <div><h3>GO <span>TRANSFER</span></h3><p style={{ fontSize: 14, lineHeight: 1.7 }}>The most trusted transfer service in Agadir. Fixed prices, verified drivers, 24/7 WhatsApp support.</p><p>⭐ 4.9/5 - 1,200+ happy travellers</p></div>
-          <div><h3>Popular Routes</h3><a href="#">Agadir → Taghazout - 150 MAD</a><a href="#">Agadir → Marrakech - 1200 MAD</a><a href="#">Agadir → Airport - 200 MAD</a><a href="#">Agadir → Imouzzer - 350 MAD</a></div>
+          <div><h3>Popular Routes</h3><a href="#">Agadir Airport → Agadir - 200 MAD</a><a href="#">Agadir Airport → Taghazout - 300 MAD</a><a href="#">Agadir Airport → Marrakech - 1200 MAD</a><a href="#">Agadir → Imouzzer - 350 MAD</a></div>
           <div><h3>Contact</h3><a href={`https://wa.me/${WHATSAPP}`}>💬 WhatsApp: +212 6 00 00 00 00</a><a href="#">📍 Agadir, Morocco</a><a href="#">🕐 Available 24/7</a></div>
         </div>
         <div className="footer-bottom">© {new Date().getFullYear()} <b style={{ color: "#e0ad59" }}>GO TRANSFER</b> - Made with ❤️ in Agadir • All rights reserved</div>
