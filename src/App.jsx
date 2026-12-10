@@ -124,8 +124,6 @@ button, input, select { font: inherit; } button { cursor: pointer; }
 .footer h3 { color: white; margin: 0 0 12px; } .footer h3 span { color: #e0ad59; }
 .footer a { color: #d0e0da; text-decoration: none; display: block; margin: 8px 0; font-size: 14px; font-weight: 500; }
 .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 30px; padding-top: 18px; font-size: 13px; color: #d0e0da; }
-.admin-card { background: white; border: 1px solid #ddd; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
-.admin-card b { color: #0f2e2b; }
 @media (max-width: 850px) { .hero { grid-template-columns: 1fr; padding: 40px 5% 60px; } .hero-right { display: none; } .popular-grid { grid-template-columns: 1fr 1fr; } .why-grid { grid-template-columns: 1fr 1fr; } .testi-grid { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } .header-links a { display: none; } .footer-grid { grid-template-columns: 1fr; } .pay-box { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .popular-grid { grid-template-columns: 1fr; } .why-grid { grid-template-columns: 1fr; } }
 `;
@@ -134,24 +132,10 @@ export default function App() {
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [adminBookings, setAdminBookings] = useState([]);
   const [booking, setBooking] = useState({ from: "Agadir Airport", to: "Agadir", date: "", time: "", name: "", phone: "", email: "", passengers: "2", bags: "2", flight: "", payment: "cash" });
   const [driver, setDriver] = useState({ name: "", phone: "", email: "", license: "", vehicle: "", plate: "" });
   const [quick, setQuick] = useState("Agadir Airport-Agadir");
   const selectedRoute = routes.find((r) => r.from === booking.from && r.to === booking.to);
-
-  useEffect(() => {
-    if (window.location.search.includes("admin=go")) {
-      setIsAdmin(true);
-      loadAdmin();
-    }
-  }, []);
-
-  async function loadAdmin() {
-    const { data } = await supabase.from("transfer_requests").select("*").order("created_at", { ascending: false }).limit(100);
-    if (data) setAdminBookings(data);
-  }
 
   function updateBooking(e) { const { name, value } = e.target; setBooking((p) => ({ ...p, [name]: value, ...(name === "from" && value === p.to ? { to: p.from } : {}) })); setMessage(""); }
   function updateDriver(e) { const { name, value } = e.target; setDriver((p) => ({ ...p, [name]: value })); setMessage(""); }
@@ -163,8 +147,8 @@ export default function App() {
     setIsSubmitting(true); setMessage("Submitting...");
     try {
       const paymentLabel = booking.payment === "cash" ? "Cash to driver on arrival" : "Bank Transfer";
-      const { error } = await supabase.from("transfer_requests").insert({ request_type: "booking", full_name: booking.name, phone: booking.phone, email: booking.email || null, details: { pickup: booking.from, destination: booking.to, travel_date: booking.date, pickup_time: booking.time, price: selectedRoute.price, passengers: booking.passengers, bags: booking.bags, flight_number: booking.flight, payment_method: paymentLabel }, status: "pending" });
-      if (error) { setMessage("Unable to submit. Please try again."); return; }
+      const { error } = await supabase.from("customer_bookings").insert({ customer_name: booking.name, phone: booking.phone, email: booking.email || null, pickup: booking.from, destination: booking.to, travel_date: booking.date, pickup_time: booking.time, price: selectedRoute.price, passengers: booking.passengers, bags: booking.bags, flight_number: booking.flight, payment_method: paymentLabel, status: "Pending" });
+      if (error) { setMessage("Unable to submit: " + error.message); return; }
       const text = `🚖 NEW BOOKING - GO TRANSFER%0A%0A👤 Name: ${encodeURIComponent(booking.name)}%0A📞 Phone: ${encodeURIComponent(booking.phone)}%0A📍 From: ${encodeURIComponent(booking.from)}%0A🎯 To: ${encodeURIComponent(booking.to)}%0A📅 Date: ${booking.date}%0A🕐 Time: ${booking.time}%0A👥 Passengers: ${booking.passengers}%0A🧳 Bags: ${booking.bags}%0A✈️ Flight: ${encodeURIComponent(booking.flight || "-")}%0A💰 Price: ${selectedRoute.price} MAD%0A💳 Payment: ${encodeURIComponent(paymentLabel)}`;
       window.open(`https://wa.me/${WHATSAPP}?text=${text}`, "_blank");
       setMessage("✅ Booking received! Saved in Admin + sent to WhatsApp.");
@@ -183,28 +167,6 @@ export default function App() {
   }
   function goHome() { setRole(""); setMessage(""); }
 
-  if (isAdmin) {
-    return (
-      <div>
-        <style>{css}</style>
-        <div className="section">
-          <h2>🔐 Admin - GO TRANSFER</h2>
-          <p className="sub">{adminBookings.length} requests • Only you can see this page</p>
-          <button className="secondary" onClick={loadAdmin}>↻ Refresh</button>
-          {adminBookings.map((b) => (
-            <div key={b.id} className="admin-card">
-              <b>{b.request_type === "driver" ? "🧑‍✈️ Driver" : "🚖 Booking"} - {b.full_name}</b><br/>
-              <span>📞 {b.phone} • ✉️ {b.email || "-"}</span><br/>
-              <span>📍 {b.details?.pickup || b.details?.vehicle_model || "-"} → {b.details?.destination || b.details?.vehicle_plate || "-"}</span><br/>
-              <span>📅 {b.details?.travel_date || "-"} 🕐 {b.details?.pickup_time || "-"} • 💰 {b.details?.price || "-"} MAD • 💳 {b.details?.payment_method || "-"}</span><br/>
-              <a href={`https://wa.me/${b.phone?.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer">💬 WhatsApp Client</a>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div>
       <style>{css}</style>
@@ -213,7 +175,6 @@ export default function App() {
         <div className="logo">GO <span>TRANSFER</span><small>AGADIR • MOROCCO</small></div>
         <div className="header-links"><a href="#routes">Popular Routes</a><a href="#airport">Airport</a><a href="#why">Why Us</a><a href="#reviews">Reviews</a><a className="header-cta" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">WhatsApp Us →</a></div>
       </header>
-
       {!role && (
         <>
           <section className="hero">
@@ -232,7 +193,6 @@ export default function App() {
               </div>
             </div>
           </section>
-
           <main className="container">
             <div className="booking-widget">
               <div className="widget-title"><h2>🚖 Where do you want to go?</h2><span>⚡ Instant Price - ONDA Official</span></div>
@@ -243,19 +203,16 @@ export default function App() {
               </div>
             </div>
           </main>
-
           <section className="section" id="airport">
             <h2>✈️ Airport Transfer - Official ONDA Price</h2>
             <p className="sub">Agadir Al Massira Airport (AGA) - Fixed price, meet & greet, no surprises.</p>
             <div className="popular-grid">{routes.filter(r => r.from === "Agadir Airport").slice(0,4).map(r => (<div key={`${r.from}-${r.to}`} className="pop-card" onClick={() => pickQuick(r)}><img src={traficImg} alt={r.to} /><div className="pop-body"><b>Airport → {r.to}</b><small>⏱️ {r.time} • ONDA Official • Fixed</small><div className="pop-price"><b>{r.price} MAD</b><span>Book →</span></div></div></div>))}</div>
           </section>
-
           <section className="section" id="routes">
             <h2>🔥 Most Popular Routes</h2>
             <p className="sub">Click any route to book it instantly - price is fixed.</p>
             <div className="popular-grid">{routes.filter(r => r.from === "Agadir").slice(0,4).map(r => (<div key={`${r.from}-${r.to}`} className="pop-card" onClick={() => pickQuick(r)}><img src={traficImg} alt={r.to} /><div className="pop-body"><b>{r.from} → {r.to}</b><small>⏱️ {r.time} • Comfort car • Air conditioned</small><div className="pop-price"><b>{r.price} MAD</b><span>Book →</span></div></div></div>))}</div>
           </section>
-
           <section className="section" id="why">
             <h2>💎 Why travellers choose GO TRANSFER</h2>
             <p className="sub">We made transfers simple, safe and transparent.</p>
@@ -266,7 +223,6 @@ export default function App() {
               <div className="why-card"><div className="icon">💬</div><b>WhatsApp Support</b><p>Talk to a real human, in Darija, French or English.</p></div>
             </div>
           </section>
-
           <section className="section" id="reviews">
             <h2>⭐ What our clients say</h2>
             <p className="sub">Real travellers, real trips in Agadir.</p>
@@ -278,7 +234,6 @@ export default function App() {
           </section>
         </>
       )}
-
       {role && (
         <main className="container" style={{ marginTop: 90 }}>
           {role === "customer" && (
@@ -332,7 +287,6 @@ export default function App() {
           )}
         </main>
       )}
-
       <footer className="footer">
         <div className="footer-grid">
           <div><h3>GO <span>TRANSFER</span></h3><p style={{ fontSize: 14, lineHeight: 1.7 }}>The most trusted transfer service in Agadir. Fixed prices, verified drivers, 24/7 WhatsApp support.</p><p>⭐ 4.9/5 - 1,200+ happy travellers</p></div>
