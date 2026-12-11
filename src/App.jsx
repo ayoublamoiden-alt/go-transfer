@@ -19,6 +19,8 @@ const COORDS = {
   "Ouarzazate": [30.9335, -6.937], "Agadir Centre": [30.42, -9.60]
 };
 
+const DEST_EMOJI = { "Agadir": "🏖️", "Marrakech": "🕌", "Casablanca": "🏙️", "Essaouira": "🌊", "Aéroport Agadir": "✈️", "Taghazout": "🏄", "Taroudant": "🏰", "Imsouane": "🏄", "Tiznit": "🏜️", "Ouarzazate": "🎬", "Agadir Centre": "📍" };
+
 function MapView({ pickup, dropoff, mapFull, setMapFull }) {
   const mapRef = useRef(null);
   const mapInstance = useRef(null);
@@ -40,30 +42,11 @@ function MapView({ pickup, dropoff, mapFull, setMapFull }) {
     if (COORDS[pickup] && COORDS[dropoff]) map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [40, 40] });
     setTimeout(() => map.invalidateSize(), 200);
   }, [pickup, dropoff, mapFull]);
-
   return (
-    <div
-      onTouchStart={() => setMapFull(true)}
-      onTouchEnd={() => setMapFull(false)}
-      onMouseDown={() => setMapFull(true)}
-      onMouseUp={() => setMapFull(false)}
-      style={{
-        height: mapFull ? "100vh" : "280px",
-        width: "100%",
-        borderRadius: mapFull ? "0px" : "16px",
-        border: "2px solid #F5E6D0",
-        position: mapFull ? "fixed" : "relative",
-        top: mapFull ? 0 : "auto",
-        left: mapFull ? 0 : "auto",
-        zIndex: mapFull ? 9999 : 1,
-        background: "white",
-        overflow: "hidden",
-        touchAction: "none"
-      }}
-    >
+    <div onTouchStart={() => setMapFull(true)} onTouchEnd={() => setMapFull(false)} onMouseDown={() => setMapFull(true)} onMouseUp={() => setMapFull(false)} style={{ height: mapFull ? "100vh" : "280px", width: "100%", borderRadius: mapFull ? "0px" : "16px", border: "2px solid #F5E6D0", position: mapFull ? "fixed" : "relative", top: mapFull ? 0 : "auto", left: mapFull ? 0 : "auto", zIndex: mapFull ? 9999 : 1, background: "white", overflow: "hidden", touchAction: "none" }}>
       <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
       {mapFull && <div style={{ position: "absolute", top: 12, left: 12, zIndex: 10000, background: "black", color: "white", padding: "8px 12px", borderRadius: 20, fontSize: 13, fontWeight: 800 }}>🗺️ Full Screen - حيد صبعك باش ترجع</div>}
-      {!mapFull && <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", padding: "6px 10px", borderRadius: 12, fontSize: 12, fontWeight: 800, boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>📍 {pickup} → 📍 {dropoff} - بقى ضاغط باش تكبر الخريطة</div>}
+      {!mapFull && <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", padding: "6px 10px", borderRadius: 12, fontSize: 12, fontWeight: 800, boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>📍 {pickup} → 📍 {dropoff} - بقى ضاغط باش تكبر</div>}
     </div>
   );
 }
@@ -86,11 +69,26 @@ export default function App() {
   const [success, setSuccess] = useState(false);
   const [bookings, setBookings] = useState([]);
   const [driverPaid, setDriverPaid] = useState({});
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 2800); return () => clearTimeout(t); }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => setShowSplash(false), 2000);
-    return () => clearTimeout(t);
+    const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
+    window.addEventListener("beforeinstallprompt", handler);
+    window.addEventListener("appinstalled", () => { setIsInstalled(true); setInstallPrompt(null); });
+    if (window.matchMedia("(display-mode: standalone)").matches) setIsInstalled(true);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
+
+  async function handleInstall() {
+    if (!installPrompt) { alert("Pour installer:\n- iPhone: Partager → Ajouter à l'écran d'accueil\n- Android Chrome: Menu ⋮ → Installer l'application"); return; }
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === "accepted") setIsInstalled(true);
+    setInstallPrompt(null);
+  }
 
   async function loadBookings() {
     const { data } = await supabase.from("customer_bookings").select("*").order("created_at", { ascending: false });
@@ -99,9 +97,9 @@ export default function App() {
   useEffect(() => { if (mode === "driver") loadBookings(); }, [mode]);
 
   const T = {
-    fr: { title: "Go Transfer 🚕", subtitle: "Agadir • Marrakech • Aéroport", from: "Départ", to: "Destination", name: "Nom complet", phone: "Téléphone / WhatsApp", date: "Date", time: "Heure", pass: "Passagers", pay: "Paiement", book: "Réserver Maintenant", price: "Prix estimé", success: "✅ Réservation envoyée !", client: "👤 Client", driver: "🚕 Chauffeur", driverTitle: "Commandes en attente", commission: "Commission 15% à payer avant d'accepter", payCommission: "💳 Payer 15% et Accepter", paid: "✅ Payé - Accepté", noOrder: "Aucune commande", menuHome: "🏠 Accueil", menuDriver: "🚕 Mode Chauffeur", menuContact: "📞 Contact", menuClose: "❌ Fermer" },
-    ar: { title: "Go Transfer 🚕", subtitle: "أكادير • مراكش • المطار", from: "منين", to: "فين", name: "السمية الكاملة", phone: "التيليفون / واتساب", date: "التاريخ", time: "الوقت", pass: "عدد الناس", pay: "الخلاص", book: "حجز دابا", price: "الثمن المتوقع", success: "✅ صيفطنا الحجز !", client: "👤 زبون", driver: "🚕 شيفور", driverTitle: "الطلبيات في الانتظار", commission: "خلص 15% قبل ما تقبل", payCommission: "💳 خلص 15% و قبل", paid: "✅ تخلص - مقبول", noOrder: "حتى طلبية ما كاينة", menuHome: "🏠 الرئيسية", menuDriver: "🚕 مود الشيفور", menuContact: "📞 تواصل", menuClose: "❌ سد" },
-    en: { title: "Go Transfer 🚕", subtitle: "Agadir • Marrakech • Airport", from: "Pickup", to: "Dropoff", name: "Full name", phone: "Phone / WhatsApp", date: "Date", time: "Time", pass: "Passengers", pay: "Payment", book: "Book Now", price: "Estimated Price", success: "✅ Booking sent !", client: "👤 Client", driver: "🚕 Driver", driverTitle: "Pending Orders", commission: "Pay 15% commission before accepting", payCommission: "💳 Pay 15% & Accept", paid: "✅ Paid - Accepted", noOrder: "No orders", menuHome: "🏠 Home", menuDriver: "🚕 Driver Mode", menuContact: "📞 Contact", menuClose: "❌ Close" }
+    fr: { title: "Go Transfer 🚕", subtitle: "Agadir • Marrakech • Aéroport", from: "Départ", to: "Destination", name: "Nom complet", phone: "Téléphone / WhatsApp", date: "Date", time: "Heure", pass: "Passagers", pay: "Paiement", book: "Réserver Maintenant", price: "Prix estimé", success: "✅ Réservation envoyée !", client: "👤 Client", driver: "🚕 Chauffeur", driverTitle: "Commandes en attente", commission: "Commission 15% à payer avant d'accepter", payCommission: "💳 Payer 15% et Accepter", paid: "✅ Payé - Accepté", noOrder: "Aucune commande", install: "📲 Installer l'App", installed: "✅ App Installée", destTitle: "🌍 Nos Destinations", menuHome: "🏠 Accueil", menuDriver: "🚕 Mode Chauffeur", menuInstall: "📲 Installer l'App", menuContact: "📞 Contact", menuClose: "❌ Fermer" },
+    ar: { title: "Go Transfer 🚕", subtitle: "أكادير • مراكش • المطار", from: "منين", to: "فين", name: "السمية الكاملة", phone: "التيليفون / واتساب", date: "التاريخ", time: "الوقت", pass: "عدد الناس", pay: "الخلاص", book: "حجز دابا", price: "الثمن المتوقع", success: "✅ صيفطنا الحجز !", client: "👤 زبون", driver: "🚕 شيفور", driverTitle: "الطلبيات في الانتظار", commission: "خلص 15% قبل ما تقبل", payCommission: "💳 خلص 15% و قبل", paid: "✅ تخلص - مقبول", noOrder: "حتى طلبية ما كاينة", install: "📲 نزل التطبيق", installed: "✅ التطبيق منصب", destTitle: "🌍 الوجهات ديالنا", menuHome: "🏠 الرئيسية", menuDriver: "🚕 مود الشيفور", menuInstall: "📲 نزل التطبيق", menuContact: "📞 تواصل", menuClose: "❌ سد" },
+    en: { title: "Go Transfer 🚕", subtitle: "Agadir • Marrakech • Airport", from: "Pickup", to: "Dropoff", name: "Full name", phone: "Phone / WhatsApp", date: "Date", time: "Time", pass: "Passengers", pay: "Payment", book: "Book Now", price: "Estimated Price", success: "✅ Booking sent !", client: "👤 Client", driver: "🚕 Driver", driverTitle: "Pending Orders", commission: "Pay 15% commission before accepting", payCommission: "💳 Pay 15% & Accept", paid: "✅ Paid - Accepted", noOrder: "No orders", install: "📲 Install App", installed: "✅ App Installed", destTitle: "🌍 Our Destinations", menuHome: "🏠 Home", menuDriver: "🚕 Driver Mode", menuInstall: "📲 Install App", menuContact: "📞 Contact", menuClose: "❌ Close" }
   }[lang];
 
   const PRICES = { "Agadir-Marrakech": 650, "Marrakech-Agadir": 650, "Agadir-Aéroport Agadir": 150, "Aéroport Agadir-Agadir": 150, "Agadir-Taghazout": 200, "Taghazout-Agadir": 200, "Agadir-Essaouira": 550, "Essaouira-Agadir": 550, "Agadir-Casablanca": 900, "Casablanca-Agadir": 900 };
@@ -132,11 +130,19 @@ export default function App() {
 
   if (showSplash) {
     return (
-      <div style={{ height: "100vh", background: GRAD, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "white", fontFamily: "system-ui" }}>
-        <div style={{ fontSize: 60 }}>🚕</div>
-        <div style={{ fontSize: 34, fontWeight: 900, marginTop: 10 }}>Go Transfer</div>
-        <div style={{ fontSize: 14, opacity: 0.9 }}>Agadir • Marrakech • Aéroport</div>
-        <div style={{ marginTop: 20, fontSize: 13 }}>⏳ Loading...</div>
+      <div style={{ height: "100vh", background: "#FFF8EC", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "system-ui", overflow: "hidden", position: "relative" }}>
+        <style>{`@keyframes drawG { 0% { transform: scale(0.7) rotate(-10deg); opacity: 0; } 50% { transform: scale(1.05) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } } @keyframes fadeUp { 0% { transform: translateY(15px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } } @keyframes wave { 0% { transform: translateX(-20px); opacity: 0.3; } 50% { transform: translateX(20px); opacity: 0.8; } 100% { transform: translateX(-20px); opacity: 0.3; } } @keyframes pulsePin { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }`}</style>
+        <div style={{ position: "absolute", top: "20%", left: "-20%", width: "140%", height: 120, background: "linear-gradient(90deg, rgba(0,194,168,0.18), rgba(255,107,53,0.18))", borderRadius: "50%", filter: "blur(10px)", animation: "wave 2.5s ease-in-out infinite" }} />
+        <div style={{ animation: "drawG 1.2s ease forwards", position: "relative", textAlign: "center" }}>
+          <div style={{ fontSize: 150, fontWeight: 900, lineHeight: 1, background: "linear-gradient(180deg,#FF6B35 0%, #FFB627 35%, #00C2A8 70%, #0A0F1E 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 10px 20px rgba(255,107,53,0.3))" }}>G</div>
+          <div style={{ position: "absolute", right: 10, bottom: 18, fontSize: 28, animation: "pulsePin 1s ease-in-out infinite" }}>📍</div>
+        </div>
+        <div style={{ animation: "fadeUp 0.8s 0.6s both", textAlign: "center", marginTop: 5 }}>
+          <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 2, color: DARK }}>GO TRANSFER</div>
+          <div style={{ fontSize: 11, letterSpacing: 4, color: "#888", marginTop: 4 }}>— TOURIST TRANSPORT —</div>
+          <div style={{ marginTop: 14, fontSize: 13, color: "#888" }}>Agadir • Marrakech • Aéroport</div>
+        </div>
+        <div style={{ position: "absolute", bottom: 30, display: "flex", gap: 6 }}><div style={{ width: 30, height: 5, borderRadius: 10, background: GOLD }} /><div style={{ width: 12, height: 5, borderRadius: 10, background: "#FFD88A" }} /><div style={{ width: 12, height: 5, borderRadius: 10, background: TEAL }} /></div>
       </div>
     );
   }
@@ -155,22 +161,25 @@ export default function App() {
           <button onClick={() => setMode("client")} style={{ flex: 1, padding: 11, borderRadius: 10, border: 0, background: mode === "client" ? "white" : "transparent", color: mode === "client" ? DARK : "white", fontWeight: 900, cursor: "pointer" }}>{T.client}</button>
           <button onClick={() => setMode("driver")} style={{ flex: 1, padding: 11, borderRadius: 10, border: 0, background: mode === "driver" ? "white" : "transparent", color: mode === "driver" ? DARK : "white", fontWeight: 900, cursor: "pointer" }}>{T.driver}</button>
         </div>
+        {!isInstalled && <button onClick={handleInstall} style={{ width: "100%", maxWidth: 900, margin: "12px auto 0", display: "block", background: "white", color: DARK, padding: 12, border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer" }}>{T.install}</button>}
+        {isInstalled && <div style={{ textAlign: "center", marginTop: 10, fontWeight: 800, fontSize: 13 }}>{T.installed}</div>}
       </div>
-
       {menuOpen && (
         <div style={{ background: "white", margin: "12px 16px", borderRadius: 16, padding: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.1)", display: "flex", flexDirection: "column", gap: 8, maxWidth: 900 }}>
           <button onClick={() => { setMode("client"); setMenuOpen(false); }} style={{ padding: 12, borderRadius: 10, border: 0, background: "#FFF4E6", fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{T.menuHome}</button>
           <button onClick={() => { setMode("driver"); setMenuOpen(false); }} style={{ padding: 12, borderRadius: 10, border: 0, background: "#E6F7F3", fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{T.menuDriver}</button>
+          <button onClick={() => { handleInstall(); setMenuOpen(false); }} style={{ padding: 12, borderRadius: 10, border: 0, background: DARK, color: "white", fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{T.menuInstall}</button>
           <button onClick={() => setMenuOpen(false)} style={{ padding: 12, borderRadius: 10, border: 0, background: "#F5F5F5", fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{T.menuContact}</button>
           <button onClick={() => setMenuOpen(false)} style={{ padding: 12, borderRadius: 10, border: 0, background: "#F5F5F5", fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{T.menuClose}</button>
         </div>
       )}
-
       <div style={{ maxWidth: 900, margin: "16px auto", padding: "0 16px", display: "flex", flexDirection: "column", gap: 16 }}>
         {mode === "client" && (
           <>
+            <div style={{ background: CARD, borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}><MapView pickup={pickup} dropoff={dropoff} mapFull={mapFull} setMapFull={setMapFull} /></div>
             <div style={{ background: CARD, borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
-              <MapView pickup={pickup} dropoff={dropoff} mapFull={mapFull} setMapFull={setMapFull} />
+              <h3 style={{ margin: "0 0 12px" }}>{T.destTitle}</h3>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{DESTINATIONS.map(d => <button key={d} onClick={() => setDropoff(d)} style={{ padding: "10px 14px", borderRadius: 20, border: dropoff === d ? "2px solid " + GOLD : "1px solid #F5E6D0", background: dropoff === d ? "#FFF4E6" : "white", fontWeight: 800, cursor: "pointer" }}>{DEST_EMOJI[d]} {d}</button>)}</div>
             </div>
             <form onSubmit={handleBook} style={{ background: CARD, borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
               <div style={{ display: "flex", gap: 10 }}>
@@ -188,6 +197,7 @@ export default function App() {
               <div style={{ marginTop: 16, background: "#FFF4E6", padding: 14, borderRadius: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontWeight: 800 }}>{T.price}</span><b style={{ fontSize: 22, color: GOLD }}>{price} MAD</b></div>
               {success && <div style={{ marginTop: 12, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{T.success}</div>}
               <button type="submit" disabled={loading} style={{ width: "100%", marginTop: 14, background: DARK, color: "white", padding: 15, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16, cursor: "pointer" }}>{loading ? "⏳..." : T.book}</button>
+              {!isInstalled && <button type="button" onClick={handleInstall} style={{ width: "100%", marginTop: 10, background: TEAL, color: "white", padding: 13, border: 0, borderRadius: 14, fontWeight: 900, cursor: "pointer" }}>{T.install}</button>}
             </form>
           </>
         )}
