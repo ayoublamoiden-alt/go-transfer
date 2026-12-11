@@ -12,13 +12,79 @@ const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
-// التتبع كيبدا قبل الرحلة ب 10 دقايق فقط
 function isTrackingAllowed(booking){
   if(!booking) return false;
   const tripTime = new Date(booking.travel_date + "T" + booking.travel_time);
   const now = new Date();
   const diffMin = (tripTime - now) / 60000;
   return diffMin <= 10 && diffMin >= -120;
+}
+
+// ===== SPLASH JDIID - ديالي، مستوحى من الفيديو ديالك =====
+function Splash() {
+  return (
+    <div style={{ height: "100vh", background: "#FFFBF2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
+      <style>{`
+        @keyframes drawG { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+        @keyframes pinDrop { 0% { transform: translateY(-120px) scale(0); opacity: 0; } 60% { transform: translateY(0) scale(1.2); opacity: 1; } 80% { transform: translateY(-12px) scale(1); } 100% { transform: translateY(0) scale(1); } }
+        @keyframes pinPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes letterUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; letter-spacing: 12px; } to { opacity: 1; letter-spacing: 6px; } }
+        @keyframes sparkle { 0%,100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+      `}</style>
+      <div style={{ position: "absolute", top: "28%", left: "22%", fontSize: 20, animation: "sparkle 1.2s 1.6s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "32%", right: "22%", fontSize: 16, animation: "sparkle 1.2s 2s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "42%", left: "28%", fontSize: 14, animation: "sparkle 1.2s 1.8s infinite" }}>⭐</div>
+      <div style={{ position: "relative", width: 230, height: 230 }}>
+        <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
+          <defs>
+            <linearGradient id="gMy" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF8A00" />
+              <stop offset="35%" stopColor="#FFB627" />
+              <stop offset="65%" stopColor="#00C2A8" />
+              <stop offset="100%" stopColor="#0A2A4A" />
+            </linearGradient>
+          </defs>
+          <path d="M185 60 C 155 22, 95 18, 62 48 C 28 78, 26 132, 52 172 C 78 212, 138 222, 182 198 C 198 189, 208 175, 212 158 L 160 158 L 160 118 L 212 118"
+            stroke="url(#gMy)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"
+            style={{ strokeDasharray: 900, animation: "drawG 1.4s ease forwards" }} />
+          <path d="M175 70 C 150 40, 100 38, 74 62 C 48 86, 48 130, 72 162 C 96 194, 140 200, 172 182"
+            stroke="#FFB627" strokeWidth="2" opacity="0.5" strokeLinecap="round"
+            style={{ strokeDasharray: 600, animation: "drawG 1.4s 0.3s ease forwards" }} />
+        </svg>
+        <div style={{ position: "absolute", right: 18, bottom: 28, animation: "pinDrop 0.7s 1.3s both" }}>
+          <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: "#00C2A8", animation: "pinPulse 1.2s 2s infinite" }} />
+          <div style={{ width: 38, height: 38, background: "#00C2A8", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,194,168,0.4)" }}>
+            <div style={{ width: 14, height: 14, background: "white", borderRadius: "50%", transform: "rotate(45deg)" }} />
+          </div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 2, marginTop: -8 }}>
+        {"GO TRANSFER".split("").map((ch, i) => (
+          <span key={i} style={{ fontSize: 32, fontWeight: 900, color: "#0A2A4A", animation: `letterUp 0.5s ${1.8 + i * 0.06}s both`, letterSpacing: 1 }}>
+            {ch === " " ? "\u00A0" : ch}
+          </span>
+        ))}
+      </div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>
+        — TOURIST TRANSPORT —
+      </div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+        </svg>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+        </svg>
+      </div>
+      <div style={{ position: "absolute", bottom: 28, width: 120, height: 4, background: "#EDE6D6", borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#FF8A00,#FFB627,#00C2A8)", borderRadius: 10 }} />
+      </div>
+    </div>
+  );
 }
 
 function MapView({ pickup, dropoff, driverPos, customerPos, isTrack }) {
@@ -74,7 +140,7 @@ export default function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
 
-  useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 2400); return ()=>clearTimeout(t); },[]);
+  useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
   useEffect(() => {
     const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
@@ -115,7 +181,6 @@ export default function App() {
     if (loc) setDriverPos([loc.lat, loc.lng]);
   }
 
-  // الزبون كيتبع السائق - كيبدا قبل 10 دقايق
   useEffect(()=>{
     if(mode!=="track" || !myBooking) return;
     if(!isTrackingAllowed(myBooking)) return;
@@ -127,7 +192,6 @@ export default function App() {
     return ()=>clearInterval(iv);
   },[mode, myBooking]);
 
-  // السائق كيتبع الزبون - كيبدا قبل 10 دقايق
   useEffect(()=>{
     if(!driverUser || driverBookings.length===0) return;
     const iv = setInterval(async ()=>{
@@ -154,7 +218,6 @@ export default function App() {
   async function loadDriverBookings(){
     const { data } = await supabase.from("customer_bookings").select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code").eq("status","Pending").order("created_at",{ascending:false});
     if(data) setDriverBookings(data);
-    // حتى المقبولة باش السائق يتبع الزبون ديالها
     const { data: accepted } = await supabase.from("customer_bookings").select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code").eq("status","Accepted").eq("driver_id", driverUser?.id).order("created_at",{ascending:false});
     if(accepted) setDriverBookings(prev=>[...prev, ...accepted]);
   }
@@ -176,7 +239,6 @@ export default function App() {
     }
   }
 
-  // الزبون كيصيفط بلاصتو للسائق - كيبدا قبل 10 دقايق
   function startSharingCustomerLocation(bookingId){
     if(!isTrackingAllowed(myBooking)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق");
     if(navigator.geolocation){
@@ -189,7 +251,7 @@ export default function App() {
 
   const inputStyle = { width: "100%", padding: 13, borderRadius: 12, border: "1.5px solid #E8DCC8", fontSize: 15, background: "white", color: TEXT_DARK, boxSizing: "border-box" };
 
-  if(showSplash) return <div style={{ height: "100vh", background: "#0A0F1E", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 30, fontWeight: 900 }}>GO <span style={{ color: "#FF6B35" }}>TRANSFER</span></div>;
+  if(showSplash) return <Splash />;
 
   return (
     <div style={{ fontFamily: "system-ui", background: "#0A0F1E", minHeight: "100vh", paddingBottom: 30, color: TEXT_DARK }}>
