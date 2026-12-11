@@ -20,7 +20,6 @@ function isTrackingAllowed(booking){
   return diffMin <= 10 && diffMin >= -120;
 }
 
-// ===== SPLASH - ديالي =====
 function Splash() {
   return (
     <div style={{ height: "100vh", background: "#FFFBF2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
@@ -135,7 +134,6 @@ export default function App() {
   const [driverUser, setDriverUser] = useState(null);
   const [driverBookings, setDriverBookings] = useState([]);
   const [isSignup, setIsSignup] = useState(false);
-  // INSTALL - Next -> Install
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [installStep, setInstallStep] = useState(0);
@@ -143,6 +141,9 @@ export default function App() {
 
   useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
+  useEffect(()=>{
+    if(driverUser) loadDriverBookings(driverUser.id);
+  },[driverUser]);
   useEffect(() => {
     const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
     window.addEventListener("beforeinstallprompt", handler);
@@ -216,15 +217,22 @@ export default function App() {
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email: driverEmail, password: driverPass });
       if(error) return alert("Email / Password غالط");
-      setDriverUser(data.user); loadDriverBookings();
+      setDriverUser(data.user);
+      loadDriverBookings(data.user.id);
     }
   }
 
-  async function loadDriverBookings(){
-    const { data } = await supabase.from("customer_bookings").select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code").eq("status","Pending").order("created_at",{ascending:false});
-    if(data) setDriverBookings(data);
-    const { data: accepted } = await supabase.from("customer_bookings").select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code").eq("status","Accepted").eq("driver_id", driverUser?.id).order("created_at",{ascending:false});
-    if(accepted) setDriverBookings(prev=>[...prev, ...accepted]);
+  // ===== إصلاح الحجوزات - السائق كيشوف Pending + Accepted ديالو =====
+  async function loadDriverBookings(userId){
+    const id = userId || driverUser?.id;
+    const { data, error } = await supabase.from("customer_bookings")
+      .select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code,driver_id")
+      .in("status", ["Pending","Accepted"])
+      .order("created_at", { ascending: false });
+    if(error) return alert("Erreur bookings: " + error.message);
+    if(!data) return;
+    const filtered = data.filter(b => b.status === "Pending" || b.driver_id === id);
+    setDriverBookings(filtered);
   }
 
   async function handlePayCommission(b){
@@ -233,7 +241,7 @@ export default function App() {
     const { data: full } = await supabase.from("customer_bookings").select("*").eq("id", b.id).single();
     await supabase.from("customer_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
     alert(`✅ Paiement ${commission} MAD reçu.\nCommande acceptée !\nTéléphone client: ${full.phone}\nCode: ${full.track_code}`);
-    loadDriverBookings();
+    loadDriverBookings(driverUser.id);
   }
 
   function startSharingLocation(bookingId){
@@ -277,7 +285,6 @@ export default function App() {
         {isInstalled && <div style={{ marginTop: 10, background: "rgba(255,255,255,0.2)", padding: 8, borderRadius: 10, textAlign: "center", fontWeight: 800, fontSize: 13 }}>✅ App Installée</div>}
       </div>
 
-      {/* INSTALL - Next -> Install */}
       {installStep > 0 && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 9999, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
           <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: 22, color: TEXT_DARK, textAlign: "center" }}>
@@ -379,17 +386,22 @@ export default function App() {
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ background: "white", padding: 14, borderRadius: 16, display: "flex", justifyContent: "space-between" }}><b>{driverUser.email}</b><button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ border: 0, background: "#F5F5F5", padding: "8px 12px", borderRadius: 10, fontWeight: 800 }}>Déconnexion</button></div>
+                <div style={{ background: "white", padding: 14, borderRadius: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <b>📦 الحجوزات: {driverBookings.length}</b>
+                  <button onClick={()=>loadDriverBookings(driverUser.id)} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800 }}>🔄 Actualiser</button>
+                </div>
                 {customerPos && <div style={{ background: "white", borderRadius: 20, padding: 16 }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du client - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} customerPos={customerPos} isTrack={true} /></div>}
-                {driverBookings.length===0 && <div style={{ background: "white", padding: 20, borderRadius: 16, textAlign: "center" }}>Aucune commande - <button onClick={loadDriverBookings}>Actualiser</button></div>}
+                {driverBookings.length===0 && <div style={{ background: "white", padding: 20, borderRadius: 16, textAlign: "center" }}>Aucune commande - <button onClick={()=>loadDriverBookings(driverUser.id)}>Actualiser</button></div>}
                 {driverBookings.map(b=>(
                   <div key={b.id} style={{ background: "white", borderRadius: 20, padding: 16 }}>
                     <b>{b.pickup} → {b.dropoff}</b> <b style={{ color: GOLD, float: "right" }}>{b.price} MAD</b>
-                    <div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b.passengers} • Code: {b.track_code}</div>
+                    <div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b.passengers} • Code: {b.track_code} • Status: {b.status}</div>
                     <div style={{ fontSize: 13, color: "#888", marginTop: 4 }}>📱 Téléphone caché - غادي يبان غير ملي تخلص 15%</div>
                     {!isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#FFF4E6", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>⏰ تتبع الزبون غادي يبدا قبل الرحلة بـ 10 دقايق</div>}
                     {isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#E6F7F3", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>📍 التتبع بدا - كتشوف بلاصة الزبون دابا</div>}
                     <div style={{ marginTop: 10, background: "#FFF4E6", padding: 10, borderRadius: 12, fontWeight: 800 }}>💰 Commission: {Math.round(b.price*0.15)} MAD</div>
-                    <button onClick={()=>handlePayCommission(b)} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>💳 Payer 15% & Accepter</button>
+                    {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>💳 Payer 15% & Accepter</button>}
+                    {b.status === "Accepted" && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 10, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>✅ مقبولة من عندك</div>}
                     <button onClick={()=>startSharingLocation(b.id)} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 11, border: 0, borderRadius: 12, fontWeight: 800 }}>📍 Partager ma position avec le client</button>
                   </div>
                 ))}
