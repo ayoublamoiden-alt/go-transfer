@@ -20,7 +20,7 @@ function isTrackingAllowed(booking){
   return diffMin <= 10 && diffMin >= -120;
 }
 
-// ===== SPLASH JDIID - ديالي، مستوحى من الفيديو ديالك =====
+// ===== SPLASH - ديالي =====
 function Splash() {
   return (
     <div style={{ height: "100vh", background: "#FFFBF2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
@@ -67,9 +67,7 @@ function Splash() {
           </span>
         ))}
       </div>
-      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>
-        — TOURIST TRANSPORT —
-      </div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>— TOURIST TRANSPORT —</div>
       <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
         <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
           <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
@@ -137,8 +135,11 @@ export default function App() {
   const [driverUser, setDriverUser] = useState(null);
   const [driverBookings, setDriverBookings] = useState([]);
   const [isSignup, setIsSignup] = useState(false);
+  // INSTALL - Next -> Install
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [installStep, setInstallStep] = useState(0);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
@@ -150,12 +151,16 @@ export default function App() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
-  async function handleInstall() {
-    if (!installPrompt) { alert("Pour installer:\n- iPhone: Partager → Ajouter à l'écran d'accueil\n- Android Chrome: Menu ⋮ → Installer l'application"); return; }
-    installPrompt.prompt();
-    const { outcome } = await installPrompt.userChoice;
-    if (outcome === "accepted") setIsInstalled(true);
-    setInstallPrompt(null);
+  function handleInstallClick(){
+    if (installPrompt && !isIOS) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(({ outcome }) => {
+        if (outcome === "accepted") setIsInstalled(true);
+        setInstallPrompt(null);
+      });
+      return;
+    }
+    setInstallStep(1);
   }
 
   async function handleBook(e){
@@ -265,12 +270,58 @@ export default function App() {
           </div>
         </div>
         {!isInstalled && (
-          <button onClick={handleInstall} style={{ width: "100%", marginTop: 12, background: "white", color: TEXT_DARK, padding: 11, border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer" }}>
+          <button onClick={handleInstallClick} style={{ width: "100%", marginTop: 12, background: "white", color: TEXT_DARK, padding: 13, border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer", fontSize: 16 }}>
             📲 Installer l'App
           </button>
         )}
         {isInstalled && <div style={{ marginTop: 10, background: "rgba(255,255,255,0.2)", padding: 8, borderRadius: 10, textAlign: "center", fontWeight: 800, fontSize: 13 }}>✅ App Installée</div>}
       </div>
+
+      {/* INSTALL - Next -> Install */}
+      {installStep > 0 && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 9999, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+          <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: 22, color: TEXT_DARK, textAlign: "center" }}>
+            {installStep === 1 && (
+              <>
+                <div style={{ fontSize: 48 }}>🚕</div>
+                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>GO TRANSFER</h2>
+                <p style={{ color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>ثبت التطبيق باش يبقى عندك في التليفون<br />و توصلك الرحلات بسرعة، بلا ما تدخل لـ Google كل مرة</p>
+                <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 14 }}>
+                  <span style={{ fontSize: 12, background: "#FFF4E6", padding: "6px 10px", borderRadius: 20, fontWeight: 800 }}>⚡ سريع</span>
+                  <span style={{ fontSize: 12, background: "#E6F7F3", padding: "6px 10px", borderRadius: 20, fontWeight: 800 }}>📍 تتبع مباشر</span>
+                  <span style={{ fontSize: 12, background: "#FFF4E6", padding: "6px 10px", borderRadius: 20, fontWeight: 800 }}>🔔 تنبيهات</span>
+                </div>
+                <button onClick={()=>setInstallStep(2)} style={{ width: "100%", marginTop: 18, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>Next → Suivant</button>
+                <button onClick={()=>setInstallStep(0)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>Pas maintenant</button>
+              </>
+            )}
+            {installStep === 2 && (
+              <>
+                <div style={{ fontSize: 48 }}>📲</div>
+                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>Installer maintenant</h2>
+                {isIOS ? (
+                  <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0, textAlign: "left" }}><b>1.</b> كليكي على <b>Partager ⬆️</b> لتحت<br /><b>2.</b> ختار <b>Ajouter à l'écran d'accueil</b><br /><b>3.</b> كليكي <b>Ajouter</b></p>
+                ) : (
+                  <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0 }}>كليكي على <b>Install</b> لتحت<br />و غادي تولي عندك App في التليفون</p>
+                )}
+                <button onClick={async ()=>{
+                  if (installPrompt) {
+                    installPrompt.prompt();
+                    const { outcome } = await installPrompt.userChoice;
+                    if (outcome === "accepted") setIsInstalled(true);
+                    setInstallPrompt(null);
+                  }
+                  setInstallStep(0);
+                  if (isIOS) alert("دير Partager ⬆️ → Ajouter à l'écran d'accueil");
+                  else if (!installPrompt) alert("دير Menu ⋮ → Installer l'application");
+                }} style={{ width: "100%", marginTop: 18, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>✅ Install</button>
+                <button onClick={()=>setInstallStep(1)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>← Retour</button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
       <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14 }}>
         {mode==="client" && (
           <>
