@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Transfer - Agadir</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f2f4f7;padding-bottom:90px}
+.top{position:relative;height:260px;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900') center/cover;border-radius:0 0 28px 28px;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1),rgba(0,0,0,.35))}
+.header{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
+.install{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:700;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+.g-logo{background:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.search{position:absolute;left:14px;right:14px;top:58px;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:14px;border-radius:18px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-weight:700}
+.search span{color:#666;font-weight:400}
+.driver-card{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px}
+.driver-card img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.driver-card b{font-size:14px}
+.driver-card small{color:#666}
+.badge{margin-left:auto;background:#e8f5e9;color:#1a7f37;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.section{padding:14px}
+.section h3{font-size:16px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto}
+.chip{white-space:nowrap;background:#fff;border:1px solid #e5e5e5;padding:9px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.active{background:#111;color:#fff}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.field{margin-bottom:12px}
+.field label{font-size:12px;color:#888;display:block;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #eee;border-radius:12px;font-size:15px;background:#f9f9f9}
+.row{display:flex;gap:10px}
+.row .field{flex:1}
+.dots{border-left:2px dashed #ccc;margin:0 0 12px 10px;padding-left:14px;color:#999;font-size:12px}
+.vehicles{display:flex;gap:10px;margin-top:12px}
+.vehicle{flex:1;background:#f7f7f7;border:2px solid transparent;border-radius:16px;padding:10px;text-align:center;cursor:pointer}
+.vehicle.active{border-color:#111;background:#fff}
+.vehicle img{width:100%;height:48px;object-fit:contain}
+.vehicle b{display:block;font-size:13px;margin-top:4px}
+.vehicle small{color:#666}
+.price-box{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#111;color:#fff;padding:14px 16px;border-radius:16px}
+.price-box b{font-size:22px}
+.btn{width:100%;margin-top:12px;background:#111;color:#fff;border:none;padding:15px;border-radius:16px;font-weight:700;font-size:16px;cursor:pointer}
+/* Driver 15% Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px;padding-bottom:30px}
+.modal-box h2{font-size:18px;margin-bottom:8px}
+.info{background:#fff7e6;border:1px solid #ffe2a8;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0}
+.info b{color:#b77900}
+.card-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px}
+.pay-btn{background:#1a7f37;color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer}
+.note{font-size:12px;color:#666;text-align:center;margin-top:10px;line-height:1.5}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:11px;color:#888}
+.bottom div.active{color:#111;font-weight:700}
+.bottom span{font-size:20px;display:block}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="header">
+    <button class="install" onclick="installApp()">⬇️ Install</button>
+    <div class="g-logo">G</div>
+  </div>
+  <div class="search">🔍 <span>Where to?</span><b style="margin-left:auto">Agadir</b></div>
+  <div class="driver-card">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Ayoub">
+    <div><b>Ayoub • Chauffeur ⭐ 4.98</b><br><small>Dacia Logan • 8 min away • Taghazout</small></div>
+    <div class="badge">Disponible</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Destinations populaires</h3>
+  <div class="chips" id="chips">
+    <div class="chip active" onclick="selectDest(this,'Agadir Airport','Agadir',170)">✈️ Airport</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Taghazout',299)">🏄 Taghazout</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Tamraght',299)">🌊 Tamraght</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Marrakech',1200)">🏰 Marrakech</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Essaouira',970)">🎣 Essaouira</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Casablanca',2200)">🏙️ Casablanca</div>
+    <div class="chip" onclick="selectDest(this,'Agadir Airport','Rabat',2500)">🏛️ Rabat</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <h3>Your Transfer</h3>
+    <div class="field"><label>De / From</label><input id="from" value="Agadir Airport"></div>
+    <div class="dots">• • •</div>
+    <div class="field"><label>À / To</label><input id="to" value="Agadir"></div>
+    <div class="row">
+      <div class="field"><label>📅 Date</label><input type="date" value="2026-12-11"></div>
+      <div class="field"><label>🕒 Heure</label><input type="time" value="15:30"></div>
+    </div>
+    <div class="vehicles">
+      <div class="vehicle active" onclick="selectVehicle(this,1)"><img src="https://cdn-icons-png.flaticon.com/512/744/744465.png"><b>Standard</b><small>4 places</small></div>
+      <div class="vehicle" onclick="selectVehicle(this,1.5)"><img src="https://cdn-icons-png.flaticon.com/512/741/741407.png"><b>Family</b><small>7 places</small></div>
+      <div class="vehicle" onclick="selectVehicle(this,2)"><img src="https://cdn-icons-png.flaticon.com/512/3076/3076870.png"><b>VIP</b><small>Luxe</small></div>
+    </div>
+    <div class="price-box"><span>Total - Prix Fixe</span><b id="price">170 MAD</b></div>
+    <button class="btn" onclick="requestRide()">Demander un Transfert →</button>
+    <p class="note">Prix fixe • Sans attente • Chauffeur vérifié<br>Coucher de soleil Agadir 🌇 • Taghazout • Tamraght</p>
+  </div>
+</div>
+
+<!-- DRIVER 15% MODAL -->
+<div class="modal" id="driverModal">
+  <div class="modal-box">
+    <h2>🚖 Nouvelle Course - Pour le Chauffeur</h2>
+    <p><b id="courseInfo">Agadir Airport → Agadir - 170 MAD</b></p>
+    <div class="info">
+      <b>⚠️ Important:</b> Pour accepter cette course, vous devez payer <b>15% de commission</b> à l'application.<br><br>
+      Après ça, <b>vous serez payé en Cash</b> ou par la méthode que vous voulez par le client. L'application ne prend pas le reste.
+    </div>
+    <p style="font-size:14px;margin-bottom:10px">Commission à payer: <b id="commission" style="color:#1a7f37">25.5 MAD</b></p>
+    <input class="card-input" placeholder="💳 Numéro de carte - Card Number 4242 4242 4242 4242">
+    <input class="card-input" placeholder="👤 Nom sur la carte - Name">
+    <div class="row">
+      <input class="card-input" placeholder="MM / AA">
+      <input class="card-input" placeholder="CVV">
+    </div>
+    <button class="pay-btn" onclick="payCommission()">Payer 15% & Accepter la Course ✅</button>
+    <p class="note">Paiement sécurisé 🔒 • Comme dans toutes les applications<br>Vous recevrez le montant total en Cash du client.</p>
+    <button onclick="closeModal()" style="width:100%;margin-top:10px;background:none;border:none;color:#888;padding:10px">Annuler</button>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="active"><span>🏠</span>Accueil</div>
+  <div><span>📋</span>Commandes</div>
+  <div><span>💬</span>Chat</div>
+  <div><span>👤</span>Profil</div>
+</div>
+
+<script>
+let basePrice = 170;
+let multiplier = 1;
+let deferredPrompt;
+function selectDest(el, from, to, price){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('from').value = from;
+  document.getElementById('to').value = to;
+  basePrice = price;
+  updatePrice();
+}
+function selectVehicle(el, mult){
+  document.querySelectorAll('.vehicle').forEach(v=>v.classList.remove('active'));
+  el.classList.add('active');
+  multiplier = mult;
+  updatePrice();
+}
+function updatePrice(){
+  let total = Math.round(basePrice * multiplier);
+  document.getElementById('price').innerText = total + ' MAD';
+}
+function requestRide(){
+  // Simulation côté chauffeur: quand client demande, chauffeur voit modal 15%
+  let from = document.getElementById('from').value;
+  let to = document.getElementById('to').value;
+  let total = Math.round(basePrice * multiplier);
+  let comm = (total * 0.15).toFixed(2);
+  document.getElementById('courseInfo').innerText = from + ' → ' + to + ' - ' + total + ' MAD';
+  document.getElementById('commission').innerText = comm + ' MAD (15%)';
+  document.getElementById('driverModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('driverModal').classList.remove('open'); }
+function payCommission(){
+  alert('✅ Paiement 15% confirmé! Vous avez accepté la course. Vous serez payé en Cash par le client.');
+  closeModal();
+}
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('Pour installer: Cliquez sur Partager → Ajouter à l\'écran d\'accueil'); }
+}
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; });
+updatePrice();
+</script>
+</body>
+</html>
