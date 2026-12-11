@@ -27,10 +27,18 @@ function MapView({ pickup, dropoff, mapFull, setMapFull }) {
   const mapRef = useRef(null);
   const mapInstance = useRef(null);
   const markersRef = useRef([]);
+
+  const pinIcon = (label) => L.divIcon({
+    html: `<div style="background:#FF6B35;color:white;font-weight:900;padding:6px 10px;border-radius:20px;border:2px solid white;box-shadow:0 4px 10px rgba(0,0,0,0.3);font-size:12px;white-space:nowrap;">📍 ${label}</div>`,
+    className: "",
+    iconSize: [90, 30],
+    iconAnchor: [45, 15]
+  });
+
   useEffect(() => {
     if (mapRef.current && !mapInstance.current) {
       const map = L.map(mapRef.current, { zoomControl: true }).setView([30.4278, -9.5981], 7);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { attribution: "© OpenStreetMap © CARTO" }).addTo(map);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 19 }).addTo(map);
       mapInstance.current = map;
     }
     const map = mapInstance.current;
@@ -39,14 +47,15 @@ function MapView({ pickup, dropoff, mapFull, setMapFull }) {
     markersRef.current = [];
     [pickup, dropoff].forEach(city => {
       const c = COORDS[city];
-      if (c) markersRef.current.push(L.marker(c).addTo(map).bindPopup(city));
+      if (c) markersRef.current.push(L.marker(c, { icon: pinIcon(city) }).addTo(map).bindPopup(city));
     });
-    if (COORDS[pickup] && COORDS[dropoff]) map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [40, 40] });
+    if (COORDS[pickup] && COORDS[dropoff]) map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [50, 50] });
     setTimeout(() => map.invalidateSize(), 200);
   }, [pickup, dropoff, mapFull]);
+
   return (
     <div onTouchStart={() => setMapFull(true)} onTouchEnd={() => setMapFull(false)} onMouseDown={() => setMapFull(true)} onMouseUp={() => setMapFull(false)} style={{ height: mapFull ? "100vh" : "280px", width: "100%", borderRadius: mapFull ? "0px" : "16px", border: "2px solid #B8B8B8", position: mapFull ? "fixed" : "relative", top: mapFull ? 0 : "auto", left: mapFull ? 0 : "auto", zIndex: mapFull ? 9999 : 1, background: MAP_GRAY, overflow: "hidden", touchAction: "none" }}>
-      <div ref={mapRef} style={{ height: "100%", width: "100%", background: MAP_GRAY, filter: "grayscale(1) contrast(1.05)" }} />
+      <div ref={mapRef} style={{ height: "100%", width: "100%", background: MAP_GRAY, filter: "grayscale(1) contrast(1.05) brightness(0.95)" }} />
       {mapFull && <div style={{ position: "absolute", top: 12, left: 12, zIndex: 10000, background: "black", color: "white", padding: "8px 12px", borderRadius: 20, fontSize: 13, fontWeight: 800 }}>🗺️ Full Screen - حيد صبعك باش ترجع</div>}
       {!mapFull && <div style={{ position: "absolute", bottom: 10, left: 10, background: "#EDEDED", color: TEXT_DARK, padding: "6px 10px", borderRadius: 12, fontSize: 12, fontWeight: 800, boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>📍 {pickup} → 📍 {dropoff} - بقى ضاغط باش تكبر</div>}
     </div>
