@@ -10,6 +10,7 @@ const BG = "#FFF8EC";
 const CARD = "#FFFFFF";
 const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 const TEXT_DARK = "#0A0F1E";
+const MAP_GRAY = "#D9D9D9";
 
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 
@@ -28,8 +29,8 @@ function MapView({ pickup, dropoff, mapFull, setMapFull }) {
   const markersRef = useRef([]);
   useEffect(() => {
     if (mapRef.current && !mapInstance.current) {
-      const map = L.map(mapRef.current).setView([30.4278, -9.5981], 7);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+      const map = L.map(mapRef.current, { zoomControl: true }).setView([30.4278, -9.5981], 7);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { attribution: "© OpenStreetMap © CARTO" }).addTo(map);
       mapInstance.current = map;
     }
     const map = mapInstance.current;
@@ -44,10 +45,10 @@ function MapView({ pickup, dropoff, mapFull, setMapFull }) {
     setTimeout(() => map.invalidateSize(), 200);
   }, [pickup, dropoff, mapFull]);
   return (
-    <div onTouchStart={() => setMapFull(true)} onTouchEnd={() => setMapFull(false)} onMouseDown={() => setMapFull(true)} onMouseUp={() => setMapFull(false)} style={{ height: mapFull ? "100vh" : "280px", width: "100%", borderRadius: mapFull ? "0px" : "16px", border: "2px solid #F5E6D0", position: mapFull ? "fixed" : "relative", top: mapFull ? 0 : "auto", left: mapFull ? 0 : "auto", zIndex: mapFull ? 9999 : 1, background: "white", overflow: "hidden", touchAction: "none" }}>
-      <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
+    <div onTouchStart={() => setMapFull(true)} onTouchEnd={() => setMapFull(false)} onMouseDown={() => setMapFull(true)} onMouseUp={() => setMapFull(false)} style={{ height: mapFull ? "100vh" : "280px", width: "100%", borderRadius: mapFull ? "0px" : "16px", border: "2px solid #B8B8B8", position: mapFull ? "fixed" : "relative", top: mapFull ? 0 : "auto", left: mapFull ? 0 : "auto", zIndex: mapFull ? 9999 : 1, background: MAP_GRAY, overflow: "hidden", touchAction: "none" }}>
+      <div ref={mapRef} style={{ height: "100%", width: "100%", background: MAP_GRAY, filter: "grayscale(1) contrast(1.05)" }} />
       {mapFull && <div style={{ position: "absolute", top: 12, left: 12, zIndex: 10000, background: "black", color: "white", padding: "8px 12px", borderRadius: 20, fontSize: 13, fontWeight: 800 }}>🗺️ Full Screen - حيد صبعك باش ترجع</div>}
-      {!mapFull && <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", color: TEXT_DARK, padding: "6px 10px", borderRadius: 12, fontSize: 12, fontWeight: 800, boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>📍 {pickup} → 📍 {dropoff} - بقى ضاغط باش تكبر</div>}
+      {!mapFull && <div style={{ position: "absolute", bottom: 10, left: 10, background: "#EDEDED", color: TEXT_DARK, padding: "6px 10px", borderRadius: 12, fontSize: 12, fontWeight: 800, boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>📍 {pickup} → 📍 {dropoff} - بقى ضاغط باش تكبر</div>}
     </div>
   );
 }
@@ -73,7 +74,7 @@ export default function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
 
-  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 3200); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setShowSplash(false), 2600); return () => clearTimeout(t); }, []);
 
   useEffect(() => {
     const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
@@ -135,28 +136,19 @@ export default function App() {
       <div style={{ height: "100vh", background: "#0A0F1E", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "system-ui", overflow: "hidden", position: "relative" }}>
         <style>{`
           @keyframes drawLine { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
-          @keyframes carMove { 0% { transform: translate(-10px, 18px); } 25% { transform: translate(10px, -25px); } 50% { transform: translate(35px, -45px); } 75% { transform: translate(55px, -20px); } 100% { transform: translate(58px, 8px); } }
-          @keyframes pinDrop { 0% { transform: translateY(-30px); opacity: 0; } 70% { transform: translateY(4px); opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
           @keyframes fadeUp { 0% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
           @keyframes glow { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
         `}</style>
-        <div style={{ position: "absolute", top: 40, left: 20, fontSize: 12, color: "#FFD88A", opacity: 0.8 }}>✦</div>
-        <div style={{ position: "absolute", top: 80, right: 30, fontSize: 18, color: "#00C2A8", animation: "glow 1.5s infinite" }}>✦</div>
-        <div style={{ position: "relative", width: 240, height: 240 }}>
-          <svg width="240" height="240" viewBox="0 0 240 240" fill="none">
-            <defs><linearGradient id="gGrad" x1="0" y1="0" x2="240" y2="240"><stop offset="0%" stopColor="#FF6B35" /><stop offset="35%" stopColor="#FFB627" /><stop offset="70%" stopColor="#00C2A8" /><stop offset="100%" stopColor="#2A4A6B" /></linearGradient></defs>
-            <path d="M185 55 C 160 25, 110 18, 75 40 C 35 65, 30 120, 55 160 C 80 200, 140 215, 185 195" stroke="url(#gGrad)" strokeWidth="16" strokeLinecap="round" style={{ strokeDasharray: 800, animation: "drawLine 1.6s ease forwards" }} />
-            <path d="M185 195 L 165 115 L 185 115" stroke="url(#gGrad)" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 800, animation: "drawLine 1.6s 0.5s ease forwards" }} />
-            <path d="M20 210 C 80 225, 170 225, 220 205" stroke="#FFFFFF22" strokeWidth="2" strokeDasharray="6 6" />
+        <div style={{ position: "relative", width: 240, height: 220 }}>
+          <svg width="240" height="220" viewBox="0 0 240 220" fill="none">
+            <defs><linearGradient id="gGrad" x1="0" y1="0" x2="240" y2="220"><stop offset="0%" stopColor="#FF6B35" /><stop offset="35%" stopColor="#FFB627" /><stop offset="70%" stopColor="#00C2A8" /><stop offset="100%" stopColor="#2A4A6B" /></linearGradient></defs>
+            <path d="M185 55 C 160 25, 110 18, 75 40 C 35 65, 30 120, 55 160 C 80 200, 140 215, 185 195" stroke="url(#gGrad)" strokeWidth="16" strokeLinecap="round" style={{ strokeDasharray: 800, animation: "drawLine 1.4s ease forwards" }} />
+            <path d="M185 195 L 165 115 L 185 115" stroke="url(#gGrad)" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 800, animation: "drawLine 1.4s 0.4s ease forwards" }} />
           </svg>
-          <div style={{ position: "absolute", left: "50%", top: "50%", animation: "carMove 2.2s ease-in-out forwards", fontSize: 24 }}>🚕</div>
-          <div style={{ position: "absolute", right: 8, bottom: 22, animation: "pinDrop 0.6s 1.8s both", fontSize: 42 }}>📍</div>
         </div>
-        <div style={{ animation: "fadeUp 0.7s 1.2s both", textAlign: "center", marginTop: -10 }}>
+        <div style={{ animation: "fadeUp 0.7s 1s both", textAlign: "center", marginTop: -10 }}>
           <div style={{ fontSize: 30, fontWeight: 900, letterSpacing: 3, color: "white" }}>GO <span style={{ color: "#FF6B35" }}>TRANSFER</span></div>
-          <div style={{ fontSize: 10, letterSpacing: 5, color: "#FFD88A", marginTop: 6 }}>— TOURIST TRANSPORT —</div>
-          <div style={{ marginTop: 14, fontSize: 13, color: "#FFFFFFAA" }}>Agadir • Marrakech • Aéroport ✈️</div>
-          <div style={{ marginTop: 12, width: 110, height: 5, borderRadius: 10, background: "#FFFFFF22", margin: "12px auto 0", overflow: "hidden" }}><div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#FF6B35,#FFB627,#00C2A8)", borderRadius: 10, animation: "glow 1s infinite" }} /></div>
+          <div style={{ marginTop: 14, width: 110, height: 5, borderRadius: 10, background: "#FFFFFF22", margin: "14px auto 0", overflow: "hidden" }}><div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#FF6B35,#FFB627,#00C2A8)", borderRadius: 10, animation: "glow 1s infinite" }} /></div>
         </div>
       </div>
     );
@@ -191,7 +183,7 @@ export default function App() {
       <div style={{ maxWidth: 900, margin: "16px auto", padding: "0 16px", display: "flex", flexDirection: "column", gap: 16 }}>
         {mode === "client" && (
           <>
-            <div style={{ background: CARD, borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}><MapView pickup={pickup} dropoff={dropoff} mapFull={mapFull} setMapFull={setMapFull} /></div>
+            <div style={{ background: MAP_GRAY, borderRadius: 20, padding: 10, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}><MapView pickup={pickup} dropoff={dropoff} mapFull={mapFull} setMapFull={setMapFull} /></div>
             <div style={{ background: CARD, borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
               <h3 style={{ margin: "0 0 12px", color: TEXT_DARK }}>{T.destTitle}</h3>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{DESTINATIONS.map(d => <button key={d} onClick={() => setDropoff(d)} style={cityBtnStyle(dropoff === d)}>{DEST_EMOJI[d]} {d}</button>)}</div>
