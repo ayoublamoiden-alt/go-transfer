@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
-import Admin from "./Admin";
 
 const WHATSAPP = "212695205007";
 const BG = "#FFF8EC";
@@ -21,7 +20,7 @@ const TEXT = {
     back: "← Retour à l'accueil", reserved: "Réservé !", confirm: "💬 Confirmer WhatsApp", another: "Réserver un autre →",
     driverTitle: "Mode Chauffeur 🚗", hello: "👋 Bonjour, Ayoub", earnings: "Gains du jour", rating: "Note",
     online: "🟢 EN LIGNE", offline: "🔴 HORS LIGNE", backToClient: "← Retour Client", accepted: "✅ Accepté",
-    decline: "❌ Refuser", driverBtn: "🚗 Mode chauffeur →", adminBtn: "🔐 Admin →", accept: "✅ Accepter",
+    decline: "❌ Refuser", driverBtn: "🚗 Mode chauffeur →", accept: "✅ Accepter",
     cityRides: "🚗 Courses en ville ›", orderHistory: "🕐 Historique ›", couriers: "📦 Coursiers ›",
     city2city: "🌍 Ville à Ville ›", saved: "🔖 Lieux enregistrés ›", freight: "🚛 Fret ›",
     notif: "🔔 Notifications ›", safety: "🛡️ Sécurité ›", settings: "⚙️ Paramètres ›", support: "💬 Support ›",
@@ -38,7 +37,7 @@ const TEXT = {
     back: "← الرجوع للرئيسية", reserved: "تم الحجز!", confirm: "💬 تأكيد واتساب", another: "حجز آخر →",
     driverTitle: "وضع الشيفور 🚗", hello: "👋 سلام، أيوب", earnings: "أرباح اليوم", rating: "التقييم",
     online: "🟢 متاح", offline: "🔴 غير متاح", backToClient: "← الرجوع للكليان", accepted: "✅ تم القبول",
-    decline: "❌ رفض", driverBtn: "🚗 وضع الشيفور →", adminBtn: "🔐 أدمن →", accept: "✅ قبول",
+    decline: "❌ رفض", driverBtn: "🚗 وضع الشيفور →", accept: "✅ قبول",
     cityRides: "🚗 رحلات المدينة ›", orderHistory: "🕐 تاريخ الطلبات ›", couriers: "📦 الطرود ›",
     city2city: "🌍 بين المدن ›", saved: "🔖 أماكن محفوظة ›", freight: "🚛 الشحن ›",
     notif: "🔔 الإشعارات ›", safety: "🛡️ الأمان ›", settings: "⚙️ الإعدادات ›", support: "💬 الدعم ›",
@@ -55,7 +54,7 @@ const TEXT = {
     back: "← Back to Home", reserved: "Booked!", confirm: "💬 Confirm WhatsApp", another: "Book another →",
     driverTitle: "Driver Mode 🚗", hello: "👋 Hello, Ayoub", earnings: "Earnings Today", rating: "Rating",
     online: "🟢 ONLINE", offline: "🔴 OFFLINE", backToClient: "← Back to Client", accepted: "✅ Accepted",
-    decline: "❌ Decline", driverBtn: "🚗 Driver mode →", adminBtn: "🔐 Admin →", accept: "✅ Accept",
+    decline: "❌ Decline", driverBtn: "🚗 Driver mode →", accept: "✅ Accept",
     cityRides: "🚗 City rides ›", orderHistory: "🕐 Order history ›", couriers: "📦 Couriers ›",
     city2city: "🌍 City to City ›", saved: "🔖 Saved places ›", freight: "🚛 Freight ›",
     notif: "🔔 Notifications ›", safety: "🛡️ Safety ›", settings: "⚙️ Settings ›", support: "💬 Support ›",
@@ -100,7 +99,6 @@ export default function App() {
   const [driverOnline, setDriverOnline] = useState(true);
   const [driverEarnings, setDriverEarnings] = useState(897);
   const [driverTrips, setDriverTrips] = useState(3);
-  const [adminMode, setAdminMode] = useState(false);
   const [requests, setRequests] = useState([
     { id: 1, from: "Agadir Airport", to: "Taghazout", price: 299, name: "Sara", phone: "+212 6 12 34 56 78", time: "15:30", status: "new" },
     { id: 2, from: "Agadir", to: "Tamraght", price: 199, name: "Mehdi", phone: "+212 6 98 76 54 32", time: "16:00", status: "new" },
@@ -127,10 +125,9 @@ export default function App() {
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
   }, []);
 
-  function goHome() { setMenuOpen(false); setView("home"); setTab("home"); setDriverMode(false); setAdminMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function openView(v) { setMenuOpen(false); setView(v); setDriverMode(false); setAdminMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function enterDriverMode() { setMenuOpen(false); setDriverMode(true); setView("driver"); setAdminMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function enterAdmin() { setMenuOpen(false); setAdminMode(true); setView("admin"); setDriverMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function goHome() { setMenuOpen(false); setView("home"); setTab("home"); setDriverMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function openView(v) { setMenuOpen(false); setView(v); setDriverMode(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function enterDriverMode() { setMenuOpen(false); setDriverMode(true); setView("driver"); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function acceptRequest(id) { const r = requests.find(x => x.id === id); setRequests(prev => prev.map(x => x.id === id ? { ...x, status: "accepted" } : x)); if (r) { setDriverEarnings(p => p + r.price); setDriverTrips(p => p + 1); } }
   function declineRequest(id) { setRequests(prev => prev.map(x => x.id === id ? { ...x, status: "declined" } : x)); }
 
@@ -183,12 +180,6 @@ export default function App() {
     );
   }
 
-  // ===== ADMIN =====
-  if (adminMode) {
-    return <Admin lang={lang} setLang={setLang} onBack={goHome} />;
-  }
-
-  // ===== DRIVER + CLIENT في نفس App.jsx =====
   if (driverMode) {
     return (
       <div style={{ fontFamily: "system-ui", background: DARK, color: "white", minHeight: "100vh", maxWidth: 520, margin: "0 auto", paddingBottom: 90, direction: lang === "ar" ? "rtl" : "ltr" }}>
@@ -262,9 +253,8 @@ export default function App() {
               <button onClick={() => openView("settings")} style={{ display: "flex", gap: 14, padding: "13px 8px", background: "transparent", border: 0, color: DARK, fontSize: 17, cursor: "pointer", textAlign: "left" }}>{t.settings}</button>
               <button onClick={() => window.open(waLink, "_blank")} style={{ display: "flex", gap: 14, padding: "13px 8px", background: "transparent", border: 0, color: DARK, fontSize: 17, cursor: "pointer", textAlign: "left" }}>{t.support}</button>
             </div>
-            <div style={{ marginTop: "auto", paddingTop: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ marginTop: "auto", paddingTop: 16 }}>
               <button onClick={enterDriverMode} style={{ width: "100%", padding: 16, borderRadius: 16, border: 0, background: GRAD, color: "white", fontWeight: 900, fontSize: 18, cursor: "pointer" }}>{t.driverBtn}</button>
-              <button onClick={enterAdmin} style={{ width: "100%", padding: 16, borderRadius: 16, border: "2px solid " + DARK, background: "white", color: DARK, fontWeight: 900, fontSize: 18, cursor: "pointer" }}>{t.adminBtn}</button>
             </div>
           </div>
         </div>
