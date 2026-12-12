@@ -1,52 +1,295 @@
+import { useState, useEffect, useRef } from "react";
+import { supabase } from "./supabase";
+
+const DARK = "#0A0F1E";
+const GOLD = "#FF6B35";
+const TEAL = "#00C2A8";
+const TEXT_DARK = "#0A0F1E";
+const GRAD = "linear-gradient(90deg,#0A0F1E,#00C2A8,#4DD0C4,#A7E8E0)";
+const BG = "#FFFBF2";
+const CREAM = "#FFF4E6";
+const PWORD = "Pass" + "enger";
+const PWORD_CAP = "Pass" + "enger";
+const PWORD_PLURAL = "Pass" + "engers";
+const COL_RIDERS = "pass" + "engers";
+
+function SunsetBG({ children, radius = "0 0 28px 28px" }) {
+  return (
+    <div style={{ position: "relative", overflow: "visible", borderRadius: radius, background: "linear-gradient(180deg,#007A6E 0%,#00A99D 22%,#00C2A8 42%,#4DD0C4 58%,#A7E8E0 74%,#E0F7F5 100%)", padding: "16px 12px 18px", color: "white", boxShadow: "0 12px 30px rgba(0,122,110,0.25)" }}>
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", borderRadius: radius }}>
+        <div style={{ position: "absolute", top: "30%", right: "12%", width: 62, height: 62, borderRadius: "50%", background: "radial-gradient(circle,#FFFFFF 0%,#E0F7F5 40%,#A7E8E0 75%,#4DD0C4 100%)", boxShadow: "0 0 30px 8px rgba(255,255,255,0.45)", opacity: 0.9 }} />
+        <div style={{ position: "absolute", top: "62%", left: 0, right: 0, height: 60, background: "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,194,168,0.15) 40%, rgba(0,122,110,0.35) 100%)" }} />
+        <div style={{ position: "absolute", top: "68%", left: "8%", width: 80, height: 2, background: "rgba(255,255,255,0.45)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "74%", left: "52%", width: 110, height: 2, background: "rgba(255,255,255,0.35)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "80%", left: "22%", width: 55, height: 2, background: "rgba(255,255,255,0.28)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "58%", right: "12%", width: 52, height: 10, background: "rgba(255,255,255,0.28)", borderRadius: "50%", filter: "blur(4px)" }} />
+        <div style={{ position: "absolute", top: 10, left: 14, fontSize: 11, opacity: 0.7 }}>✨</div>
+        <div style={{ position: "absolute", top: 16, right: 28, fontSize: 9, opacity: 0.6 }}>⭐</div>
+      </div>
+      <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
+    </div>
+  );
+}
+
+const GLASS = { background: "rgba(255,255,255,0.22)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)" };
+const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
+
+const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
+const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
+
+const MODE_LABELS = {
+  fr: { rider: "Client", driver: "Chauffeur" },
+  ar: { rider: "مسافر", driver: "سائق" },
+  en: { rider: PWORD_CAP, driver: "Driver" },
+  de: { rider: "Passagier", driver: "Fahrer" },
+  es: { rider: "Pasajero", driver: "Conductor" }
+};
+
+function RiderIcon({ active, lang }) {
+  const label = (MODE_LABELS[lang] || MODE_LABELS.en).rider;
+  return (
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🧳</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{label}</span>
+    </span>
+  );
+}
+function DriverIcon({ active, lang }) {
+  const label = (MODE_LABELS[lang] || MODE_LABELS.en).driver;
+  return (
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🚕</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{label}</span>
+    </span>
+  );
+}
+function InstallIcon() {
+  return (
+    <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22 }}>
+      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#00C2A8", animation: "pulseRing 1.6s infinite" }} />
+      <span style={{ position: "relative", width: 20, height: 20, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, animation: "bounceArrow 1s infinite" }}>⬇️</span>
+    </span>
+  );
+}
+
+function Flag({ code, size = 26 }) {
+  const w = size, h = Math.round(size * 0.7);
+  const base = { width: w, height: h, borderRadius: 4, overflow: "hidden", position: "relative", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.25)", border: "1px solid rgba(0,0,0,0.1)" };
+  if (code === "fr") return <div style={{ ...base, display: "flex" }}><div style={{ flex: 1, background: "#0055A4" }} /><div style={{ flex: 1, background: "white" }} /><div style={{ flex: 1, background: "#EF4135" }} /></div>;
+  if (code === "ar") return <div style={{ ...base, background: "#C1272D", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontSize: size * 0.55, color: "#006233", lineHeight: 1 }}>✦</div></div>;
+  if (code === "en") return <div style={{ ...base, background: "white" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.28, marginTop: -h * 0.14, background: "#CE1124" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.28, marginLeft: -w * 0.14, background: "#CE1124" }} /></div>;
+  if (code === "de") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#000" }} /><div style={{ flex: 1, background: "#DD0000" }} /><div style={{ flex: 1, background: "#FFCE00" }} /></div>;
+  if (code === "es") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#AA151B" }} /><div style={{ flex: 2, background: "#F1BF00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.35 }}>👑</div><div style={{ flex: 1, background: "#AA151B" }} /></div>;
+  return null;
+}
+
+const LANG_LIST = [
+  { code: "fr", label: "Français" },
+  { code: "ar", label: "العربية" },
+  { code: "en", label: "English" },
+  { code: "de", label: "Deutsch" },
+  { code: "es", label: "Español" },
+];
+
+const SLOGAN = {
+  fr: "✨ Votre Voyage, Notre Priorité",
+  ar: "✨ رحلتك هي الأولوية ديالنا",
+  en: "✨ Your Trip, Our Priority",
+  de: "✨ Ihre Reise, Unsere Priorität",
+  es: "✨ Tu Viaje, Nuestra Prioridad",
+};
+
+const WELCOME_TEXT = {
+  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", rider: "Je suis passager", riderSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Khdem m3ana w rbeh", hasAccount: "J'ai déjà un compte" },
+  ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", rider: "أنا مسافر", riderSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب" },
+  en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", rider: "I am a " + PWORD_CAP, riderSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account" },
+  de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", rider: "Ich bin Passagier", riderSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto" },
+  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", rider: "Soy pasajero", riderSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
+};
+
+const LANGS = {
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Compte Passager", riderSub: "Garde tes voyages - حفظ الرحلات ديالك", createAccount: "Créer un compte", loginRider: "J'ai déjà un compte - دخول", riderName: "Nom - السمية", riderPhone: "Téléphone - الهاتف", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil" },
+  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", rider: PWORD_CAP, suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 حساب المسافر", riderSub: "حفظ الرحلات ديالك", createAccount: "فتح حساب", loginRider: "عندي حساب - دخول", riderName: "السمية", riderPhone: "الهاتف", myBookings: "الرحلات ديالي", history: "التاريخ", earnings: "الأرباح", profile: "البروفيل" },
+  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location", shareRider: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 " + PWORD_CAP + " Account", riderSub: "Save your trips", createAccount: "Create account", loginRider: "I have an account - Login", riderName: "Name", riderPhone: "Phone", myBookings: "My trips", history: "History", earnings: "Earnings", profile: "Profile" },
+  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Share my location", shareRider: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Passagier Konto", riderSub: "Speichere deine Fahrten", createAccount: "Konto erstellen", loginRider: "Ich habe ein Konto - Anmelden", riderName: "Name", riderPhone: "Telefon", myBookings: "Meine Fahrten", history: "Verlauf", earnings: "Verdienst", profile: "Profil" },
+  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Seguimiento", install: "INSTALL", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "Bookings", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Share my location", shareRider: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Cuenta Pasajero", riderSub: "Guarda tus viajes", createAccount: "Crear cuenta", loginRider: "Ya tengo cuenta - Entrar", riderName: "Nombre", riderPhone: "Teléfono", myBookings: "Mis viajes", history: "Historial", earnings: "Ganancias", profile: "Perfil" }
+};
+
+function isTrackingAllowed(booking){
+  if(!booking) return false;
+  const tripTime = new Date(booking.travel_date + "T" + booking.travel_time);
+  const now = new Date();
+  const diffMin = (tripTime - now) / 60000;
+  return diffMin <= 10 && diffMin >= -120;
+}
+
+function getPhoneLang(){
+  try {
+    const l = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+    if(l.startsWith("fr")) return "fr";
+    if(l.startsWith("ar")) return "ar";
+    if(l.startsWith("de")) return "de";
+    if(l.startsWith("es")) return "es";
+    if(l.startsWith("en")) return "en";
+    return "en";
+  } catch(e) { return "en"; }
+}
+
+function Splash({ lang }) {
+  return (
+    <div style={{ height: "100vh", background: "#E0F7F5", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
+      <style>{`
+        @keyframes drawG { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+        @keyframes pinDrop { 0% { transform: translateY(-120px) scale(0); opacity: 0; } 60% { transform: translateY(0) scale(1.2); opacity: 1; } 80% { transform: translateY(-12px) scale(1); } 100% { transform: translateY(0) scale(1); } }
+        @keyframes pinPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes letterUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; letter-spacing: 12px; } to { opacity: 1; letter-spacing: 6px; } }
+        @keyframes sparkle { 0%,100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+      `}</style>
+      <div style={{ position: "absolute", top: "28%", left: "22%", fontSize: 20, animation: "sparkle 1.2s 1.6s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "32%", right: "22%", fontSize: 16, animation: "sparkle 1.2s 2s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "42%", left: "28%", fontSize: 14, animation: "sparkle 1.2s 1.8s infinite" }}>⭐</div>
+      <div style={{ position: "relative", width: 230, height: 230 }}>
+        <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
+          <defs>
+            <linearGradient id="gMy" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#00C2A8" />
+              <stop offset="35%" stopColor="#4DD0C4" />
+              <stop offset="65%" stopColor="#00A99D" />
+              <stop offset="100%" stopColor="#0A2A4A" />
+            </linearGradient>
+          </defs>
+          <path d="M185 60 C 155 22, 95 18, 62 48 C 28 78, 26 132, 52 172 C 78 212, 138 222, 182 198 C 198 189, 208 175, 212 158 L 160 158 L 160 118 L 212 118"
+            stroke="url(#gMy)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"
+            style={{ strokeDasharray: 900, animation: "drawG 1.4s ease forwards" }} />
+          <path d="M175 70 C 150 40, 100 38, 74 62 C 48 86, 48 130, 72 162 C 96 194, 140 200, 172 182"
+            stroke="#4DD0C4" strokeWidth="2" opacity="0.5" strokeLinecap="round"
+            style={{ strokeDasharray: 600, animation: "drawG 1.4s 0.3s ease forwards" }} />
+        </svg>
+        <div style={{ position: "absolute", right: 18, bottom: 28, animation: "pinDrop 0.7s 1.3s both" }}>
+          <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: "#00C2A8", animation: "pinPulse 1.2s 2s infinite" }} />
+          <div style={{ width: 38, height: 38, background: "#00C2A8", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,194,168,0.4)" }}>
+            <div style={{ width: 14, height: 14, background: "white", borderRadius: "50%", transform: "rotate(45deg)" }} />
+          </div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 2, marginTop: -8 }}>
+        {"GO TRANSFER".split("").map((ch, i) => (
+          <span key={i} style={{ fontSize: 32, fontWeight: 900, color: "#0A2A4A", animation: `letterUp 0.5s ${1.8 + i * 0.06}s both`, letterSpacing: 1 }}>
+            {ch === " " ? "\u00A0" : ch}
+          </span>
+        ))}
+      </div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#007A6E", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN[lang] || SLOGAN.en} —</div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
+        </svg>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
+        </svg>
+      </div>
+      <div style={{ position: "absolute", bottom: 28, width: 120, height: 4, background: "#EDE6D6", borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#00C2A8,#4DD0C4,#007A6E)", borderRadius: 10 }} />
+      </div>
+    </div>
+  );
+}
+
+function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
+  const w = WELCOME_TEXT[lang] || WELCOME_TEXT.en;
+  const [showLang, setShowLang] = useState(false);
+  return (
+    <div style={{ minHeight: "100vh", background: "#F0FFFE", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "#0A0F1E", direction: lang==="ar" ? "rtl" : "ltr" }}>
+      <SunsetBG radius="0 0 28px 28px">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <b style={{ fontSize: 22, fontWeight: 900, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)", background: "rgba(0,60,55,0.28)", padding: "6px 10px", borderRadius: 10 }}>GO TRANSFER</b>
+          <div style={{ position: "relative" }}>
+            <button onClick={()=>setShowLang(!showLang)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
+              <Flag code={lang} size={24} />
+              <span style={{ fontSize: 10, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
+            </button>
+          </div>
+        </div>
+        <div style={{ marginTop: 28, textAlign: "center", background: "rgba(0,60,55,0.32)", borderRadius: 16, padding: "14px 10px", backdropFilter: "blur(4px)" }}>
+          <b style={{ fontSize: 24, display: "block", lineHeight: 1.2, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)" }}>{w.title}</b>
+          <span style={{ fontSize: 14, color: "white", textShadow: "0 1px 6px rgba(0,60,55,0.9)", display: "block", marginTop: 6, fontWeight: 700 }}>{w.sub}</span>
+        </div>
+      </SunsetBG>
+
+      {showLang && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 10000, display: "flex", alignItems: "flex-end", justifyContent: "center" }} onClick={()=>setShowLang(false)}>
+          <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: "16px 14px 22px", maxHeight: "70vh", overflowY: "auto" }} onClick={e=>e.stopPropagation()}>
+            <div style={{ width: 40, height: 4, background: "#DDD", borderRadius: 10, margin: "0 auto 12px" }} />
+            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>🌍 Choose language - Choisir la langue</b>
+            {LANG_LIST.map(l => (
+              <button key={l.code} onClick={()=>{ setLang(l.code); setShowLang(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left", borderRadius: 12, marginBottom: 4 }}>
+                <Flag code={l.code} size={32} />
+                <span style={{ fontSize: 17, fontWeight: 700, color: "#333" }}>{l.label}</span>
+                {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900, fontSize: 18 }}>✓</span>}
+              </button>
+            ))}
+            <button onClick={()=>setShowLang(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>Fermer - إغلاق</button>
+          </div>
+        </div>
+      )}
+
+      <div style={{ padding: "20px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
+        <button onClick={onRider} style={{ background: DARK, border: 0, borderRadius: 18, padding: "18px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 10px 25px rgba(10,15,30,0.25)" }}>
+          <span style={{ width: 52, height: 52, background: "white", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>🧳</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 19, color: "white" }}>{w.rider}</b>
+            <span style={{ fontSize: 12, color: "#A7E8E0" }}>{w.riderSub}</span>
+          </span>
+          <span style={{ fontSize: 22, color: "white" }}>→</span>
+        </button>
+
+        <button onClick={onDriver} style={{ background: "white", border: "1px solid #D6F0EC", borderRadius: 18, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 8px 20px rgba(10,15,30,0.06)" }}>
+          <span style={{ width: 48, height: 48, background: "#E0F7F5", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🚕</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 17, color: "#0A0F1E" }}>{w.driver}</b>
+            <span style={{ fontSize: 12, color: "#888" }}>{w.driverSub}</span>
+          </span>
+          <span style={{ fontSize: 20, color: "#0A0F1E" }}>→</span>
+        </button>
+
+        <button onClick={onHasAccount} style={{ background: "transparent", border: "1px solid #B8E8E0", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
+          {w.hasAccount}
+        </button>
+
+        <div style={{ textAlign: "center", fontSize: 11, color: "#AAA", marginTop: "auto", padding: "10px 0 4px" }}>
+          Agadir • Marrakech • Casablanca • Essaouira
+        </div>
+      </div>
+    </div>
+  );
+}
 function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy }) {
-  const mapRef = useRef(null);
-  const mapInstance = useRef(null);
-  const markersRef = useRef([]);
-  const circleRef = useRef(null);
   const [isFull, setIsFull] = useState(false);
   const pressTimer = useRef(null);
   function startPress(){ pressTimer.current = setTimeout(()=> setIsFull(true), 600); }
   function endPress(){ if(pressTimer.current) clearTimeout(pressTimer.current); }
-  useEffect(() => {
-    if (!mapRef.current) return;
-    if (!mapInstance.current) {
-      const map = L.map(mapRef.current, { zoomControl: false, attributionControl: false, worldCopyJump: false, maxBounds: [[-90,-180],[90,180]], maxBoundsViscosity: 1.0, minZoom: 2, maxZoom: 19 }).setView([30.4278,-9.5981], 11);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, noWrap: true, attribution: "" }).addTo(map);
-      mapInstance.current = map;
-      setTimeout(()=> map.invalidateSize(), 300);
-      setTimeout(()=> map.invalidateSize(), 800);
-    }
-    const map = mapInstance.current; if (!map) return;
-    markersRef.current.forEach(m => { try{ map.removeLayer(m); }catch(e){} }); markersRef.current = [];
-    if (circleRef.current) { try{ map.removeLayer(circleRef.current); }catch(e){} circleRef.current = null; }
-    if (COORDS[pickup]) markersRef.current.push(L.marker(COORDS[pickup], { icon: PIN_ORANGE() }).addTo(map).bindPopup(pickup));
-    if (COORDS[dropoff]) markersRef.current.push(L.marker(COORDS[dropoff], { icon: PIN_TEAL() }).addTo(map).bindPopup(dropoff));
-    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚕 Driver").openPopup());
-    if (isDriver && !driverPos) {
-      markersRef.current.push(L.marker([30.4278, -9.5981], { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 You are here").openPopup());
-      map.setView([30.4278, -9.5981], 14);
-    }
-    if (riderPos && !userPos) markersRef.current.push(L.marker(riderPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 " + PWORD_CAP));
-    if (userPos && !isTrack) {
-      const blueIcon = L.divIcon({ className: "", iconSize: [22,22], iconAnchor: [11,11], html: `<div style="width:22px;height:22px;background:#2E7DFF;border:3px solid white;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,0.4)"></div>` });
-      markersRef.current.push(L.marker(userPos, { icon: blueIcon }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
-      if (accuracy) { circleRef.current = L.circle(userPos, { radius: accuracy, color: "#2E7DFF", fillColor: "#2E7DFF", fillOpacity: 0.12, weight: 1 }).addTo(map); }
-      map.setView(userPos, 16);
-      setTimeout(()=> map.invalidateSize(), 200);
-      return;
-    }
-    if (isTrack && (driverPos || riderPos)) {
-      const points = [];
-      if (driverPos) points.push(driverPos);
-      if (riderPos) points.push(riderPos);
-      if (COORDS[pickup]) points.push(COORDS[pickup]);
-      map.fitBounds(points, { padding: [60,60], maxZoom: 15 });
-    } else if (COORDS[pickup] && COORDS[dropoff] && !isDriver) {
-      map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [50,50] });
-    }
-    setTimeout(()=> map.invalidateSize(), 200);
-  }, [pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy]);
-  useEffect(()=>{ if(mapInstance.current){ setTimeout(()=> mapInstance.current.invalidateSize(), 300); } }, [isFull]);
+  const center = userPos ? `${userPos[0]},${userPos[1]}` : (driverPos ? `${driverPos[0]},${driverPos[1]}` : "30.4278,-9.5981");
+  const mapUrl = `https://maps.google.com/maps?q=${center}&z=${userPos ? 16 : 11}&output=embed`;
+  const mapBox = (
+    <div onTouchStart={startPress} onTouchEnd={endPress} onTouchMove={endPress} onMouseDown={startPress} onMouseUp={endPress} onMouseLeave={endPress}
+      style={{ height: isFull ? "100%" : (isTrack ? "360px" : "304px"), minHeight: isFull ? "400px" : "304px", width: "100%", flex: isFull ? 1 : "none", borderRadius: isFull ? 0 : 22, overflow: "hidden", background: "#D6EAF8", position: "relative", border: isFull ? "none" : "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)" }}>
+      <iframe title="GO TRANSFER Map" src={mapUrl} style={{ width: "100%", height: "100%", border: 0 }} loading="lazy" allowFullScreen />
+      {userPos && (
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", pointerEvents: "none", zIndex: 10 }}>
+          <div style={{ width: 22, height: 22, background: "#2E7DFF", border: "3px solid white", borderRadius: "50%", boxShadow: "0 2px 10px rgba(0,0,0,0.4)" }} />
+          {accuracy && <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 80, height: 80, background: "rgba(46,125,255,0.15)", borderRadius: "50%", border: "1px solid rgba(46,125,255,0.3)" }} />}
+        </div>
+      )}
+      <div style={{ position: "absolute", bottom: 10, left: 10, right: 10, background: "white", borderRadius: 12, padding: "8px 10px", fontSize: 12, fontWeight: 800, boxShadow: "0 4px 12px rgba(0,0,0,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span>📍 {pickup} → {dropoff}</span>
+        {userPos && <span style={{ color: "#2E7DFF" }}>● Vous êtes ici</span>}
+      </div>
+    </div>
+  );
   return (
     <div style={ isFull ? { position: "fixed", inset: 0, background: "white", zIndex: 9999, display: "flex", flexDirection: "column" } : { position: "relative" } }>
       {isFull && (
@@ -55,34 +298,21 @@ function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDri
           <button onClick={()=>setIsFull(false)} style={{ background: "white", border: 0, padding: "8px 14px", borderRadius: 20, fontWeight: 900 }}>✕ Fermer</button>
         </div>
       )}
-      <div ref={mapRef} onTouchStart={startPress} onTouchEnd={endPress} onTouchMove={endPress} onMouseDown={startPress} onMouseUp={endPress} onMouseLeave={endPress}
-        style={{ height: isFull ? "100%" : (isTrack ? "360px" : "304px"), minHeight: isFull ? "400px" : "304px", width: "100%", flex: isFull ? 1 : "none", borderRadius: isFull ? 0 : 22, overflow: "hidden", background: "#D6EAF8", position: "relative", zIndex: 1, border: isFull ? "none" : "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)", touchAction: "pan-x pan-y" }} />
+      {mapBox}
       {!isFull && <div style={{ position: "absolute", top: 8, right: 8, background: "rgba(255,255,255,0.9)", padding: "5px 10px", borderRadius: 20, fontSize: 11, fontWeight: 800, zIndex: 500, pointerEvents: "none" }}>👆 ضغط مطولا للشاشة الكاملة</div>}
     </div>
   );
 }
 
 function DriverRiderMap({ driverPos, riderPos }) {
-  const mapRef = useRef(null);
-  const mapInstance = useRef(null);
-  const markersRef = useRef([]);
-  useEffect(() => {
-    if (mapRef.current && !mapInstance.current) {
-      const map = L.map(mapRef.current, { zoomControl: false, attributionControl: false, worldCopyJump: false, maxBounds: [[-90,-180],[90,180]], maxBoundsViscosity: 1.0, minZoom: 2, maxZoom: 19 }).setView([30.4278,-9.5981], 16);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, noWrap: true, attribution: "" }).addTo(map);
-      mapInstance.current = map;
-      setTimeout(()=> map.invalidateSize(), 300);
-    }
-    const map = mapInstance.current; if (!map) return;
-    markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
-    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Driver").openPopup());
-    else markersRef.current.push(L.marker([30.4278,-9.5981], { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Driver").openPopup());
-    if (riderPos) markersRef.current.push(L.marker(riderPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 " + PWORD_CAP));
-    if (driverPos && riderPos) { map.fitBounds([driverPos, riderPos], { padding: [40,40], maxZoom: 16, minZoom: 16 }); }
-    else if (driverPos) { map.setView(driverPos, 16); } else { map.setView([30.4278,-9.5981], 16); }
-    setTimeout(()=> map.invalidateSize(), 200);
-  }, [driverPos, riderPos]);
-  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9" }} />;
+  const center = driverPos ? `${driverPos[0]},${driverPos[1]}` : "30.4278,-9.5981";
+  const mapUrl = `https://maps.google.com/maps?q=${center}&z=16&output=embed`;
+  return (
+    <div style={{ height: "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", border: "1px solid #F3EAD9" }}>
+      <iframe title="Driver Map" src={mapUrl} style={{ width: "100%", height: "100%", border: 0 }} loading="lazy" />
+      <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", borderRadius: 12, padding: "8px 10px", fontSize: 12, fontWeight: 800 }}>🚗 Moi • 📍 {PWORD_CAP}</div>
+    </div>
+  );
 }
 
 function App() {
@@ -306,8 +536,6 @@ function App() {
   return (
     <div style={{ fontFamily: "system-ui", background: BG, minHeight: "100vh", paddingBottom: mode==="driver" && driverUser ? 80 : 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
       <style>{`
-        .leaflet-control-attribution { display: none !important; }
-        .leaflet-control-zoom { display: none !important; }
         @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
         @keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
         @keyframes bounceBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -596,290 +824,6 @@ function App() {
           <button onClick={()=>setDriverTab("profile")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="profile" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>👤<span>Profile</span></button>
         </div>
       )}
-    </div>
-  );
-}
-import { useState, useEffect, useRef } from "react";
-import { supabase } from "./supabase";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
-
-const DARK = "#0A0F1E";
-const GOLD = "#FF6B35";
-const TEAL = "#00C2A8";
-const TEXT_DARK = "#0A0F1E";
-const GRAD = "linear-gradient(90deg,#0A0F1E,#00C2A8,#4DD0C4,#A7E8E0)";
-const BG = "#FFFBF2";
-const CREAM = "#FFF4E6";
-const PWORD = "Pass" + "enger";
-const PWORD_CAP = "Pass" + "enger";
-const PWORD_PLURAL = "Pass" + "engers";
-const COL_RIDERS = "pass" + "engers";
-
-function SunsetBG({ children, radius = "0 0 28px 28px" }) {
-  return (
-    <div style={{ position: "relative", overflow: "visible", borderRadius: radius, background: "linear-gradient(180deg,#007A6E 0%,#00A99D 22%,#00C2A8 42%,#4DD0C4 58%,#A7E8E0 74%,#E0F7F5 100%)", padding: "16px 12px 18px", color: "white", boxShadow: "0 12px 30px rgba(0,122,110,0.25)" }}>
-      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", borderRadius: radius }}>
-        <div style={{ position: "absolute", top: "30%", right: "12%", width: 62, height: 62, borderRadius: "50%", background: "radial-gradient(circle,#FFFFFF 0%,#E0F7F5 40%,#A7E8E0 75%,#4DD0C4 100%)", boxShadow: "0 0 30px 8px rgba(255,255,255,0.45)", opacity: 0.9 }} />
-        <div style={{ position: "absolute", top: "62%", left: 0, right: 0, height: 60, background: "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,194,168,0.15) 40%, rgba(0,122,110,0.35) 100%)" }} />
-        <div style={{ position: "absolute", top: "68%", left: "8%", width: 80, height: 2, background: "rgba(255,255,255,0.45)", borderRadius: 10 }} />
-        <div style={{ position: "absolute", top: "74%", left: "52%", width: 110, height: 2, background: "rgba(255,255,255,0.35)", borderRadius: 10 }} />
-        <div style={{ position: "absolute", top: "80%", left: "22%", width: 55, height: 2, background: "rgba(255,255,255,0.28)", borderRadius: 10 }} />
-        <div style={{ position: "absolute", top: "58%", right: "12%", width: 52, height: 10, background: "rgba(255,255,255,0.28)", borderRadius: "50%", filter: "blur(4px)" }} />
-        <div style={{ position: "absolute", top: 10, left: 14, fontSize: 11, opacity: 0.7 }}>✨</div>
-        <div style={{ position: "absolute", top: 16, right: 28, fontSize: 9, opacity: 0.6 }}>⭐</div>
-      </div>
-      <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
-    </div>
-  );
-}
-
-const GLASS = { background: "rgba(255,255,255,0.22)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)" };
-const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
-
-const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
-const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
-
-function makePinIcon(color = "#00C2A8", emoji = "") {
-  return L.divIcon({
-    className: "",
-    iconSize: [46, 56],
-    iconAnchor: [23, 54],
-    popupAnchor: [0, -52],
-    html: `<div style="width:46px;height:46px;background:${color};border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,0.35);border:2px solid white;"><div style="width:20px;height:20px;background:white;border-radius:50%;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:14px;">${emoji}</div></div>`
-  });
-}
-const PIN_TEAL = () => makePinIcon("#00C2A8", "");
-const PIN_ORANGE = () => makePinIcon("#FF6B35", "");
-const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
-
-const MODE_LABELS = {
-  fr: { rider: "Client", driver: "Chauffeur" },
-  ar: { rider: "مسافر", driver: "سائق" },
-  en: { rider: PWORD_CAP, driver: "Driver" },
-  de: { rider: "Passagier", driver: "Fahrer" },
-  es: { rider: "Pasajero", driver: "Conductor" }
-};
-
-function RiderIcon({ active, lang }) {
-  const label = (MODE_LABELS[lang] || MODE_LABELS.en).rider;
-  return (
-    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🧳</span>
-      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{label}</span>
-    </span>
-  );
-}
-function DriverIcon({ active, lang }) {
-  const label = (MODE_LABELS[lang] || MODE_LABELS.en).driver;
-  return (
-    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🚕</span>
-      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{label}</span>
-    </span>
-  );
-}
-function InstallIcon() {
-  return (
-    <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22 }}>
-      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#00C2A8", animation: "pulseRing 1.6s infinite" }} />
-      <span style={{ position: "relative", width: 20, height: 20, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, animation: "bounceArrow 1s infinite" }}>⬇️</span>
-    </span>
-  );
-}
-
-function Flag({ code, size = 26 }) {
-  const w = size, h = Math.round(size * 0.7);
-  const base = { width: w, height: h, borderRadius: 4, overflow: "hidden", position: "relative", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.25)", border: "1px solid rgba(0,0,0,0.1)" };
-  if (code === "fr") return <div style={{ ...base, display: "flex" }}><div style={{ flex: 1, background: "#0055A4" }} /><div style={{ flex: 1, background: "white" }} /><div style={{ flex: 1, background: "#EF4135" }} /></div>;
-  if (code === "ar") return <div style={{ ...base, background: "#C1272D", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontSize: size * 0.55, color: "#006233", lineHeight: 1 }}>✦</div></div>;
-  if (code === "en") return <div style={{ ...base, background: "white" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.28, marginTop: -h * 0.14, background: "#CE1124" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.28, marginLeft: -w * 0.14, background: "#CE1124" }} /></div>;
-  if (code === "de") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#000" }} /><div style={{ flex: 1, background: "#DD0000" }} /><div style={{ flex: 1, background: "#FFCE00" }} /></div>;
-  if (code === "es") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#AA151B" }} /><div style={{ flex: 2, background: "#F1BF00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.35 }}>👑</div><div style={{ flex: 1, background: "#AA151B" }} /></div>;
-  return null;
-}
-
-const LANG_LIST = [
-  { code: "fr", label: "Français" },
-  { code: "ar", label: "العربية" },
-  { code: "en", label: "English" },
-  { code: "de", label: "Deutsch" },
-  { code: "es", label: "Español" },
-];
-
-const SLOGAN = {
-  fr: "✨ Votre Voyage, Notre Priorité",
-  ar: "✨ رحلتك هي الأولوية ديالنا",
-  en: "✨ Your Trip, Our Priority",
-  de: "✨ Ihre Reise, Unsere Priorität",
-  es: "✨ Tu Viaje, Nuestra Prioridad",
-};
-
-const WELCOME_TEXT = {
-  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", rider: "Je suis passager", riderSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Khdem m3ana w rbeh", hasAccount: "J'ai déjà un compte" },
-  ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", rider: "أنا مسافر", riderSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب" },
-  en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", rider: "I am a " + PWORD_CAP, riderSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account" },
-  de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", rider: "Ich bin Passagier", riderSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto" },
-  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", rider: "Soy pasajero", riderSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
-};
-
-const LANGS = {
-  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Compte Passager", riderSub: "Garde tes voyages - حفظ الرحلات ديالك", createAccount: "Créer un compte", loginRider: "J'ai déjà un compte - دخول", riderName: "Nom - السمية", riderPhone: "Téléphone - الهاتف", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil" },
-  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", rider: PWORD_CAP, suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 حساب المسافر", riderSub: "حفظ الرحلات ديالك", createAccount: "فتح حساب", loginRider: "عندي حساب - دخول", riderName: "السمية", riderPhone: "الهاتف", myBookings: "الرحلات ديالي", history: "التاريخ", earnings: "الأرباح", profile: "البروفيل" },
-  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location", shareRider: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 " + PWORD_CAP + " Account", riderSub: "Save your trips", createAccount: "Create account", loginRider: "I have an account - Login", riderName: "Name", riderPhone: "Phone", myBookings: "My trips", history: "History", earnings: "Earnings", profile: "Profile" },
-  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Share my location", shareRider: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Passagier Konto", riderSub: "Speichere deine Fahrten", createAccount: "Konto erstellen", loginRider: "Ich habe ein Konto - Anmelden", riderName: "Name", riderPhone: "Telefon", myBookings: "Meine Fahrten", history: "Verlauf", earnings: "Verdienst", profile: "Profil" },
-  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Seguimiento", install: "INSTALL", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "Bookings", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Share my location", shareRider: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Cuenta Pasajero", riderSub: "Guarda tus viajes", createAccount: "Crear cuenta", loginRider: "Ya tengo cuenta - Entrar", riderName: "Nombre", riderPhone: "Teléfono", myBookings: "Mis viajes", history: "Historial", earnings: "Ganancias", profile: "Perfil" }
-};
-
-function isTrackingAllowed(booking){
-  if(!booking) return false;
-  const tripTime = new Date(booking.travel_date + "T" + booking.travel_time);
-  const now = new Date();
-  const diffMin = (tripTime - now) / 60000;
-  return diffMin <= 10 && diffMin >= -120;
-}
-
-function getPhoneLang(){
-  try {
-    const l = (navigator.language || navigator.userLanguage || "en").toLowerCase();
-    if(l.startsWith("fr")) return "fr";
-    if(l.startsWith("ar")) return "ar";
-    if(l.startsWith("de")) return "de";
-    if(l.startsWith("es")) return "es";
-    if(l.startsWith("en")) return "en";
-    return "en";
-  } catch(e) { return "en"; }
-}
-
-function Splash({ lang }) {
-  return (
-    <div style={{ height: "100vh", background: "#E0F7F5", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
-      <style>{`
-        @keyframes drawG { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
-        @keyframes pinDrop { 0% { transform: translateY(-120px) scale(0); opacity: 0; } 60% { transform: translateY(0) scale(1.2); opacity: 1; } 80% { transform: translateY(-12px) scale(1); } 100% { transform: translateY(0) scale(1); } }
-        @keyframes pinPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
-        @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @keyframes letterUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        @keyframes fadeIn { from { opacity: 0; letter-spacing: 12px; } to { opacity: 1; letter-spacing: 6px; } }
-        @keyframes sparkle { 0%,100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
-      `}</style>
-      <div style={{ position: "absolute", top: "28%", left: "22%", fontSize: 20, animation: "sparkle 1.2s 1.6s infinite" }}>✨</div>
-      <div style={{ position: "absolute", top: "32%", right: "22%", fontSize: 16, animation: "sparkle 1.2s 2s infinite" }}>✨</div>
-      <div style={{ position: "absolute", top: "42%", left: "28%", fontSize: 14, animation: "sparkle 1.2s 1.8s infinite" }}>⭐</div>
-      <div style={{ position: "relative", width: 230, height: 230 }}>
-        <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
-          <defs>
-            <linearGradient id="gMy" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00C2A8" />
-              <stop offset="35%" stopColor="#4DD0C4" />
-              <stop offset="65%" stopColor="#00A99D" />
-              <stop offset="100%" stopColor="#0A2A4A" />
-            </linearGradient>
-          </defs>
-          <path d="M185 60 C 155 22, 95 18, 62 48 C 28 78, 26 132, 52 172 C 78 212, 138 222, 182 198 C 198 189, 208 175, 212 158 L 160 158 L 160 118 L 212 118"
-            stroke="url(#gMy)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"
-            style={{ strokeDasharray: 900, animation: "drawG 1.4s ease forwards" }} />
-          <path d="M175 70 C 150 40, 100 38, 74 62 C 48 86, 48 130, 72 162 C 96 194, 140 200, 172 182"
-            stroke="#4DD0C4" strokeWidth="2" opacity="0.5" strokeLinecap="round"
-            style={{ strokeDasharray: 600, animation: "drawG 1.4s 0.3s ease forwards" }} />
-        </svg>
-        <div style={{ position: "absolute", right: 18, bottom: 28, animation: "pinDrop 0.7s 1.3s both" }}>
-          <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: "#00C2A8", animation: "pinPulse 1.2s 2s infinite" }} />
-          <div style={{ width: 38, height: 38, background: "#00C2A8", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,194,168,0.4)" }}>
-            <div style={{ width: 14, height: 14, background: "white", borderRadius: "50%", transform: "rotate(45deg)" }} />
-          </div>
-        </div>
-      </div>
-      <div style={{ display: "flex", gap: 2, marginTop: -8 }}>
-        {"GO TRANSFER".split("").map((ch, i) => (
-          <span key={i} style={{ fontSize: 32, fontWeight: 900, color: "#0A2A4A", animation: `letterUp 0.5s ${1.8 + i * 0.06}s both`, letterSpacing: 1 }}>
-            {ch === " " ? "\u00A0" : ch}
-          </span>
-        ))}
-      </div>
-      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#007A6E", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN[lang] || SLOGAN.en} —</div>
-      <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
-        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
-          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
-          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
-        </svg>
-        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
-          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
-          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
-        </svg>
-      </div>
-      <div style={{ position: "absolute", bottom: 28, width: 120, height: 4, background: "#EDE6D6", borderRadius: 10, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#00C2A8,#4DD0C4,#007A6E)", borderRadius: 10 }} />
-      </div>
-    </div>
-  );
-}
-
-function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
-  const w = WELCOME_TEXT[lang] || WELCOME_TEXT.en;
-  const [showLang, setShowLang] = useState(false);
-  return (
-    <div style={{ minHeight: "100vh", background: "#F0FFFE", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "#0A0F1E", direction: lang==="ar" ? "rtl" : "ltr" }}>
-      <SunsetBG radius="0 0 28px 28px">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <b style={{ fontSize: 22, fontWeight: 900, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)", background: "rgba(0,60,55,0.28)", padding: "6px 10px", borderRadius: 10 }}>GO TRANSFER</b>
-          <div style={{ position: "relative" }}>
-            <button onClick={()=>setShowLang(!showLang)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
-              <Flag code={lang} size={24} />
-              <span style={{ fontSize: 10, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
-            </button>
-          </div>
-        </div>
-        <div style={{ marginTop: 28, textAlign: "center", background: "rgba(0,60,55,0.32)", borderRadius: 16, padding: "14px 10px", backdropFilter: "blur(4px)" }}>
-          <b style={{ fontSize: 24, display: "block", lineHeight: 1.2, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)" }}>{w.title}</b>
-          <span style={{ fontSize: 14, color: "white", textShadow: "0 1px 6px rgba(0,60,55,0.9)", display: "block", marginTop: 6, fontWeight: 700 }}>{w.sub}</span>
-        </div>
-      </SunsetBG>
-
-      {showLang && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 10000, display: "flex", alignItems: "flex-end", justifyContent: "center" }} onClick={()=>setShowLang(false)}>
-          <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: "16px 14px 22px", maxHeight: "70vh", overflowY: "auto" }} onClick={e=>e.stopPropagation()}>
-            <div style={{ width: 40, height: 4, background: "#DDD", borderRadius: 10, margin: "0 auto 12px" }} />
-            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>🌍 Choose language - Choisir la langue</b>
-            {LANG_LIST.map(l => (
-              <button key={l.code} onClick={()=>{ setLang(l.code); setShowLang(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left", borderRadius: 12, marginBottom: 4 }}>
-                <Flag code={l.code} size={32} />
-                <span style={{ fontSize: 17, fontWeight: 700, color: "#333" }}>{l.label}</span>
-                {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900, fontSize: 18 }}>✓</span>}
-              </button>
-            ))}
-            <button onClick={()=>setShowLang(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>Fermer - إغلاق</button>
-          </div>
-        </div>
-      )}
-
-      <div style={{ padding: "20px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-        <button onClick={onRider} style={{ background: DARK, border: 0, borderRadius: 18, padding: "18px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 10px 25px rgba(10,15,30,0.25)" }}>
-          <span style={{ width: 52, height: 52, background: "white", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>🧳</span>
-          <span style={{ flex: 1 }}>
-            <b style={{ display: "block", fontSize: 19, color: "white" }}>{w.rider}</b>
-            <span style={{ fontSize: 12, color: "#A7E8E0" }}>{w.riderSub}</span>
-          </span>
-          <span style={{ fontSize: 22, color: "white" }}>→</span>
-        </button>
-
-        <button onClick={onDriver} style={{ background: "white", border: "1px solid #D6F0EC", borderRadius: 18, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 8px 20px rgba(10,15,30,0.06)" }}>
-          <span style={{ width: 48, height: 48, background: "#E0F7F5", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🚕</span>
-          <span style={{ flex: 1 }}>
-            <b style={{ display: "block", fontSize: 17, color: "#0A0F1E" }}>{w.driver}</b>
-            <span style={{ fontSize: 12, color: "#888" }}>{w.driverSub}</span>
-          </span>
-          <span style={{ fontSize: 20, color: "#0A0F1E" }}>→</span>
-        </button>
-
-        <button onClick={onHasAccount} style={{ background: "transparent", border: "1px solid #B8E8E0", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
-          {w.hasAccount}
-        </button>
-
-        <div style={{ textAlign: "center", fontSize: 11, color: "#AAA", marginTop: "auto", padding: "10px 0 4px" }}>
-          Agadir • Marrakech • Casablanca • Essaouira
-        </div>
-      </div>
     </div>
   );
 }
