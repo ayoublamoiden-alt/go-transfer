@@ -27,21 +27,20 @@ const PIN_TEAL = () => makePinIcon("#00C2A8", "");
 const PIN_ORANGE = () => makePinIcon("#FF6B35", "");
 const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
 
+// 🧳 CLIENT - كيمشي و كيتهز
 function ClientIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <span style={{ width: 14, height: 14, borderRadius: 50, background: "#3A6EA5" }} />
-        <span style={{ width: 28, height: 14, borderRadius: "14px 14px 4px 4px", background: "#3A6EA5", marginTop: 2 }} />
-      </span>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite" }}>🧳</span>
       <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Client</span>
     </span>
   );
 }
+// 🚕 CHAUFFEUR - كيسوق و كيتحرك
 function DriverIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ fontSize: 26, lineHeight: 1 }}>🚕</span>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite" }}>🚕</span>
       <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Chauffeur</span>
     </span>
   );
@@ -432,6 +431,8 @@ function App() {
         @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
         @keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
         @keyframes bounceBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+        @keyframes driveMove { 0%,100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(2px) rotate(1deg); } 50% { transform: translateX(0) rotate(0deg); } 75% { transform: translateX(-2px) rotate(-1deg); } }
+        @keyframes walkMove { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3px) rotate(-4deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-2px) rotate(4deg); } }
       `}</style>
       <div style={{ background: GRAD, padding: "14px 12px 14px", borderRadius: "0 0 24px 24px", color: "white", position: "relative", overflow: "hidden" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
@@ -465,7 +466,6 @@ function App() {
             <button onClick={()=>setMode("driver")} style={{ padding: "6px 8px", borderRadius: 12, border: 0, background: mode==="driver" ? "white" : "transparent", cursor: "pointer", boxShadow: mode==="driver" ? "0 4px 12px rgba(0,0,0,0.15)" : "none" }}>
               <DriverIcon active={mode==="driver"} />
             </button>
-            <button onClick={()=>setMode("track")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="track"?"white":"rgba(255,255,255,0.25)", color: mode==="track"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.suivi}</button>
           </div>
         </div>
         {!isInstalled && (
