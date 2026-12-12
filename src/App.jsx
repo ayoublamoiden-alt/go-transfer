@@ -27,23 +27,31 @@ const PIN_TEAL = () => makePinIcon("#00C2A8", "");
 const PIN_ORANGE = () => makePinIcon("#FF6B35", "");
 const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
 
-// 🎨 أيقونات متحركة - INSTALL / DRIVER / CLIENT
-function InstallIcon() {
+function ClientIcon({ active }) {
   return (
-    <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 32, height: 32 }}>
-      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#FF6B35", animation: "pulseRing 1.6s infinite" }} />
-      <span style={{ position: "relative", width: 28, height: 28, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, animation: "bounceArrow 1s infinite" }}>⬇️</span>
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <span style={{ width: 14, height: 14, borderRadius: 50, background: "#3A6EA5" }} />
+        <span style={{ width: 28, height: 14, borderRadius: "14px 14px 4px 4px", background: "#3A6EA5", marginTop: 2 }} />
+      </span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Client</span>
     </span>
   );
 }
 function DriverIcon({ active }) {
   return (
-    <span style={{ width: 34, height: 34, borderRadius: 50, background: active ? DARK : "rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, animation: active ? "spinSlow 3s linear infinite" : "none", border: "2px solid #FFD88A" }}>🚗</span>
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ fontSize: 26, lineHeight: 1 }}>🚕</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Chauffeur</span>
+    </span>
   );
 }
-function ClientIcon({ active }) {
+function InstallIcon() {
   return (
-    <span style={{ width: 34, height: 34, borderRadius: 50, background: active ? TEAL : "rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, animation: active ? "wiggle 1.5s infinite" : "none", border: "2px solid #FFD88A" }}>🧳</span>
+    <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22 }}>
+      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#FF6B35", animation: "pulseRing 1.6s infinite" }} />
+      <span style={{ position: "relative", width: 20, height: 20, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, animation: "bounceArrow 1s infinite" }}>⬇️</span>
+    </span>
   );
 }
 
@@ -65,6 +73,14 @@ const LANG_LIST = [
   { code: "de", label: "Deutsch" },
   { code: "es", label: "Español" },
 ];
+
+const SLOGAN = {
+  fr: "✨ Votre Voyage, Notre Priorité",
+  ar: "✨ رحلتك هي الأولوية ديالنا",
+  en: "✨ Your Trip, Our Priority",
+  de: "✨ Ihre Reise, Unsere Priorität",
+  es: "✨ Tu Viaje, Nuestra Prioridad",
+};
 
 const LANGS = {
   fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", client: "Client", suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" },
@@ -128,7 +144,7 @@ function Splash() {
           </span>
         ))}
       </div>
-      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>— TOURIST TRANSPORT —</div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN.fr} —</div>
       <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
         <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
           <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
@@ -184,6 +200,33 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack, is
     setTimeout(()=> map.invalidateSize(), 200);
   }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver]);
   return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8" }} />;
+}
+
+function DriverCustomerMap({ driverPos, customerPos }) {
+  const mapRef = useRef(null);
+  const mapInstance = useRef(null);
+  const markersRef = useRef([]);
+  useEffect(() => {
+    if (mapRef.current && !mapInstance.current) {
+      const map = L.map(mapRef.current, { zoomControl: false }).setView([30.4278,-9.5981], 16);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      mapInstance.current = map;
+    }
+    const map = mapInstance.current; if (!map) return;
+    markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
+    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Chauffeur").openPopup());
+    else markersRef.current.push(L.marker([30.4278,-9.5981], { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Chauffeur").openPopup());
+    if (customerPos) markersRef.current.push(L.marker(customerPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 Client"));
+    if (driverPos && customerPos) {
+      map.fitBounds([driverPos, customerPos], { padding: [40,40], maxZoom: 16, minZoom: 16 });
+    } else if (driverPos) {
+      map.setView(driverPos, 16);
+    } else {
+      map.setView([30.4278,-9.5981], 16);
+    }
+    setTimeout(()=> map.invalidateSize(), 200);
+  }, [driverPos, customerPos]);
+  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8" }} />;
 }
 
 export default function App() {
@@ -389,17 +432,14 @@ export default function App() {
       <style>{`
         @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
         @keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes wiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
         @keyframes bounceBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
       `}</style>
-      <div style={{ background: GRAD, padding: "18px 16px 26px", borderRadius: "0 0 24px 24px", color: "white", position: "relative" }}>
+      <div style={{ background: GRAD, padding: "18px 16px 16px", borderRadius: "0 0 24px 24px", color: "white", position: "relative" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <div style={{ width: 44, height: 44, borderRadius: 50, border: "3px solid #FFD88A", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, background: "rgba(255,255,255,0.15)" }}>🧭</div>
             <div>
               <b style={{ fontSize: 22, display: "block", lineHeight: 1 }}>GO TRANSFER</b>
-              <span style={{ fontSize: 11, letterSpacing: 2, color: "#FFD88A", fontWeight: 800 }}>{mode==="driver" ? "DRIVER MODE" : mode==="track" ? "TRACKING MODE" : "TOURIST TRANSPORT"}</span>
+              <span style={{ fontSize: 10, letterSpacing: 0.5, color: "#FFD88A", fontWeight: 800, whiteSpace: "nowrap" }}>{SLOGAN[lang]}</span>
             </div>
             <div style={{ position: "relative" }}>
               <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "6px 8px", display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
@@ -419,15 +459,19 @@ export default function App() {
               )}
             </div>
           </div>
-          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <button onClick={()=>setMode("client")} style={{ padding: "6px 8px", borderRadius: 12, border: 0, background: mode==="client"?"white":"rgba(255,255,255,0.25)", color: mode==="client"?TEXT_DARK:"white", fontWeight: 900, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}><ClientIcon active={mode==="client"} />{t.client}</button>
-            <button onClick={()=>setMode("driver")} style={{ padding: "6px 8px", borderRadius: 12, border: 0, background: mode==="driver"?"white":"rgba(255,255,255,0.25)", color: mode==="driver"?TEXT_DARK:"white", fontWeight: 900, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}><DriverIcon active={mode==="driver"} />{t.driver}</button>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button onClick={()=>setMode("client")} style={{ padding: "8px 12px", borderRadius: 14, border: 0, background: mode==="client" ? "rgba(255,255,255,0.35)" : "transparent", cursor: "pointer" }}>
+              <ClientIcon active={mode==="client"} />
+            </button>
+            <button onClick={()=>setMode("driver")} style={{ padding: "8px 12px", borderRadius: 14, border: 0, background: mode==="driver" ? "white" : "transparent", cursor: "pointer", boxShadow: mode==="driver" ? "0 4px 12px rgba(0,0,0,0.15)" : "none" }}>
+              <DriverIcon active={mode==="driver"} />
+            </button>
             <button onClick={()=>setMode("track")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="track"?"white":"rgba(255,255,255,0.25)", color: mode==="track"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.suivi}</button>
           </div>
         </div>
         {!isInstalled && (
-          <button onClick={handleInstallClick} style={{ width: "100%", marginTop: 14, background: "white", color: TEXT_DARK, padding: "10px 13px", border: 0, borderRadius: 14, fontWeight: 900, cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, animation: "bounceBtn 1.6s infinite", boxShadow: "0 8px 20px rgba(0,0,0,0.2)" }}>
-            <InstallIcon /> {t.install} <span style={{ background: GRAD, color: "white", padding: "4px 10px", borderRadius: 20, fontSize: 12 }}>FREE</span>
+          <button onClick={handleInstallClick} style={{ marginTop: 12, background: "white", color: TEXT_DARK, padding: "7px 14px", border: 0, borderRadius: 20, fontWeight: 900, cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", gap: 6, animation: "bounceBtn 1.6s infinite", boxShadow: "0 4px 12px rgba(0,0,0,0.15)", alignSelf: "flex-start" }}>
+            <InstallIcon /> {t.install} <span style={{ background: GRAD, color: "white", padding: "2px 8px", borderRadius: 20, fontSize: 10 }}>FREE</span>
           </button>
         )}
       </div>
@@ -571,6 +615,19 @@ export default function App() {
 
                 <div style={{ background: "white", borderRadius: 20, padding: 10 }}>
                   <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} customerPos={customerPos} isDriver={true} />
+                </div>
+
+                <div style={{ background: "white", borderRadius: 20, padding: 14 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                    <b style={{ fontSize: 16 }}>📍 Moi & Client - 1 km</b>
+                    <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>LIVE</span>
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                    <span style={{ background: "#EAF2FF", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>🚗 Moi</span>
+                    <span style={{ background: CREAM, padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📍 Client</span>
+                    <span style={{ background: "#F5F5F5", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📏 1 km²</span>
+                  </div>
+                  <DriverCustomerMap driverPos={driverPos} customerPos={customerPos} />
                 </div>
 
                 <button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ border: 0, background: "#F5F5F5", padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.logout}</button>
