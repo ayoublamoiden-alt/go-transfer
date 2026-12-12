@@ -100,19 +100,20 @@ const SLOGAN = {
 };
 
 const WELCOME_TEXT = {
-  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", rider: "Je suis passager", riderSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Khdem m3ana w rbeh", hasAccount: "J'ai déjà un compte" },
+  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", rider: "Je suis passager", riderSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Travaillez avec nous", hasAccount: "J'ai déjà un compte" },
   ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", rider: "أنا مسافر", riderSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب" },
   en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", rider: "I am a " + PWORD_CAP, riderSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account" },
   de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", rider: "Ich bin Passagier", riderSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto" },
   es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", rider: "Soy pasajero", riderSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
 };
 
+// LANGS كامل - 100% بلغة وحدة، بلا خلط
 const LANGS = {
-  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - السائق كيشوف غير السمية و الوجهة", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Compte Passager", riderSub: "Garde tes voyages - حفظ الرحلات ديالك", createAccount: "Créer un compte", loginRider: "J'ai déjà un compte - دخول", riderName: "Nom - السمية", riderPhone: "Téléphone - الهاتف", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil" },
-  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", rider: PWORD_CAP, suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareRider: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 السائق كيشوف غير السمية و الوجهة", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 حساب المسافر", riderSub: "حفظ الرحلات ديالك", createAccount: "فتح حساب", loginRider: "عندي حساب - دخول", riderName: "السمية", riderPhone: "الهاتف", myBookings: "الرحلات ديالي", history: "التاريخ", earnings: "الأرباح", profile: "البروفيل" },
-  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location", shareRider: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Driver sees only name + destination", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 " + PWORD_CAP + " Account", riderSub: "Save your trips", createAccount: "Create account", loginRider: "I have an account - Login", riderName: "Name", riderPhone: "Phone", myBookings: "My trips", history: "History", earnings: "Earnings", profile: "Profile" },
-  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Share my location", shareRider: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Fahrer sieht nur Name + Ziel", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Passagier Konto", riderSub: "Speichere deine Fahrten", createAccount: "Konto erstellen", loginRider: "Ich habe ein Konto - Anmelden", riderName: "Name", riderPhone: "Telefon", myBookings: "Meine Fahrten", history: "Verlauf", earnings: "Verdienst", profile: "Profil" },
-  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Seguimiento", install: "INSTALL", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "Bookings", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Share my location", shareRider: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "Comisión", phoneHidden: "📱 Conductor ve solo nombre + destino", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 Cuenta Pasajero", riderSub: "Guarda tus viajes", createAccount: "Crear cuenta", loginRider: "Ya tengo cuenta - Entrar", riderName: "Nombre", riderPhone: "Teléfono", myBookings: "Mis viajes", history: "Historial", earnings: "Ganancias", profile: "Perfil" }
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ Acceptée", shareDriver: "📍 Partager ma position", shareRider: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ Le suivi commence 10 min avant le voyage", trackingOn: "📍 Suivi commencé", commission: "Commission", phoneHidden: "📱 Le chauffeur voit seulement le nom + la destination", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Statut", notify: "Me notifier des nouvelles demandes", dashboard: "Tableau de bord chauffeur", incoming: "Demandes reçues", fare: "Prix", fee: "Frais", riderTitle: "🧳 Compte Passager", riderSub: "Vous pouvez réserver sans compte, ou créer un compte pour sauvegarder vos voyages.", createAccount: "Créer un compte", loginRider: "J'ai déjà un compte - Connexion", riderName: "Nom", riderPhone: "Téléphone", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil", cancelInfo: "⚠️ Vous pouvez annuler uniquement plus de 60 minutes avant le voyage. Moins de 60 min = annulation impossible.", cancelBtn: "❌ Annuler", cannotCancel: "⛔ Vous ne pouvez pas annuler - Il reste moins de 60 min avant le voyage.", cancelConfirm: "Êtes-vous sûr d'annuler ce voyage ?", cancelDone: "✅ Voyage annulé", bannedMsg: "⛔ Vous êtes banni pendant 1 mois - Vous avez annulé 2 voyages le même jour.", driverCancelInfo: "⚠️ Annulation chauffeur : +60 min = 15% remboursé • Moins de 60 min = 15% perdu", driverCancelLate: "⛔ Il reste moins de 60 min - Si vous annulez, vos 15% ne seront pas remboursés. Continuer ?", driverCancelEarly: "Si vous annulez maintenant, vos 15% seront remboursés. Continuer ?", driverCancelLateDone: "❌ Annulation faite - Vos 15% sont perdus car vous avez annulé à moins de 60 min.", driverCancelEarlyDone: "✅ Annulation faite - Vos 15% vous seront remboursés.", clientLabel: "👤 Client", fillAll: "Remplissez toutes les infos", bannedUntil: "⛔ Vous êtes banni jusqu'au", banRule: "⛔ 2 annulations / jour = 1 mois de ban", driverInfoTitle: "Infos Chauffeur - Obligatoire avant inscription", driverFullName: "Nom complet *", driverPhone: "Téléphone *", driverCIN: "N° CIN - Carte Nationale *", driverLicense: "N° Permis de conduire *", driverPlate: "Matricule *", driverColor: "Couleur", driverCity: "Ville", photoNote: "📸 Après inscription, envoyez photo CIN + Permis + Voiture sur 【entity-WhatsApp¦canonical_name=WhatsApp】", welcomeBack: "Bienvenue - Connexion Chauffeur", trackCodeLabel: "✅ Code de suivi", newLabel: "NOUVEAU • il y a 2 min", youAreHere: "● Vous êtes ici", mapFullscreen: "🗺️ Carte plein écran", mapClose: "✕ Fermer", mapLongPress: "👆 Appui long pour plein écran", rulesTitle: "📋 Règles d'annulation - Lisez avant de réserver", rules1: "1. Vous pouvez annuler uniquement plus de 60 minutes avant le voyage.", rules2: "2. Moins de 60 minutes avant le voyage = annulation impossible.", rules3: "3. Si vous annulez 2 voyages le même jour, vous serez banni pendant 1 mois.", rulesAccept: "✅ J'ai lu et j'accepte - Réserver", rulesDecline: "Annuler", hello: "👋 Bonjour", coursesAccepted: "Courses acceptées", commissionPaid: "Commission 15% payée", totalEarned: "Total gagné", codeWrong: "Code incorrect", enterCode: "Entrez le code", trackingWillStart: "Le suivi commencera 10 min avant votre voyage", yourTrip: "Votre voyage", sharingNow: "📍 Vous partagez votre position avec le chauffeur", bookingSent: "✅ Réservation envoyée ! Code de suivi", closeBtn: "Fermer", langTitle: "🌍 Choisir la langue", installNow: "Installer maintenant", installDesc: "Installez l'application pour la garder sur votre téléphone et recevoir vos voyages plus vite.", nextBtn: "Suivant →", notNow: "Pas maintenant", backBtn: "← Retour", installBtn: "✅ Installer", shareStep: "Appuyez sur Partager ⬆️ en bas", addHome: "Choisissez Ajouter à l'écran d'accueil", addBtn: "Appuyez sur Ajouter", installMenu: "Ouvrez Menu ⋮ → Installer l'application", helloDriver: "Driver - GO TRANSFER", vehicleLabel: "Véhicule", noteLabel: "Note", phoneLabel: "Téléphone", liveLabel: "LIVE", meLabel: "🚗 Moi", distanceLabel: "📏 1 km²", newReq: "🚕 Nouvelle demande !" },
+  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", rider: PWORD_CAP, suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 صيفط بلاصتي", shareRider: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 السائق كيشوف غير السمية و الوجهة", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "علمني فاش تجي طلبات جداد", dashboard: "لوحة السائق", incoming: "الطلبات الجداد", fare: "الثمن", fee: "العمولة", riderTitle: "🧳 حساب المسافر", riderSub: "تقدر تحجز بلا حساب، و إلا بغيتي تحفظ الرحلات ديالك فتح حساب.", createAccount: "فتح حساب", loginRider: "عندي حساب - دخول", riderName: "السمية", riderPhone: "الهاتف", myBookings: "الرحلات ديالي", history: "التاريخ", earnings: "الأرباح", profile: "البروفيل", cancelInfo: "⚠️ تقدر تلغي غير قبل الرحلة بـ 60 دقيقة. إلا بقا أقل من 60 دقيقة، ما تقدرش تلغي.", cancelBtn: "❌ إلغاء", cannotCancel: "⛔ ما تقدرش تلغي دابا - بقا أقل من 60 دقيقة للرحلة.", cancelConfirm: "واش متأكد بغيتي تلغي هاد الرحلة؟", cancelDone: "✅ تم إلغاء الرحلة", bannedMsg: "⛔ نتا مباني لمدة شهر - حيت لغيتي جوج رحلات في نهار واحد.", driverCancelInfo: "⚠️ إلغاء السائق: قبل 60 دقيقة كيرجع 15% • أقل من 60 دقيقة ما كيرجعش", driverCancelLate: "⛔ بقا أقل من 60 دقيقة - إلا لغيتي دابا، 15% ما غاديش ترجع ليك. واش متأكد؟", driverCancelEarly: "إلا لغيتي دابا، غادي يرجع ليك 15%. واش متأكد؟", driverCancelLateDone: "❌ تم الإلغاء - 15% مشات ليك حيت لغيتي قبل أقل من 60 دقيقة.", driverCancelEarlyDone: "✅ تم الإلغاء - رجع ليك 15%.", clientLabel: "👤 الزبون", fillAll: "3amer ga3 les infos", bannedUntil: "⛔ نتا مباني حتى", banRule: "⛔ 2 إلغاءات في نهار = بان شهر", driverInfoTitle: "معلومات السائق - إجبارية قبل التسجيل", driverFullName: "السمية الكاملة *", driverPhone: "الهاتف *", driverCIN: "رقم CIN - البطاقة الوطنية *", driverLicense: "رقم رخصة السياقة *", driverPlate: "الماتريكيل *", driverColor: "اللون", driverCity: "المدينة", photoNote: "📸 من بعد التسجيل، صيفط لينا تصويرة CIN + Permis + الطوموبيل في 【entity-WhatsApp¦canonical_name=WhatsApp】", welcomeBack: "مرحبا - دخول السائق", trackCodeLabel: "✅ كود التتبع", newLabel: "جديد • قبل 2 دقايق", youAreHere: "● نتا هنا", mapFullscreen: "🗺️ الخريطة - شاشة كاملة", mapClose: "✕ إغلاق", mapLongPress: "👆 ضغط مطولا للشاشة الكاملة", rulesTitle: "📋 قوانين الإلغاء - قرا قبل ما تحجز", rules1: "1. تقدر تلغي غير قبل الرحلة بـ 60 دقيقة.", rules2: "2. إلا بقا أقل من 60 دقيقة للرحلة، ما تقدرش تلغي.", rules3: "3. إلا لغيتي جوج رحلات في نهار واحد، غادي تبانى شهر كامل.", rulesAccept: "✅ قريت و وافقت - حجز", rulesDecline: "إلغاء", hello: "👋 مرحبا", coursesAccepted: "الرحلات المقبولة", commissionPaid: "العمولة 15% المخلصة", totalEarned: "مجموع الربح", codeWrong: "الكود غالط", enterCode: "دخل الكود", trackingWillStart: "التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", yourTrip: "رحلتك", sharingNow: "📍 كتصيفط بلاصتك للسائق دابا", bookingSent: "✅ تم إرسال الحجز ! كود التتبع", closeBtn: "إغلاق", langTitle: "🌍 ختار اللغة", installNow: "ثبت التطبيق دابا", installDesc: "ثبت التطبيق باش يبقى عندك في التليفون و توصلك الرحلات بسرعة.", nextBtn: "التالي →", notNow: "ماشي دابا", backBtn: "← رجوع", installBtn: "✅ ثبت", shareStep: "كليكي على Partager ⬆️ لتحت", addHome: "ختار Ajouter à l'écran d'accueil", addBtn: "كليكي Ajouter", installMenu: "دير Menu ⋮ → Installer l'application", helloDriver: "سائق - GO TRANSFER", vehicleLabel: "الطوموبيل", noteLabel: "النقطة", phoneLabel: "الهاتف", liveLabel: "مباشر", meLabel: "🚗 أنا", distanceLabel: "📏 1 كلم²", newReq: "🚕 طلب جديد !" },
+  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted", shareDriver: "📍 Share my location", shareRider: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Driver sees only name + destination", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", riderTitle: "🧳 " + PWORD_CAP + " Account", riderSub: "You can book without an account, or create an account to save your trips.", createAccount: "Create account", loginRider: "I have an account - Login", riderName: "Name", riderPhone: "Phone", myBookings: "My trips", history: "History", earnings: "Earnings", profile: "Profile", cancelInfo: "⚠️ You can cancel only more than 60 minutes before the trip. Less than 60 min = no cancellation.", cancelBtn: "❌ Cancel", cannotCancel: "⛔ You cannot cancel now - Less than 60 minutes left before the trip.", cancelConfirm: "Are you sure you want to cancel this trip?", cancelDone: "✅ Trip cancelled", bannedMsg: "⛔ You are banned for 1 month - You cancelled 2 trips in one day.", driverCancelInfo: "⚠️ Driver cancellation: +60 min = 15% refunded • Less than 60 min = 15% lost", driverCancelLate: "⛔ Less than 60 min left - If you cancel, your 15% will NOT be refunded. Continue?", driverCancelEarly: "If you cancel now, your 15% will be refunded. Continue?", driverCancelLateDone: "❌ Cancelled - Your 15% is lost because you cancelled less than 60 min before.", driverCancelEarlyDone: "✅ Cancelled - Your 15% will be refunded.", clientLabel: "👤 Client", fillAll: "Fill all info", bannedUntil: "⛔ You are banned until", banRule: "⛔ 2 cancellations / day = 1 month ban", driverInfoTitle: "Driver Info - Required before signup", driverFullName: "Full name *", driverPhone: "Phone *", driverCIN: "CIN Number *", driverLicense: "Driving License Number *", driverPlate: "Plate Number *", driverColor: "Color", driverCity: "City", photoNote: "📸 After signup, send photo CIN + License + Car on WhatsApp", welcomeBack: "Welcome back - Driver Login", trackCodeLabel: "✅ Tracking code", newLabel: "NEW • 2 min ago", youAreHere: "● You are here", mapFullscreen: "🗺️ Full screen map", mapClose: "✕ Close", mapLongPress: "👆 Long press for full screen", rulesTitle: "📋 Cancellation Rules - Read before booking", rules1: "1. You can cancel only more than 60 minutes before the trip.", rules2: "2. Less than 60 minutes before the trip = no cancellation.", rules3: "3. If you cancel 2 trips in one day, you will be banned for 1 month.", rulesAccept: "✅ I read and accept - Book", rulesDecline: "Cancel", hello: "👋 Hello", coursesAccepted: "Accepted trips", commissionPaid: "Commission 15% paid", totalEarned: "Total earned", codeWrong: "Wrong code", enterCode: "Enter code", trackingWillStart: "Tracking will start 10 min before your trip", yourTrip: "Your trip", sharingNow: "📍 Sharing your location with driver", bookingSent: "✅ Booking sent! Tracking code", closeBtn: "Close", langTitle: "🌍 Choose language", installNow: "Install now", installDesc: "Install the app to keep it on your phone and get your trips faster.", nextBtn: "Next →", notNow: "Not now", backBtn: "← Back", installBtn: "✅ Install", shareStep: "Tap Share ⬆️ below", addHome: "Choose Add to Home Screen", addBtn: "Tap Add", installMenu: "Open Menu ⋮ → Install app", helloDriver: "Driver - GO TRANSFER", vehicleLabel: "Vehicle", noteLabel: "Rating", phoneLabel: "Phone", liveLabel: "LIVE", meLabel: "🚗 Me", distanceLabel: "📏 1 km²", newReq: "🚕 New Request !" },
+  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Akzeptiert", shareDriver: "📍 Meinen Standort teilen", shareRider: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Fahrer sieht nur Name + Ziel", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Benachrichtige mich bei neuen Anfragen", dashboard: "Fahrer-Dashboard", incoming: "Eingehende Anfragen", fare: "Preis", fee: "Gebühr", riderTitle: "🧳 Passagier Konto", riderSub: "Du kannst ohne Konto buchen, oder ein Konto erstellen, um deine Fahrten zu speichern.", createAccount: "Konto erstellen", loginRider: "Ich habe ein Konto - Anmelden", riderName: "Name", riderPhone: "Telefon", myBookings: "Meine Fahrten", history: "Verlauf", earnings: "Verdienst", profile: "Profil", cancelInfo: "⚠️ Du kannst nur mehr als 60 Minuten vor der Fahrt stornieren. Weniger als 60 Min = keine Stornierung.", cancelBtn: "❌ Stornieren", cannotCancel: "⛔ Du kannst nicht stornieren - Weniger als 60 Minuten bis zur Fahrt.", cancelConfirm: "Bist du sicher, dass du diese Fahrt stornieren willst?", cancelDone: "✅ Fahrt storniert", bannedMsg: "⛔ Du bist 1 Monat gesperrt - Du hast 2 Fahrten an einem Tag storniert.", driverCancelInfo: "⚠️ Fahrer-Stornierung: +60 Min = 15% erstattet • Weniger als 60 Min = 15% verloren", driverCancelLate: "⛔ Weniger als 60 Min übrig - Deine 15% werden NICHT erstattet. Fortfahren?", driverCancelEarly: "Wenn du jetzt stornierst, werden deine 15% erstattet. Fortfahren?", driverCancelLateDone: "❌ Storniert - Deine 15% sind verloren, weil du weniger als 60 Min vorher storniert hast.", driverCancelEarlyDone: "✅ Storniert - Deine 15% werden erstattet.", clientLabel: "👤 Kunde", fillAll: "Alle Infos ausfüllen", bannedUntil: "⛔ Du bist gesperrt bis", banRule: "⛔ 2 Stornierungen / Tag = 1 Monat Sperre", driverInfoTitle: "Fahrer-Infos - Vor Anmeldung erforderlich", driverFullName: "Vollständiger Name *", driverPhone: "Telefon *", driverCIN: "CIN Nummer *", driverLicense: "Führerschein Nummer *", driverPlate: "Kennzeichen *", driverColor: "Farbe", driverCity: "Stadt", photoNote: "📸 Nach Anmeldung, sende Foto CIN + Führerschein + Auto per WhatsApp", welcomeBack: "Willkommen - Fahrer Login", trackCodeLabel: "✅ Tracking-Code", newLabel: "NEU • vor 2 Min", youAreHere: "● Du bist hier", mapFullscreen: "🗺️ Vollbild-Karte", mapClose: "✕ Schließen", mapLongPress: "👆 Lange drücken für Vollbild", rulesTitle: "📋 Stornierungsregeln - Vor der Buchung lesen", rules1: "1. Du kannst nur mehr als 60 Minuten vor der Fahrt stornieren.", rules2: "2. Weniger als 60 Minuten vor der Fahrt = keine Stornierung.", rules3: "3. Wenn du 2 Fahrten an einem Tag stornierst, wirst du 1 Monat gesperrt.", rulesAccept: "✅ Ich habe gelesen und akzeptiere - Buchen", rulesDecline: "Abbrechen", hello: "👋 Hallo", coursesAccepted: "Akzeptierte Fahrten", commissionPaid: "Provision 15% bezahlt", totalEarned: "Gesamtverdienst", codeWrong: "Falscher Code", enterCode: "Code eingeben", trackingWillStart: "Tracking startet 10 Min vor deiner Fahrt", yourTrip: "Deine Fahrt", sharingNow: "📍 Dein Standort wird mit Fahrer geteilt", bookingSent: "✅ Buchung gesendet! Tracking-Code", closeBtn: "Schließen", langTitle: "🌍 Sprache wählen", installNow: "Jetzt installieren", installDesc: "Installiere die App, um sie auf deinem Handy zu behalten und deine Fahrten schneller zu bekommen.", nextBtn: "Weiter →", notNow: "Nicht jetzt", backBtn: "← Zurück", installBtn: "✅ Installieren", shareStep: "Tippe unten auf Teilen ⬆️", addHome: "Wähle Zum Home-Bildschirm", addBtn: "Tippe auf Hinzufügen", installMenu: "Öffne Menü ⋮ → App installieren", helloDriver: "Fahrer - GO TRANSFER", vehicleLabel: "Fahrzeug", noteLabel: "Bewertung", phoneLabel: "Telefon", liveLabel: "LIVE", meLabel: "🚗 Ich", distanceLabel: "📏 1 km²", newReq: "🚕 Neue Anfrage !" },
+  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "Driver", rider: PWORD_CAP, suivi: "📍 Seguimiento", install: "INSTALL", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "Bookings", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado", shareDriver: "📍 Compartir mi ubicación", shareRider: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "Comisión", phoneHidden: "📱 Conductor ve solo nombre + destino", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Avisarme de nuevas solicitudes", dashboard: "Panel del conductor", incoming: "Solicitudes recibidas", fare: "Precio", fee: "Tarifa", riderTitle: "🧳 Cuenta Pasajero", riderSub: "Puedes reservar sin cuenta, o crear una cuenta para guardar tus viajes.", createAccount: "Crear cuenta", loginRider: "Ya tengo cuenta - Entrar", riderName: "Nombre", riderPhone: "Teléfono", myBookings: "Mis viajes", history: "Historial", earnings: "Ganancias", profile: "Perfil", cancelInfo: "⚠️ Solo puedes cancelar más de 60 minutos antes del viaje. Menos de 60 min = sin cancelación.", cancelBtn: "❌ Cancelar", cannotCancel: "⛔ No puedes cancelar ahora - Quedan menos de 60 minutos para el viaje.", cancelConfirm: "¿Estás seguro de cancelar este viaje?", cancelDone: "✅ Viaje cancelado", bannedMsg: "⛔ Estás baneado 1 mes - Cancelaste 2 viajes el mismo día.", driverCancelInfo: "⚠️ Cancelación conductor: +60 min = 15% reembolsado • Menos de 60 min = 15% perdido", driverCancelLate: "⛔ Quedan menos de 60 min - Si cancelas, tu 15% NO será reembolsado. ¿Continuar?", driverCancelEarly: "Si cancelas ahora, tu 15% será reembolsado. ¿Continuar?", driverCancelLateDone: "❌ Cancelado - Tu 15% se perdió porque cancelaste a menos de 60 min.", driverCancelEarlyDone: "✅ Cancelado - Tu 15% será reembolsado.", clientLabel: "👤 Cliente", fillAll: "Rellena toda la info", bannedUntil: "⛔ Estás baneado hasta", banRule: "⛔ 2 cancelaciones / día = 1 mes de ban", driverInfoTitle: "Info Conductor - Obligatorio antes de registrarse", driverFullName: "Nombre completo *", driverPhone: "Teléfono *", driverCIN: "N° CIN *", driverLicense: "N° Permiso de conducir *", driverPlate: "Matrícula *", driverColor: "Color", driverCity: "Ciudad", photoNote: "📸 Después del registro, envía foto CIN + Permiso + Coche por WhatsApp", welcomeBack: "Bienvenido - Inicio Conductor", trackCodeLabel: "✅ Código de seguimiento", newLabel: "NUEVO • hace 2 min", youAreHere: "● Estás aquí", mapFullscreen: "🗺️ Mapa pantalla completa", mapClose: "✕ Cerrar", mapLongPress: "👆 Mantén pulsado para pantalla completa", rulesTitle: "📋 Reglas de cancelación - Lee antes de reservar", rules1: "1. Solo puedes cancelar más de 60 minutos antes del viaje.", rules2: "2. Menos de 60 minutos antes del viaje = sin cancelación.", rules3: "3. Si cancelas 2 viajes el mismo día, serás baneado 1 mes.", rulesAccept: "✅ He leído y acepto - Reservar", rulesDecline: "Cancelar", hello: "👋 Hola", coursesAccepted: "Viajes aceptados", commissionPaid: "Comisión 15% pagada", totalEarned: "Total ganado", codeWrong: "Código incorrecto", enterCode: "Introduce el código", trackingWillStart: "El seguimiento empezará 10 min antes de tu viaje", yourTrip: "Tu viaje", sharingNow: "📍 Compartiendo tu ubicación con el conductor", bookingSent: "✅ ¡Reserva enviada! Código de seguimiento", closeBtn: "Cerrar", langTitle: "🌍 Elige idioma", installNow: "Instalar ahora", installDesc: "Instala la app para tenerla en tu teléfono y recibir tus viajes más rápido.", nextBtn: "Siguiente →", notNow: "Ahora no", backBtn: "← Volver", installBtn: "✅ Instalar", shareStep: "Toca Compartir ⬆️ abajo", addHome: "Elige Añadir a pantalla de inicio", addBtn: "Toca Añadir", installMenu: "Abre Menú ⋮ → Instalar aplicación", helloDriver: "Conductor - GO TRANSFER", vehicleLabel: "Vehículo", noteLabel: "Nota", phoneLabel: "Teléfono", liveLabel: "EN VIVO", meLabel: "🚗 Yo", distanceLabel: "📏 1 km²", newReq: "🚕 ¡Nueva solicitud !" }
 };
 
 function isTrackingAllowed(booking){
@@ -207,6 +208,7 @@ function Splash({ lang }) {
 
 function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
   const w = WELCOME_TEXT[lang] || WELCOME_TEXT.en;
+  const t = LANGS[lang] || LANGS.en;
   const [showLang, setShowLang] = useState(false);
   return (
     <div style={{ minHeight: "100vh", background: "#F0FFFE", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "#0A0F1E", direction: lang==="ar" ? "rtl" : "ltr" }}>
@@ -229,7 +231,7 @@ function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 10000, display: "flex", alignItems: "flex-end", justifyContent: "center" }} onClick={()=>setShowLang(false)}>
           <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: "16px 14px 22px", maxHeight: "70vh", overflowY: "auto" }} onClick={e=>e.stopPropagation()}>
             <div style={{ width: 40, height: 4, background: "#DDD", borderRadius: 10, margin: "0 auto 12px" }} />
-            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>🌍 Choose language - Choisir la langue</b>
+            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>{t.langTitle}</b>
             {LANG_LIST.map(l => (
               <button key={l.code} onClick={()=>{ setLang(l.code); setShowLang(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left", borderRadius: 12, marginBottom: 4 }}>
                 <Flag code={l.code} size={32} />
@@ -237,7 +239,7 @@ function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
                 {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900, fontSize: 18 }}>✓</span>}
               </button>
             ))}
-            <button onClick={()=>setShowLang(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>Fermer - إغلاق</button>
+            <button onClick={()=>setShowLang(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.closeBtn}</button>
           </div>
         </div>
       )}
@@ -268,13 +270,14 @@ function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
     </div>
   );
 }
-function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy }) {
+function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy, lang, t }) {
   const [isFull, setIsFull] = useState(false);
   const pressTimer = useRef(null);
   function startPress(){ pressTimer.current = setTimeout(()=> setIsFull(true), 600); }
   function endPress(){ if(pressTimer.current) clearTimeout(pressTimer.current); }
   const center = userPos ? `${userPos[0]},${userPos[1]}` : (driverPos ? `${driverPos[0]},${driverPos[1]}` : "30.4278,-9.5981");
-  const mapUrl = `https://maps.google.com/maps?q=${center}&z=${userPos ? 16 : 11}&output=embed`;
+  // خريطة Google بنفس لغة الزبون - hl=lang
+  const mapUrl = `https://maps.google.com/maps?q=${center}&z=${userPos ? 16 : 11}&hl=${lang || "en"}&output=embed`;
   const mapBox = (
     <div onTouchStart={startPress} onTouchEnd={endPress} onTouchMove={endPress} onMouseDown={startPress} onMouseUp={endPress} onMouseLeave={endPress}
       style={{ height: isFull ? "100%" : (isTrack ? "360px" : "304px"), minHeight: isFull ? "400px" : "304px", width: "100%", flex: isFull ? 1 : "none", borderRadius: isFull ? 0 : 22, overflow: "hidden", background: "#D6EAF8", position: "relative", border: isFull ? "none" : "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)" }}>
@@ -287,7 +290,7 @@ function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDri
       )}
       <div style={{ position: "absolute", bottom: 10, left: 10, right: 10, background: "white", borderRadius: 12, padding: "8px 10px", fontSize: 12, fontWeight: 800, boxShadow: "0 4px 12px rgba(0,0,0,0.15)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span>📍 {pickup} → {dropoff}</span>
-        {userPos && <span style={{ color: "#2E7DFF" }}>● Vous êtes ici</span>}
+        {userPos && <span style={{ color: "#2E7DFF" }}>{t.youAreHere}</span>}
       </div>
     </div>
   );
@@ -295,23 +298,23 @@ function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDri
     <div style={ isFull ? { position: "fixed", inset: 0, background: "white", zIndex: 9999, display: "flex", flexDirection: "column" } : { position: "relative" } }>
       {isFull && (
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 14px", background: "#0A0F1E", color: "white", flexShrink: 0 }}>
-          <b>🗺️ الخريطة - Carte plein écran</b>
-          <button onClick={()=>setIsFull(false)} style={{ background: "white", border: 0, padding: "8px 14px", borderRadius: 20, fontWeight: 900 }}>✕ Fermer</button>
+          <b>{t.mapFullscreen}</b>
+          <button onClick={()=>setIsFull(false)} style={{ background: "white", border: 0, padding: "8px 14px", borderRadius: 20, fontWeight: 900 }}>{t.mapClose}</button>
         </div>
       )}
       {mapBox}
-      {!isFull && <div style={{ position: "absolute", top: 8, right: 8, background: "rgba(255,255,255,0.9)", padding: "5px 10px", borderRadius: 20, fontSize: 11, fontWeight: 800, zIndex: 500, pointerEvents: "none" }}>👆 ضغط مطولا للشاشة الكاملة</div>}
+      {!isFull && <div style={{ position: "absolute", top: 8, right: 8, background: "rgba(255,255,255,0.9)", padding: "5px 10px", borderRadius: 20, fontSize: 11, fontWeight: 800, zIndex: 500, pointerEvents: "none" }}>{t.mapLongPress}</div>}
     </div>
   );
 }
 
-function DriverRiderMap({ driverPos, riderPos }) {
+function DriverRiderMap({ driverPos, riderPos, lang, t }) {
   const center = driverPos ? `${driverPos[0]},${driverPos[1]}` : "30.4278,-9.5981";
-  const mapUrl = `https://maps.google.com/maps?q=${center}&z=16&output=embed`;
+  const mapUrl = `https://maps.google.com/maps?q=${center}&z=16&hl=${lang || "en"}&output=embed`;
   return (
     <div style={{ height: "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", border: "1px solid #F3EAD9" }}>
       <iframe title="Driver Map" src={mapUrl} style={{ width: "100%", height: "100%", border: 0 }} loading="lazy" />
-      <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", borderRadius: 12, padding: "8px 10px", fontSize: 12, fontWeight: 800 }}>🚗 Moi • 📍 {PWORD_CAP}</div>
+      <div style={{ position: "absolute", bottom: 10, left: 10, background: "white", borderRadius: 12, padding: "8px 10px", fontSize: 12, fontWeight: 800 }}>{t.meLabel} • 📍 {PWORD_CAP}</div>
     </div>
   );
 }
@@ -359,7 +362,7 @@ function App() {
   const [isRiderLogin, setIsRiderLogin] = useState(false);
   const [riderBookings, setRiderBookings] = useState(() => { try { const s = localStorage.getItem("go_rider_bookings"); return s ? JSON.parse(s) : []; } catch(e) { return []; } });
   const [banUntil, setBanUntil] = useState(() => { try { return localStorage.getItem("go_ban_until") || ""; } catch(e) { return ""; } });
-  // معلومات السائق قبل التسجيل
+  const [showRules, setShowRules] = useState(false);
   const [driverFullName, setDriverFullName] = useState("");
   const [driverPhone, setDriverPhone] = useState("");
   const [driverCIN, setDriverCIN] = useState("");
@@ -389,15 +392,15 @@ function App() {
     setRefreshing(true);
     try { if(driverUser) await loadDriverBookings(driverUser.id); await new Promise(r=>setTimeout(r, 800)); } catch(e) {}
     setRefreshing(false);
-    alert("✅ تم التحديث - Mis à jour !");
+    alert(t.bookingSent);
   }
 
   function handleRiderAccount(){
-    if(!riderName || !riderPhone) return alert("3amer السمية و الهاتف");
+    if(!riderName || !riderPhone) return alert(t.fillAll);
     const user = { name: riderName, phone: riderPhone, created: new Date().toISOString() };
     try { localStorage.setItem("go_rider", JSON.stringify(user)); } catch(e) {}
     setRiderUser(user); setName(riderName); setPhone(riderPhone);
-    alert("✅ " + t.createAccount + " - مرحبا بيك " + riderName);
+    alert("✅ " + t.createAccount);
   }
   function handleRiderLogout(){
     try { localStorage.removeItem("go_rider"); } catch(e) {}
@@ -441,8 +444,8 @@ function App() {
         const newest = data[0];
         try{ const audio = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg"); audio.play(); }catch(e){}
         if(navigator.vibrate) navigator.vibrate([200,100,200]);
-        if("Notification" in window && Notification.permission === "granted"){ new Notification("🚕 New Request - GO TRANSFER", { body: `${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD` }); }
-        else { alert(`🚕 New Request !\n${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD`); }
+        if("Notification" in window && Notification.permission === "granted"){ new Notification(t.newReq, { body: `${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD` }); }
+        else { alert(`${t.newReq}\n${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD`); }
       }
       setLastBookingCount(data.length);
     }, 5000);
@@ -459,10 +462,11 @@ function App() {
     return new Date(banUntil) > new Date();
   }
 
-  async function handleBook(e){
-    e.preventDefault();
-    if(isBanned()) return alert("⛔ نتا مباني لمدة شهر - Tu es banni 1 mois\nحتى: " + new Date(banUntil).toLocaleDateString() + "\nحيت لغيتي جوج رحلات في نهار واحد");
-    if(!name||!phone||!travelDate) return alert("3amer ga3 les infos");
+  // الحجز الحقيقي - كيتدار غير ملي الزبون يوافق على القوانين في الرسالة الكبيرة
+  async function doBook(){
+    setShowRules(false);
+    if(isBanned()) return alert(t.bannedMsg + "\n" + t.bannedUntil + " " + new Date(banUntil).toLocaleDateString());
+    if(!name||!phone||!travelDate) return alert(t.fillAll);
     const code = "GO-" + Math.random().toString(36).slice(2,7).toUpperCase();
     const { data, error } = await supabase.from("customer_bookings").insert([{ pickup, dropoff, name, phone, travel_date: travelDate, travel_time: travelTime, [COL_RIDERS]: Number(riders), price: 650, status: "Pending", track_code: code }]).select().single();
     if(error) return alert(error.message);
@@ -470,27 +474,29 @@ function App() {
     const nb = [{ code, pickup, dropoff, date: travelDate, time: travelTime, price: 650 }, ...riderBookings].slice(0,20);
     setRiderBookings(nb);
     try { localStorage.setItem("go_rider_bookings", JSON.stringify(nb)); } catch(e) {}
-    alert("✅ Réservation envoyée ! Code suivi: " + code);
+    alert(t.bookingSent + ": " + code);
   }
 
-  // إلغاء الزبون - غير قبل 60 دقيقة + بان إلا لغا 2 في نهار
+  function handleBook(e){
+    e.preventDefault();
+    if(isBanned()) return alert(t.bannedMsg + "\n" + t.bannedUntil + " " + new Date(banUntil).toLocaleDateString());
+    if(!name||!phone||!travelDate) return alert(t.fillAll);
+    // رسالة كبيرة قبل الحجز - الزبون خاصو يوافق
+    setShowRules(true);
+  }
+
   async function handleCancelRider(bookingId, code){
-    if(!canCancelNow(myBooking || { travel_date: travelDate, travel_time: travelTime })){
-      // نجبدو الرحلة من Supabase باش نعرفو الوقت
-      const { data: full } = await supabase.from("customer_bookings").select("*").eq("id", bookingId).single();
-      if(full && !canCancelNow(full)) return alert("⛔ ما تقدرش تلغي دابا - Il reste moins de 60 min\nالإلغاء ممكن غير قبل الرحلة بـ 60 دقيقة");
-    }
-    if(!window.confirm("واش متأكد بغيتي تلغي؟\nAnnuler ce voyage ?")) return;
+    const { data: full } = await supabase.from("customer_bookings").select("*").eq("id", bookingId).single();
+    if(full && !canCancelNow(full)) return alert(t.cannotCancel);
+    if(!window.confirm(t.cancelConfirm)) return;
     await supabase.from("customer_bookings").update({ status: "Cancelled" }).eq("id", bookingId);
     setMyBooking(null);
     const nb = riderBookings.filter(b => b.code !== code);
     setRiderBookings(nb);
     try { localStorage.setItem("go_rider_bookings", JSON.stringify(nb)); } catch(e) {}
-    // حساب الإلغاءات ديال اليوم
     try {
       const today = new Date().toISOString().slice(0,10);
-      const raw = localStorage.getItem("go_rider_cancels") || "[]";
-      const arr = JSON.parse(raw);
+      const arr = JSON.parse(localStorage.getItem("go_rider_cancels") || "[]");
       arr.push(today);
       localStorage.setItem("go_rider_cancels", JSON.stringify(arr));
       const todayCount = arr.filter(d => d === today).length;
@@ -498,34 +504,32 @@ function App() {
         const until = new Date(); until.setDate(until.getDate() + 30);
         localStorage.setItem("go_ban_until", until.toISOString());
         setBanUntil(until.toISOString());
-        alert("⛔ لغيتي جوج رحلات اليوم - غادي تبانى شهر كامل حتى " + until.toLocaleDateString());
+        alert(t.bannedMsg);
         return;
       }
     } catch(e) {}
-    alert("✅ تم إلغاء الرحلة - Voyage annulé");
+    alert(t.cancelDone);
   }
 
-  // إلغاء السائق - قبل 60 دقيقة كيرجع 15%، أقل من 60 ما كيرجعش
   async function handleCancelDriver(b){
     const mins = minutesUntilTrip(b);
-    const commission = Math.round(b.price * 0.15);
     if(mins <= 60){
-      if(!window.confirm(`⛔ بقا أقل من 60 دقيقة للرحلة\nإلا لغيتي دابا، 15% (${commission} MAD) ما غاديش ترجع ليك\nواش متأكد؟`)) return;
+      if(!window.confirm(t.driverCancelLate)) return;
       await supabase.from("customer_bookings").update({ status: "Cancelled", commission_paid: false }).eq("id", b.id);
-      alert(`❌ تم الإلغاء - 15% (${commission} MAD) مشات ليك حيت لغيتي قبل أقل من 60 دقيقة`);
+      alert(t.driverCancelLateDone);
     } else {
-      if(!window.confirm(`إلا لغيتي دابا، غادي يرجع ليك 15% (${commission} MAD)\nواش متأكد؟`)) return;
+      if(!window.confirm(t.driverCancelEarly)) return;
       await supabase.from("customer_bookings").update({ status: "Cancelled", commission_paid: false }).eq("id", b.id);
-      alert(`✅ تم الإلغاء - رجع ليك 15% (${commission} MAD)`);
+      alert(t.driverCancelEarlyDone);
     }
     loadDriverBookings(driverUser.id);
   }
 
   async function handleTrack(){
-    if(!trackCode) return alert("Dkhel code");
+    if(!trackCode) return alert(t.fillAll);
     const { data } = await supabase.from("customer_bookings").select("*").eq("track_code", trackCode).single();
-    if(!data) return alert("Code غالط");
-    if(!isTrackingAllowed(data)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق\nرحلتك: " + data.travel_date + " à " + data.travel_time);
+    if(!data) return alert(t.codeWrong);
+    if(!isTrackingAllowed(data)) return alert(t.trackingWillStart + "\n" + t.yourTrip + ": " + data.travel_date + " à " + data.travel_time);
     setMyBooking(data); setMode("track");
     const { data: loc } = await supabase.from("driver_locations").select("*").eq("booking_id", data.id).order("updated_at", { ascending: false }).limit(1).single();
     if (loc) setDriverPos([loc.lat, loc.lng]);
@@ -555,17 +559,17 @@ function App() {
 
   async function handleDriverAuth(){
     if(isSignup){
-      if(!driverFullName || !driverCIN || !driverLicense || !driverPlate) return alert("3amer ga3 les infos: السمية + CIN + Permis + Matricule");
-      if(!driverEmail || !driverPass) return alert("3amer Email + Password");
+      if(!driverFullName || !driverCIN || !driverLicense || !driverPlate) return alert(t.fillAll);
+      if(!driverEmail || !driverPass) return alert(t.fillAll);
       const { error } = await supabase.auth.signUp({ email: driverEmail, password: driverPass });
       if(error) return alert(error.message);
       const profile = { fullName: driverFullName, phone: driverPhone, cin: driverCIN, license: driverLicense, licenseExpiry: driverLicenseExpiry, vehicle: driverVehicle, color: driverColor, plate: driverPlate, seats: driverSeats, city: driverCity, email: driverEmail, created: new Date().toISOString() };
       try { localStorage.setItem("go_driver_profile", JSON.stringify(profile)); } catch(e) {}
       setDriverProfile(profile);
-      alert("✅ Compte créé ! Dkhel daba - معلوماتك تسجلات: CIN + Permis + Matricule"); setIsSignup(false);
+      alert("✅ " + t.createAccount); setIsSignup(false);
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email: driverEmail, password: driverPass });
-      if(error) return alert("Email / Password غالط");
+      if(error) return alert(t.codeWrong);
       setDriverUser(data.user);
       loadDriverBookings(data.user.id);
     }
@@ -582,9 +586,9 @@ function App() {
 
   async function handlePayCommission(b){
     const commission = Math.round(b.price * 0.15);
-    if(!window.confirm(`Tu vas payer ${commission} MAD (15%) à Go Transfer.\nContinuer ?`)) return;
+    if(!window.confirm(`${commission} MAD (15%) - GO Transfer`)) return;
     await supabase.from("customer_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
-    alert(`✅ Paiement ${commission} MAD reçu.\nCommande acceptée !\nClient: ${b.name || "Client"}\nTrajet: ${b.pickup} → ${b.dropoff}\nCode: ${b.track_code}\n⚠️ كتشوف غير السمية و الوجهة`);
+    alert(`✅ ${commission} MAD\n${t.clientLabel}: ${b.name || "Client"}\n${b.pickup} → ${b.dropoff}\nCode: ${b.track_code}`);
     loadDriverBookings(driverUser.id);
   }
 
@@ -598,10 +602,10 @@ function App() {
   }
 
   function startSharingRiderLocation(bookingId){
-    if(!isTrackingAllowed(myBooking)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق");
+    if(!isTrackingAllowed(myBooking)) return alert(t.trackingWillStart);
     if(navigator.geolocation){
       navigator.geolocation.watchPosition(async (pos)=>{ await supabase.from("customer_locations").upsert({ booking_id: bookingId, lat: pos.coords.latitude, lng: pos.coords.longitude, updated_at: new Date().toISOString() }); });
-      alert("📍 كتصيفط بلاصتك للسائق دابا");
+      alert(t.sharingNow);
     }
   }
 
@@ -659,7 +663,7 @@ function App() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 10000, display: "flex", alignItems: "flex-end", justifyContent: "center" }} onClick={()=>setShowLangMenu(false)}>
           <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: "16px 14px 22px", maxHeight: "70vh", overflowY: "auto" }} onClick={e=>e.stopPropagation()}>
             <div style={{ width: 40, height: 4, background: "#DDD", borderRadius: 10, margin: "0 auto 12px" }} />
-            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>🌍 Choose language</b>
+            <b style={{ fontSize: 17, display: "block", marginBottom: 10, textAlign: "center" }}>{t.langTitle}</b>
             {LANG_LIST.map(l => (
               <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "13px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left", borderRadius: 12, marginBottom: 4 }}>
                 <Flag code={l.code} size={32} />
@@ -667,7 +671,7 @@ function App() {
                 {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900, fontSize: 18 }}>✓</span>}
               </button>
             ))}
-            <button onClick={()=>setShowLangMenu(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>Fermer</button>
+            <button onClick={()=>setShowLangMenu(false)} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.closeBtn}</button>
           </div>
         </div>
       )}
@@ -679,25 +683,40 @@ function App() {
               <>
                 <div style={{ fontSize: 48 }}>🚕</div>
                 <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>GO TRANSFER</h2>
-                <p style={{ color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>ثبت التطبيق باش يبقى عندك في التليفون<br />و توصلك الرحلات بسرعة، بلا ما تدخل لـ Google كل مرة</p>
-                <button onClick={()=>setInstallStep(2)} style={{ width: "100%", marginTop: 18, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>Next → Suivant</button>
-                <button onClick={()=>setInstallStep(0)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>Pas maintenant</button>
+                <p style={{ color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>{t.installDesc}</p>
+                <button onClick={()=>setInstallStep(2)} style={{ width: "100%", marginTop: 18, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>{t.nextBtn}</button>
+                <button onClick={()=>setInstallStep(0)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>{t.notNow}</button>
               </>
             )}
             {installStep === 2 && (
               <>
                 <div style={{ fontSize: 48 }}>📲</div>
-                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>Installer maintenant</h2>
-                {isIOS ? <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0, textAlign: "left" }}><b>1.</b> كليكي على <b>Partager ⬆️</b> لتحت<br /><b>2.</b> ختار <b>Ajouter à l'écran d'accueil</b><br /><b>3.</b> كليكي <b>Ajouter</b></p> : <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0 }}>كليكي على <b>Install</b> لتحت<br />و غادي تولي عندك App في التليفون</p>}
+                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>{t.installNow}</h2>
+                {isIOS ? <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0, textAlign: "left" }}><b>1.</b> {t.shareStep}<br /><b>2.</b> {t.addHome}<br /><b>3.</b> {t.addBtn}</p> : <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0 }}>{t.installMenu}</p>}
                 <button onClick={async ()=>{
                   if (installPrompt) { installPrompt.prompt(); const { outcome } = await installPrompt.userChoice; if (outcome === "accepted") setIsInstalled(true); setInstallPrompt(null); }
                   setInstallStep(0);
-                  if (isIOS) alert("دير Partager ⬆️ → Ajouter à l'écran d'accueil");
-                  else if (!installPrompt) alert("دير Menu ⋮ → Installer l'application");
-                }} style={{ width: "100%", marginTop: 18, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>✅ Install</button>
-                <button onClick={()=>setInstallStep(1)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>← Retour</button>
+                }} style={{ width: "100%", marginTop: 18, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>{t.installBtn}</button>
+                <button onClick={()=>setInstallStep(1)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>{t.backBtn}</button>
               </>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* رسالة كبيرة - قوانين الإلغاء - الزبون خاصو يوافق باش يكمل الحجز */}
+      {showRules && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+          <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: 24, padding: 22, color: TEXT_DARK, textAlign: "center", boxShadow: "0 20px 50px rgba(0,0,0,0.3)" }}>
+            <div style={{ fontSize: 52 }}>📋</div>
+            <h2 style={{ margin: "10px 0 12px", fontSize: 22, lineHeight: 1.3 }}>{t.rulesTitle}</h2>
+            <div style={{ background: "#FFF4E6", border: "1px solid #FFD9A0", borderRadius: 14, padding: "14px 12px", textAlign: "left", fontSize: 14, lineHeight: 1.8, fontWeight: 700 }}>
+              <div>{t.rules1}</div>
+              <div>{t.rules2}</div>
+              <div style={{ color: "#FF3B30" }}>{t.rules3}</div>
+            </div>
+            <button onClick={doBook} style={{ width: "100%", marginTop: 16, background: DARK, color: "white", padding: 15, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>{t.rulesAccept}</button>
+            <button onClick={()=>setShowRules(false)} style={{ width: "100%", marginTop: 8, background: "#F5F5F5", border: 0, padding: 13, borderRadius: 14, fontWeight: 800 }}>{t.rulesDecline}</button>
           </div>
         </div>
       )}
@@ -705,8 +724,8 @@ function App() {
       <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14, position: "relative", zIndex: 1 }}>
         {mode==="rider" && (
           <>
-            {isBanned() && <div style={{ background: "#FF3B30", color: "white", padding: 14, borderRadius: 14, fontWeight: 900, textAlign: "center" }}>⛔ نتا مباني حتى {new Date(banUntil).toLocaleDateString()} - لغيتي جوج رحلات في نهار واحد</div>}
-            <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} riderPos={riderPos} accuracy={accuracy} />
+            {isBanned() && <div style={{ background: "#FF3B30", color: "white", padding: 14, borderRadius: 14, fontWeight: 900, textAlign: "center" }}>{t.bannedMsg}<br />{t.bannedUntil} {new Date(banUntil).toLocaleDateString()}</div>}
+            <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} riderPos={riderPos} accuracy={accuracy} lang={lang} t={t} />
             <form onSubmit={handleBook} style={{ ...CARD }}>
               <h3 style={{ margin: "0 0 12px", fontSize: 18 }}>{t.book}</h3>
               <div style={{ display: "flex", gap: 10 }}>
@@ -725,11 +744,15 @@ function App() {
                 <button type="button" onClick={()=>setRiders(riders+1)} style={{ width: 32, height: 32, borderRadius: 50, border: "1px solid #E8DCC8", background: "white", fontWeight: 900, fontSize: 18 }}>+</button>
               </div>
               <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 15, border: 0, borderRadius: 16, fontWeight: 900, fontSize: 16, boxShadow: "0 8px 20px rgba(10,15,30,0.25)" }}>{t.reserve}</button>
-              <div style={{ marginTop: 8, fontSize: 11, color: "#888", textAlign: "center" }}>⚠️ الإلغاء ممكن غير قبل الرحلة بـ 60 دقيقة • إلا لغيتي 2 في نهار غادي تبانى شهر</div>
+              <div style={{ marginTop: 10, background: "#FFF4E6", border: "1px solid #FFD9A0", padding: "10px 12px", borderRadius: 12, fontSize: 12, fontWeight: 700, lineHeight: 1.6, textAlign: "center" }}>
+                {t.cancelInfo}
+                <br />
+                <span style={{ color: "#FF6B35" }}>{t.banRule}</span>
+              </div>
               {myBooking && (
                 <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                  <div style={{ flex: 1, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800 }}>✅ Code: {myBooking.track_code} • {myBooking.status}</div>
-                  <button type="button" onClick={()=>handleCancelRider(myBooking.id, myBooking.track_code)} style={{ background: "#FF3B30", color: "white", padding: "12px 16px", border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer" }}>❌ إلغاء</button>
+                  <div style={{ flex: 1, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.trackCodeLabel}: {myBooking.track_code} • {myBooking.status}</div>
+                  <button type="button" onClick={()=>handleCancelRider(myBooking.id, myBooking.track_code)} style={{ background: "#FF3B30", color: "white", padding: "12px 16px", border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer" }}>{t.cancelBtn}</button>
                 </div>
               )}
               {myBooking && !isTrackingAllowed(myBooking) && (
@@ -752,7 +775,7 @@ function App() {
               {!riderUser ? (
                 <>
                   <b style={{ fontSize: 17 }}>{t.riderTitle}</b>
-                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>{t.riderSub} - يقدر يحجز بلا حساب، و إلا بغا يحفظ الرحلات يفتح حساب</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>{t.riderSub}</p>
                   <input value={riderName} onChange={e=>setRiderName(e.target.value)} placeholder={t.riderName} style={{ ...inputStyle, marginTop: 10 }} />
                   <input value={riderPhone} onChange={e=>setRiderPhone(e.target.value)} placeholder={t.riderPhone} style={{ ...inputStyle, marginTop: 8 }} />
                   <button onClick={handleRiderAccount} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{isRiderLogin ? t.loginRider : t.createAccount}</button>
@@ -760,15 +783,15 @@ function App() {
                 </>
               ) : (
                 <>
-                  <b style={{ fontSize: 17 }}>👋 مرحبا {riderUser.name}</b>
+                  <b style={{ fontSize: 17 }}>{t.hello} {riderUser.name}</b>
                   <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>📱 {riderUser.phone} • {t.myBookings}: {riderBookings.length}</p>
                   {riderBookings.map((b,i)=>(
                     <div key={i} style={{ marginTop: 8, background: "white", padding: 10, borderRadius: 10, fontSize: 13, fontWeight: 700, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <span>{b.pickup} → {b.dropoff} • {b.date} {b.time} • {b.price} MAD • {b.code}</span>
                       <button onClick={async()=>{
                         const { data } = await supabase.from("customer_bookings").select("id,travel_date,travel_time").eq("track_code", b.code).single();
-                        if(data && !canCancelNow(data)) return alert("⛔ ما تقدرش تلغي - بقا أقل من 60 دقيقة");
-                        if(!window.confirm("تلغي هاد الرحلة؟")) return;
+                        if(data && !canCancelNow(data)) return alert(t.cannotCancel);
+                        if(!window.confirm(t.cancelConfirm)) return;
                         if(data) await supabase.from("customer_bookings").update({ status: "Cancelled" }).eq("id", data.id);
                         const nb = riderBookings.filter(x => x.code !== b.code);
                         setRiderBookings(nb);
@@ -777,10 +800,10 @@ function App() {
                           const today = new Date().toISOString().slice(0,10);
                           const arr = JSON.parse(localStorage.getItem("go_rider_cancels") || "[]");
                           arr.push(today); localStorage.setItem("go_rider_cancels", JSON.stringify(arr));
-                          if(arr.filter(d=>d===today).length>=2){ const until=new Date(); until.setDate(until.getDate()+30); localStorage.setItem("go_ban_until", until.toISOString()); setBanUntil(until.toISOString()); alert("⛔ بان شهر - لغيتي 2 اليوم"); }
+                          if(arr.filter(d=>d===today).length>=2){ const until=new Date(); until.setDate(until.getDate()+30); localStorage.setItem("go_ban_until", until.toISOString()); setBanUntil(until.toISOString()); alert(t.bannedMsg); }
                         } catch(e) {}
-                        alert("✅ تم الإلغاء");
-                      }} style={{ background: "#FF3B30", color: "white", border: 0, padding: "6px 10px", borderRadius: 8, fontWeight: 900, fontSize: 12, flexShrink: 0 }}>❌</button>
+                        alert(t.cancelDone);
+                      }} style={{ background: "#FF3B30", color: "white", border: 0, padding: "6px 10px", borderRadius: 8, fontWeight: 900, fontSize: 12, flexShrink: 0 }}>{t.cancelBtn}</button>
                     </div>
                   ))}
                   <button onClick={handleRiderLogout} style={{ width: "100%", marginTop: 10, background: "#F5F5F5", border: 0, padding: 11, borderRadius: 10, fontWeight: 800 }}>{t.logout}</button>
@@ -794,8 +817,8 @@ function App() {
             <h3 style={{ margin: "0 0 8px" }}>{t.driverArrive}</h3>
             <div style={{ fontWeight: 800 }}>{myBooking.pickup} → {myBooking.dropoff}</div>
             <div style={{ marginTop: 8, background: CREAM, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.distance}: {driverDistance || "Calcul..."}<br />{t.status}: {myBooking.status}</div>
-            <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} riderPos={riderPos} isTrack={true} accuracy={accuracy} /></div>
-            <button onClick={()=>handleCancelRider(myBooking.id, myBooking.track_code)} style={{ width: "100%", marginTop: 12, background: "#FF3B30", color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>❌ إلغاء الرحلة - قبل 60 دقيقة فقط</button>
+            <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} riderPos={riderPos} isTrack={true} accuracy={accuracy} lang={lang} t={t} /></div>
+            <button onClick={()=>handleCancelRider(myBooking.id, myBooking.track_code)} style={{ width: "100%", marginTop: 12, background: "#FF3B30", color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.cancelBtn}</button>
           </div>
         )}
         {mode==="driver" && (
@@ -804,28 +827,28 @@ function App() {
               <div style={{ background: DARK, borderRadius: 22, padding: 14, boxShadow: "0 10px 30px rgba(10,15,30,0.15)" }}>
                 <div style={{ background: "rgba(255,255,255,0.97)", borderRadius: 18, padding: 16, color: TEXT_DARK }}>
                   <h3 style={{ margin: 0 }}>{t.driverTitle}</h3>
-                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>{isSignup ? "معلومات السائق - Infos Chauffeur - إجبارية قبل التسجيل" : "Welcome back - Driver Login"}</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>{isSignup ? t.driverInfoTitle : t.welcomeBack}</p>
                   {isSignup && (
                     <>
-                      <input value={driverFullName} onChange={e=>setDriverFullName(e.target.value)} placeholder="السمية الكاملة - Nom complet *" style={{ ...inputStyle, marginTop: 10 }} />
-                      <input value={driverPhone} onChange={e=>setDriverPhone(e.target.value)} placeholder="الهاتف - Téléphone *" style={{ ...inputStyle, marginTop: 8 }} />
-                      <input value={driverCIN} onChange={e=>setDriverCIN(e.target.value)} placeholder="رقم CIN - البطاقة الوطنية *" style={{ ...inputStyle, marginTop: 8 }} />
-                      <input value={driverLicense} onChange={e=>setDriverLicense(e.target.value)} placeholder="رقم رخصة السياقة - Permis *" style={{ ...inputStyle, marginTop: 8 }} />
+                      <input value={driverFullName} onChange={e=>setDriverFullName(e.target.value)} placeholder={t.driverFullName} style={{ ...inputStyle, marginTop: 10 }} />
+                      <input value={driverPhone} onChange={e=>setDriverPhone(e.target.value)} placeholder={t.driverPhone} style={{ ...inputStyle, marginTop: 8 }} />
+                      <input value={driverCIN} onChange={e=>setDriverCIN(e.target.value)} placeholder={t.driverCIN} style={{ ...inputStyle, marginTop: 8 }} />
+                      <input value={driverLicense} onChange={e=>setDriverLicense(e.target.value)} placeholder={t.driverLicense} style={{ ...inputStyle, marginTop: 8 }} />
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                        <input type="date" value={driverLicenseExpiry} onChange={e=>setDriverLicenseExpiry(e.target.value)} placeholder="صلاحية الرخصة" style={inputStyle} />
+                        <input type="date" value={driverLicenseExpiry} onChange={e=>setDriverLicenseExpiry(e.target.value)} style={inputStyle} />
                       </div>
                       <select value={driverVehicle} onChange={e=>setDriverVehicle(e.target.value)} style={{ ...inputStyle, marginTop: 8 }}>
                         <option>Dacia Logan</option><option>Dacia Sandero</option><option>Hyundai Accent</option><option>Renault Clio</option><option>Peugeot 208</option><option>Autre</option>
                       </select>
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                        <input value={driverColor} onChange={e=>setDriverColor(e.target.value)} placeholder="اللون - Couleur" style={inputStyle} />
-                        <input value={driverPlate} onChange={e=>setDriverPlate(e.target.value)} placeholder="الماتريكيل - Matricule *" style={inputStyle} />
+                        <input value={driverColor} onChange={e=>setDriverColor(e.target.value)} placeholder={t.driverColor} style={inputStyle} />
+                        <input value={driverPlate} onChange={e=>setDriverPlate(e.target.value)} placeholder={t.driverPlate} style={inputStyle} />
                       </div>
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                        <select value={driverSeats} onChange={e=>setDriverSeats(Number(e.target.value))} style={inputStyle}><option value={4}>4 بلايص</option><option value={7}>7 بلايص</option></select>
+                        <select value={driverSeats} onChange={e=>setDriverSeats(Number(e.target.value))} style={inputStyle}><option value={4}>4 places</option><option value={7}>7 places</option></select>
                         <select value={driverCity} onChange={e=>setDriverCity(e.target.value)} style={inputStyle}><option>Agadir</option><option>Marrakech</option><option>Casablanca</option><option>Essaouira</option></select>
                       </div>
-                      <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: 700 }}>📸 من بعد التسجيل، صيفط لينا تصويرة CIN + Permis + الطوموبيل في WhatsApp</div>
+                      <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{t.photoNote}</div>
                     </>
                   )}
                   <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{ ...inputStyle, marginTop: 10 }} />
@@ -839,9 +862,9 @@ function App() {
                 <div style={{ background: DARK, borderRadius: 22, padding: 18, color: "white", boxShadow: "0 10px 30px rgba(10,15,30,0.18)" }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <div>
-                      <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", color: "white" }}>Driver Dashboard</b>
+                      <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", color: "white" }}>{t.dashboard}</b>
                       <div style={{ fontSize: 12, color: "#A7E8E0", marginTop: 6 }}>{driverUser.email}{driverProfile ? ` • ${driverProfile.fullName} • ${driverProfile.vehicle} ${driverProfile.color} • ${driverProfile.plate}` : ""}</div>
-                      <div style={{ fontSize: 11, color: "#A7E8E0", marginTop: 4 }}>⚠️ كتشوف غير السمية + الوجهة ديال الزبون - لا تليفون لا تصويرة</div>
+                      <div style={{ fontSize: 11, color: "#A7E8E0", marginTop: 4 }}>{t.phoneHidden}</div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "10px 12px" }}>
                       <span style={{ fontSize: 13, fontWeight: 700 }}>{t.notify}</span>
@@ -857,21 +880,20 @@ function App() {
                       <b style={{ fontSize: 20 }}>{t.incoming} • {driverBookings.length}</b>
                       <button onClick={handleRefresh} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800, display: "flex", alignItems: "center", gap: 6 }}>{refreshing ? <span style={{ display: "inline-block", animation: "spin 0.8s linear infinite" }}>🔄</span> : "🔄"} {refreshing ? "..." : t.refresh}</button>
                     </div>
-                    {riderPos && <div style={{ ...CARD }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du {PWORD_CAP} - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} riderPos={riderPos} isTrack={true} accuracy={accuracy} /></div>}
                     {driverBookings.length===0 && <div style={{ ...CARD, textAlign: "center" }}>{t.noOrder} - <button onClick={handleRefresh}>{t.refresh}</button></div>}
                     {driverBookings.map(b=>(
                       <div key={b.id} style={{ ...CARD }}>
-                        <span style={{ background: CREAM, color: GOLD, padding: "6px 12px", borderRadius: 8, fontWeight: 900, fontSize: 13 }}>NEW • 2 min ago</span>
+                        <span style={{ background: CREAM, color: GOLD, padding: "6px 12px", borderRadius: 8, fontWeight: 900, fontSize: 13 }}>{t.newLabel}</span>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12 }}>
                           <span style={{ width: 28, height: 28, background: TEAL, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: 10, height: 10, background: "white", borderRadius: 50, transform: "rotate(45deg)" }} /></span>
                           <b style={{ fontSize: 20 }}>{b.pickup} → {b.dropoff}</b>
                         </div>
-                        <div style={{ fontSize: 14, fontWeight: 800, marginTop: 8 }}>👤 Client: {b.name || "Client"}</div>
-                        <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b[COL_RIDERS]} • Code: {b.track_code} • Status: {b.status}</div>
+                        <div style={{ fontSize: 14, fontWeight: 800, marginTop: 8 }}>{t.clientLabel}: {b.name || "Client"}</div>
+                        <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b[COL_RIDERS]} • Code: {b.track_code} • {t.status}: {b.status}</div>
                         <div style={{ fontSize: 13, color: "#888", marginTop: 4 }}>{t.phoneHidden}</div>
                         {!isTrackingAllowed(b) && <div style={{ marginTop: 8, background: CREAM, padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingSoon}</div>}
                         {isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#E6F7F3", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingOn}</div>}
-                        <div style={{ fontSize: 11, color: "#888", marginTop: 6 }}>⚠️ الإلغاء: قبل 60 دقيقة كيرجع 15% • أقل من 60 دقيقة ما كيرجعش</div>
+                        <div style={{ fontSize: 11, color: "#888", marginTop: 6 }}>{t.driverCancelInfo}</div>
                         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
                           <div style={{ flex: 1, background: CREAM, borderRadius: 12, padding: 12, textAlign: "center" }}><b style={{ fontSize: 16 }}>{b.price} MAD</b><div style={{ fontSize: 12, color: "#555" }}>{t.fare}</div></div>
                           <div style={{ flex: 1, background: CREAM, borderRadius: 12, padding: 12, textAlign: "center" }}><b style={{ fontSize: 16 }}>{Math.round(b.price*0.15)} MAD</b><div style={{ fontSize: 12, color: "#555" }}>{t.commission}</div></div>
@@ -882,23 +904,21 @@ function App() {
                           {b.status === "Accepted" && <div style={{ flex: 1, background: "#E6F7F3", padding: 14, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{t.accepted}</div>}
                           <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
                         </div>
-                        <button onClick={()=>handleCancelDriver(b)} style={{ width: "100%", marginTop: 8, background: "#FF3B30", color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>❌ إلغاء الرحلة - Annuler</button>
+                        <button onClick={()=>handleCancelDriver(b)} style={{ width: "100%", marginTop: 8, background: "#FF3B30", color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.cancelBtn}</button>
                       </div>
                     ))}
-                    <div style={{ ...CARD, padding: 10 }}>
-                      <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} riderPos={riderPos} isDriver={true} accuracy={accuracy} />
-                    </div>
+                    {/* خريطة واحدة فقط عند السائق */}
                     <div style={{ ...CARD }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                        <b style={{ fontSize: 16 }}>📍 Moi & {PWORD_CAP} - 1 km</b>
-                        <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>LIVE</span>
+                        <b style={{ fontSize: 16 }}>📍 {t.meLabel} & {PWORD_CAP} - 1 km</b>
+                        <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>{t.liveLabel}</span>
                       </div>
                       <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
-                        <span style={{ background: "#EAF2FF", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>🚗 Moi</span>
+                        <span style={{ background: "#EAF2FF", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>{t.meLabel}</span>
                         <span style={{ background: CREAM, padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📍 {PWORD_CAP}</span>
-                        <span style={{ background: "#F5F5F5", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📏 1 km²</span>
+                        <span style={{ background: "#F5F5F5", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>{t.distanceLabel}</span>
                       </div>
-                      <DriverRiderMap driverPos={driverPos} riderPos={riderPos} />
+                      <DriverRiderMap driverPos={driverPos} riderPos={riderPos} lang={lang} t={t} />
                     </div>
                   </>
                 )}
@@ -909,7 +929,7 @@ function App() {
                     {driverBookings.map(b=>(
                       <div key={b.id} style={{ ...CARD }}>
                         <b>{b.pickup} → {b.dropoff}</b>
-                        <div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>👤 {b.name || "Client"} • 📅 {b.travel_date} 🕐 {b.travel_time} • {b.price} MAD • Status: {b.status}</div>
+                        <div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>{t.clientLabel}: {b.name || "Client"} • 📅 {b.travel_date} 🕐 {b.travel_time} • {b.price} MAD • {t.status}: {b.status}</div>
                         <div style={{ fontSize: 12, color: "#888", marginTop: 4 }}>Code: {b.track_code}</div>
                       </div>
                     ))}
@@ -919,12 +939,12 @@ function App() {
                   <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     <b style={{ fontSize: 20 }}>📋 {t.earnings}</b>
                     <div style={{ ...CARD, textAlign: "center", background: "#E6F7F3" }}>
-                      <div style={{ fontSize: 13, color: "#666" }}>Total gagné - صافي الربح</div>
+                      <div style={{ fontSize: 13, color: "#666" }}>{t.totalEarned}</div>
                       <b style={{ fontSize: 32, color: TEAL }}>{driverEarnings} MAD</b>
                     </div>
                     <div style={{ display: "flex", gap: 10 }}>
-                      <div style={{ flex: 1, ...CARD, textAlign: "center" }}><b>{driverAccepted.length}</b><div style={{ fontSize: 12, color: "#666" }}>Courses acceptées</div></div>
-                      <div style={{ flex: 1, ...CARD, textAlign: "center" }}><b>{driverFees} MAD</b><div style={{ fontSize: 12, color: "#666" }}>Commission 15% payée</div></div>
+                      <div style={{ flex: 1, ...CARD, textAlign: "center" }}><b>{driverAccepted.length}</b><div style={{ fontSize: 12, color: "#666" }}>{t.coursesAccepted}</div></div>
+                      <div style={{ flex: 1, ...CARD, textAlign: "center" }}><b>{driverFees} MAD</b><div style={{ fontSize: 12, color: "#666" }}>{t.commissionPaid}</div></div>
                     </div>
                     {driverAccepted.map(b=>(
                       <div key={b.id} style={{ ...CARD, display: "flex", justifyContent: "space-between" }}><span>{b.pickup} → {b.dropoff}</span><b>{b.price - Math.round(b.price*0.15)} MAD</b></div>
@@ -937,14 +957,14 @@ function App() {
                     <div style={{ ...CARD }}>
                       <div style={{ fontSize: 48, textAlign: "center" }}>👤</div>
                       <b style={{ display: "block", textAlign: "center", fontSize: 18 }}>{driverProfile?.fullName || driverUser.email}</b>
-                      <div style={{ fontSize: 13, color: "#666", textAlign: "center", marginTop: 6 }}>Driver - GO TRANSFER • {driverProfile?.city || "Agadir"}</div>
+                      <div style={{ fontSize: 13, color: "#666", textAlign: "center", marginTop: 6 }}>{t.helloDriver} • {driverProfile?.city || "Agadir"}</div>
                       {driverProfile && (
                         <div style={{ marginTop: 12, background: CREAM, padding: 12, borderRadius: 10, fontSize: 13, lineHeight: 1.8 }}>
                           📱 {driverProfile.phone}<br />
                           🪪 CIN: {driverProfile.cin}<br />
                           🚗 Permis: {driverProfile.license} • Exp: {driverProfile.licenseExpiry || "-"}<br />
-                          🚕 Véhicule: {driverProfile.vehicle} • {driverProfile.color} • {driverProfile.plate} • {driverProfile.seats} places<br />
-                          ⭐ Note: 5.0
+                          🚕 {t.vehicleLabel}: {driverProfile.vehicle} • {driverProfile.color} • {driverProfile.plate} • {driverProfile.seats} places<br />
+                          ⭐ {t.noteLabel}: 5.0
                         </div>
                       )}
                       <button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ width: "100%", marginTop: 12, border: 0, background: "#F5F5F5", padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.logout}</button>
@@ -965,6 +985,8 @@ function App() {
           <button onClick={()=>setDriverTab("profile")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="profile" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>👤<span>Profile</span></button>
         </div>
       )}
+    </div>
+ ```jsx
     </div>
   );
 }
