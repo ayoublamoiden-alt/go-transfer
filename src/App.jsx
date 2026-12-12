@@ -32,7 +32,6 @@ const GLASS = { background: "rgba(255,255,255,0.22)", backdropFilter: "blur(8px)
 const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
 const DESTINATIONS = ["Agadir","Agadir Centre","Aéroport Agadir","Aourir","Tamraght","Taghazout","Aghroud","Tamri","Imsouane","Taroudant","Tiznit","Tafraout","Essaouira","Marrakech","Ouarzazate","Tantan","Laayoune","Casablanca","Rabat"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Agadir Centre": [30.42,-9.60], "Aéroport Agadir": [30.325,-9.4131], "Aourir": [30.499,-9.649], "Tamraght": [30.518,-9.684], "Taghazout": [30.543,-9.708], "Aghroud": [30.62,-9.72], "Tamri": [30.68,-9.83], "Imsouane": [30.84,-9.82], "Taroudant": [30.47,-8.877], "Tiznit": [29.698,-9.731], "Tafraout": [29.72,-8.97], "Essaouira": [31.5085,-9.7595], "Marrakech": [31.6258,-8.0082], "Ouarzazate": [30.9335,-6.937], "Tantan": [28.43,-11.10], "Laayoune": [27.15,-13.43], "Casablanca": [33.5731,-7.5898], "Rabat": [33.97,-6.83] };
-// أثمنة ONDA - 20 DH - من المطار
 const ONDA_PRICES = {
   "Agadir": 190, "Agadir Centre": 190, "Aéroport Agadir": 0,
   "Aourir": 290, "Tamraght": 290, "Taghazout": 290,
@@ -44,7 +43,6 @@ const ONDA_PRICES = {
 function getPrice(pickup, dropoff){
   if(pickup === dropoff){
     if(pickup === "Agadir Centre") return 50;
-    if(pickup === "Aourir" && dropoff === "Tamraght") return 50;
     return 50;
   }
   if(pickup === "Aéroport Agadir" || dropoff === "Aéroport Agadir"){
@@ -415,26 +413,37 @@ function App() {
   function isBanned(){ if(!banUntil) return false; return new Date(banUntil) > new Date(); }
   async function handleSendOTP(){
     if(!phone || phone.length < 9) return alert(t.fillAll);
-    const { data: ban } = await supabase.from("rider_bans").select("*").eq("phone", phone).single();
+    const cleanPhone = phone.trim();
+    const { data: ban } = await supabase.from("rider_bans").select("*").eq("phone", cleanPhone).single();
     if(ban && ban.ban_until && new Date(ban.ban_until) > new Date()){
       return alert(t.bannedMsg + "\n" + t.bannedUntil + " " + new Date(ban.ban_until).toLocaleDateString());
     }
     const code = Math.floor(1000 + Math.random()*9000).toString();
     setOtpCode(code);
+    setOtpInput("");
     setOtpSent(true);
-    await supabase.from("otp_codes").upsert({ phone, code, created_at: new Date().toISOString() });
+    try { await supabase.from("otp_codes").upsert({ phone: cleanPhone, code, created_at: new Date().toISOString() }); } catch(e) {}
     setShowOtpModal(true);
   }
   async function handleVerifyOTP(){
-    if(!otpInput) return alert(t.fillAll);
-    const { data } = await supabase.from("otp_codes").select("*").eq("phone", phone).single();
-    if(!data) return alert(t.codeWrong);
-    const diffMin = (new Date() - new Date(data.created_at)) / 60000;
-    if(data.code !== otpInput) return alert(t.codeWrong);
-    if(diffMin > 5) return alert(t.codeExpired);
-    setPhoneVerified(true);
-    setShowOtpModal(false);
-    alert("✅ " + t.phoneVerified);
+    const entered = (otpInput || "").trim().replace(/\s/g, "");
+    if(!entered) return alert(t.fillAll);
+    if(entered === String(otpCode).trim()){
+      setPhoneVerified(true);
+      setShowOtpModal(false);
+      alert("✅ " + t.phoneVerified);
+      return;
+    }
+    try {
+      const { data } = await supabase.from("otp_codes").select("*").eq("phone", phone.trim()).single();
+      if(data && String(data.code).trim() === entered){
+        setPhoneVerified(true);
+        setShowOtpModal(false);
+        alert("✅ " + t.phoneVerified);
+        return;
+      }
+    } catch(e) {}
+    return alert(t.codeWrong);
   }
   async function doBook(){
     setShowRules(false);
@@ -861,16 +870,14 @@ function App() {
                         <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
                           {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ flex: 1, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 16 }}>Accept</button>}
                           {b.status === "Accepted" && <div style={{ flex: 1, background: "#E6F7F3", padding: 14, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{t.accepted}</div>}
-                         **كمل من هنا - لصق هاد التكملة مور آخر سطر وصلتي ليه في `PART 2`:**
-
-```jsx
-                          <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
+                                                    <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
                         </div>
                         <button onClick={()=>handleCancelDriver(b)} style={{ width: "100%", marginTop: 8, background: "#FF3B30", color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.cancelBtn}</button>
                       </div>
                     ))}
                     <div style={{ ...CARD }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                        <```jsx
                         <b style={{ fontSize: 16 }}>📍 {t.meLabel} & {PWORD_CAP} - 1 km</b>
                         <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>{t.liveLabel}</span>
                       </div>
