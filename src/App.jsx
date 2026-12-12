@@ -893,7 +893,7 @@ function App() {
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <div>
                       <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", color: "white" }}>{t.dashboard}</b>
-                      <div style={{ fontSize: 12, color: "#A7E8E0", marginTop: 6 }}>{driverUser.email}{driverProfile ? ` • ${driverProfile.fullName} • ${driverProfile.vehicle} ${driverProfile.color} • ${driverProfile.plate}` : ""}</div>
+                      <div style={{ fontSize: 12, color: "#A7E8E0", marginTop: 6 }}>{driverUser.email}{driverProfile ? ` - ${driverProfile.fullName} - ${driverProfile.vehicle} ${driverProfile.color} - ${driverProfile.plate}` : ""}</div>
                       <div style={{ fontSize: 11, color: "#A7E8E0", marginTop: 4 }}>{t.phoneHidden}</div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "10px 12px" }}>
