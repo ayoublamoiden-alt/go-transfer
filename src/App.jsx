@@ -7,33 +7,30 @@ const DARK = "#0A0F1E";
 const GOLD = "#FF6B35";
 const TEAL = "#00C2A8";
 const TEXT_DARK = "#0A0F1E";
-const GRAD = "linear-gradient(90deg,#0A0F1E,#FF6B35,#FFB627,#FFD88A,#00C2A8)";
+const GRAD = "linear-gradient(90deg,#0A0F1E,#00C2A8,#4DD0C4,#A7E8E0)";
 const BG = "#FFFBF2";
 const CREAM = "#FFF4E6";
 
-// الغروب من إبداعي - غير كود، بلا تصويرة
-function SunsetBG({ children, height = "auto", radius = "0 0 28px 28px" }) {
+// الغروب - غير بالفيروزي و الألوان القريبة منو - الكتابة كتبان واضحة
+function SunsetBG({ children, radius = "0 0 28px 28px" }) {
   return (
-    <div style={{ position: "relative", overflow: "hidden", borderRadius: radius, background: "linear-gradient(180deg,#2B1055 0%,#7597DE 12%,#FF8C42 32%,#FFB627 48%,#FFD88A 60%,#00C2A8 78%,#0A3D62 100%)", padding: "16px 12px 18px", color: "white", boxShadow: "0 12px 30px rgba(10,15,30,0.25)" }}>
+    <div style={{ position: "relative", overflow: "hidden", borderRadius: radius, background: "linear-gradient(180deg,#007A6E 0%,#00A99D 22%,#00C2A8 42%,#4DD0C4 58%,#A7E8E0 74%,#E0F7F5 100%)", padding: "16px 12px 18px", color: "white", boxShadow: "0 12px 30px rgba(0,122,110,0.25)" }}>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        <div style={{ position: "absolute", top: "38%", left: "50%", transform: "translate(-50%,-50%)", width: 110, height: 110, borderRadius: "50%", background: "radial-gradient(circle,#FFF8D6 0%,#FFD88A 30%,#FF8A00 65%,#FF6B35 100%)", boxShadow: "0 0 60px 20px rgba(255,180,0,0.6)" }} />
-        <div style={{ position: "absolute", top: "38%", left: "50%", transform: "translate(-50%,-50%)", width: 150, height: 150, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.3)" }} />
-        <div style={{ position: "absolute", top: "62%", left: 0, right: 0, height: 70, background: "linear-gradient(180deg, rgba(255,180,0,0.35) 0%, rgba(0,194,168,0.25) 40%, rgba(10,61,98,0.6) 100%)" }} />
-        <div style={{ position: "absolute", top: "66%", left: "8%", width: 90, height: 2, background: "rgba(255,255,255,0.5)", borderRadius: 10, transform: "rotate(-2deg)" }} />
-        <div style={{ position: "absolute", top: "72%", left: "55%", width: 120, height: 2, background: "rgba(255,255,255,0.4)", borderRadius: 10 }} />
-        <div style={{ position: "absolute", top: "78%", left: "20%", width: 60, height: 2, background: "rgba(255,255,255,0.3)", borderRadius: 10 }} />
-        <div style={{ position: "absolute", bottom: 8, right: 14, fontSize: 22, opacity: 0.9 }}>🌴</div>
-        <div style={{ position: "absolute", bottom: 10, right: 42, fontSize: 14, opacity: 0.8 }}>🌴</div>
-        <div style={{ position: "absolute", top: 12, left: 14, fontSize: 12 }}>✨</div>
-        <div style={{ position: "absolute", top: 18, right: 24, fontSize: 10 }}>⭐</div>
-        <div style={{ position: "absolute", top: "58%", left: "50%", transform: "translateX(-50%)", width: 70, height: 18, background: "rgba(255,255,255,0.35)", borderRadius: "50%", filter: "blur(4px)" }} />
+        <div style={{ position: "absolute", top: "30%", right: "12%", width: 62, height: 62, borderRadius: "50%", background: "radial-gradient(circle,#FFFFFF 0%,#E0F7F5 40%,#A7E8E0 75%,#4DD0C4 100%)", boxShadow: "0 0 30px 8px rgba(255,255,255,0.45)", opacity: 0.9 }} />
+        <div style={{ position: "absolute", top: "62%", left: 0, right: 0, height: 60, background: "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,194,168,0.15) 40%, rgba(0,122,110,0.35) 100%)" }} />
+        <div style={{ position: "absolute", top: "68%", left: "8%", width: 80, height: 2, background: "rgba(255,255,255,0.45)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "74%", left: "52%", width: 110, height: 2, background: "rgba(255,255,255,0.35)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "80%", left: "22%", width: 55, height: 2, background: "rgba(255,255,255,0.28)", borderRadius: 10 }} />
+        <div style={{ position: "absolute", top: "58%", right: "12%", width: 52, height: 10, background: "rgba(255,255,255,0.28)", borderRadius: "50%", filter: "blur(4px)" }} />
+        <div style={{ position: "absolute", top: 10, left: 14, fontSize: 11, opacity: 0.7 }}>✨</div>
+        <div style={{ position: "absolute", top: 16, right: 28, fontSize: 9, opacity: 0.6 }}>⭐</div>
       </div>
       <div style={{ position: "relative", zIndex: 2 }}>{children}</div>
     </div>
   );
 }
 
-const GLASS = { background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.25)" };
+const GLASS = { background: "rgba(255,255,255,0.22)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.3)" };
 const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
 
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
@@ -71,7 +68,7 @@ function DriverIcon({ active }) {
 function InstallIcon() {
   return (
     <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22 }}>
-      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#FF6B35", animation: "pulseRing 1.6s infinite" }} />
+      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#00C2A8", animation: "pulseRing 1.6s infinite" }} />
       <span style={{ position: "relative", width: 20, height: 20, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, animation: "bounceArrow 1s infinite" }}>⬇️</span>
     </span>
   );
@@ -82,7 +79,7 @@ function Flag({ code, size = 26 }) {
   const base = { width: w, height: h, borderRadius: 4, overflow: "hidden", position: "relative", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.25)", border: "1px solid rgba(0,0,0,0.1)" };
   if (code === "fr") return <div style={{ ...base, display: "flex" }}><div style={{ flex: 1, background: "#0055A4" }} /><div style={{ flex: 1, background: "white" }} /><div style={{ flex: 1, background: "#EF4135" }} /></div>;
   if (code === "ar") return <div style={{ ...base, background: "#C1272D", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontSize: size * 0.55, color: "#006233", lineHeight: 1 }}>✦</div></div>;
-  if (code === "en") return <div style={{ ...base, background: "#012169" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.2, marginTop: -h * 0.1, background: "white" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.2, marginLeft: -w * 0.1, background: "white" }} /><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.12, marginTop: -h * 0.06, background: "#C8102E" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.12, marginLeft: -w * 0.06, background: "#C8102E" }} /></div>;
+  if (code === "en") return <div style={{ ...base, background: "white" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.28, marginTop: -h * 0.14, background: "#CE1124" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.28, marginLeft: -w * 0.14, background: "#CE1124" }} /></div>;
   if (code === "de") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#000" }} /><div style={{ flex: 1, background: "#DD0000" }} /><div style={{ flex: 1, background: "#FFCE00" }} /></div>;
   if (code === "es") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#AA151B" }} /><div style={{ flex: 2, background: "#F1BF00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.35 }}>👑</div><div style={{ flex: 1, background: "#AA151B" }} /></div>;
   return null;
@@ -105,11 +102,11 @@ const SLOGAN = {
 };
 
 const WELCOME_TEXT = {
-  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", passenger: "Je suis passager", passengerSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Khdem m3ana w rbeh", hasAccount: "J'ai déjà un compte", earnTitle: "Gagnez avec nous", earn1: "Horaires flexibles", earn2: "Vos prix", earn3: "Commission 15% seulement" },
-  ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", passenger: "أنا مسافر", passengerSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب", earnTitle: "خدم معانا و ربح", earn1: "وقت مرن", earn2: "نتا اللي كتحدد الثمن", earn3: "العمولة غير 15%" },
-  en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", passenger: "I am a passenger", passengerSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account", earnTitle: "Get income with us", earn1: "Flexible hours", earn2: "Your prices", earn3: "Only 15% commission" },
-  de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", passenger: "Ich bin Passagier", passengerSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto", earnTitle: "Verdiene mit uns", earn1: "Flexible Zeiten", earn2: "Deine Preise", earn3: "Nur 15% Provision" },
-  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", passenger: "Soy pasajero", passengerSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta", earnTitle: "Gana con nosotros", earn1: "Horarios flexibles", earn2: "Tus precios", earn3: "Solo 15% comisión" }
+  fr: { title: "Bienvenue sur GO TRANSFER", sub: "Que voulez-vous faire aujourd'hui ?", passenger: "Je suis passager", passengerSub: "Je veux voyager - Agadir • Marrakech • Casablanca", driver: "Je suis chauffeur", driverSub: "Je veux gagner - Khdem m3ana w rbeh", hasAccount: "J'ai déjà un compte" },
+  ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", passenger: "أنا مسافر", passengerSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب" },
+  en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", passenger: "I am a passenger", passengerSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account" },
+  de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", passenger: "Ich bin Passagier", passengerSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto" },
+  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", passenger: "Soy pasajero", passengerSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
 };
 
 const LANGS = {
@@ -142,7 +139,7 @@ function getPhoneLang(){
 
 function Splash({ lang }) {
   return (
-    <div style={{ height: "100vh", background: "#FFFBF2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
+    <div style={{ height: "100vh", background: "#E0F7F5", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
       <style>{`
         @keyframes drawG { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
         @keyframes pinDrop { 0% { transform: translateY(-120px) scale(0); opacity: 0; } 60% { transform: translateY(0) scale(1.2); opacity: 1; } 80% { transform: translateY(-12px) scale(1); } 100% { transform: translateY(0) scale(1); } }
@@ -159,9 +156,9 @@ function Splash({ lang }) {
         <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
           <defs>
             <linearGradient id="gMy" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FF8A00" />
-              <stop offset="35%" stopColor="#FFB627" />
-              <stop offset="65%" stopColor="#00C2A8" />
+              <stop offset="0%" stopColor="#00C2A8" />
+              <stop offset="35%" stopColor="#4DD0C4" />
+              <stop offset="65%" stopColor="#00A99D" />
               <stop offset="100%" stopColor="#0A2A4A" />
             </linearGradient>
           </defs>
@@ -169,7 +166,7 @@ function Splash({ lang }) {
             stroke="url(#gMy)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"
             style={{ strokeDasharray: 900, animation: "drawG 1.4s ease forwards" }} />
           <path d="M175 70 C 150 40, 100 38, 74 62 C 48 86, 48 130, 72 162 C 96 194, 140 200, 172 182"
-            stroke="#FFB627" strokeWidth="2" opacity="0.5" strokeLinecap="round"
+            stroke="#4DD0C4" strokeWidth="2" opacity="0.5" strokeLinecap="round"
             style={{ strokeDasharray: 600, animation: "drawG 1.4s 0.3s ease forwards" }} />
         </svg>
         <div style={{ position: "absolute", right: 18, bottom: 28, animation: "pinDrop 0.7s 1.3s both" }}>
@@ -186,33 +183,33 @@ function Splash({ lang }) {
           </span>
         ))}
       </div>
-      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN[lang] || SLOGAN.en} —</div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#007A6E", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN[lang] || SLOGAN.en} —</div>
       <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
         <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
           <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
-          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
         </svg>
         <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
           <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
-          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#4DD0C4" opacity="0.2" />
         </svg>
       </div>
       <div style={{ position: "absolute", bottom: 28, width: 120, height: 4, background: "#EDE6D6", borderRadius: 10, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#FF8A00,#FFB627,#00C2A8)", borderRadius: 10 }} />
+        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#00C2A8,#4DD0C4,#007A6E)", borderRadius: 10 }} />
       </div>
     </div>
   );
 }
 
-// WELCOME - بلغة التليفون - المسافر هو الأول
+// WELCOME - بلغة التليفون - المسافر هو الأول - بلا Get income
 function Welcome({ lang, setLang, onPassenger, onDriver, onHasAccount }) {
   const w = WELCOME_TEXT[lang] || WELCOME_TEXT.en;
   const [showLang, setShowLang] = useState(false);
   return (
-    <div style={{ minHeight: "100vh", background: "#FFF8E6", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "#0A0F1E", direction: lang==="ar" ? "rtl" : "ltr" }}>
+    <div style={{ minHeight: "100vh", background: "#F0FFFE", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "#0A0F1E", direction: lang==="ar" ? "rtl" : "ltr" }}>
       <SunsetBG radius="0 0 28px 28px">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <b style={{ fontSize: 20, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>GO TRANSFER</b>
+          <b style={{ fontSize: 22, fontWeight: 900, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)", background: "rgba(0,60,55,0.28)", padding: "6px 10px", borderRadius: 10 }}>GO TRANSFER</b>
           <div style={{ position: "relative" }}>
             <button onClick={()=>setShowLang(!showLang)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
               <Flag code={lang} size={24} />
@@ -221,7 +218,7 @@ function Welcome({ lang, setLang, onPassenger, onDriver, onHasAccount }) {
             {showLang && (
               <div style={{ position: "absolute", top: 40, right: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", overflow: "hidden", zIndex: 9999, minWidth: 170, padding: "6px 0" }}>
                 {LANG_LIST.map(l => (
-                  <button key={l.code} onClick={()=>{ setLang(l.code); setShowLang(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? CREAM : "white", cursor: "pointer", textAlign: "left" }}>
+                  <button key={l.code} onClick={()=>{ setLang(l.code); setShowLang(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left" }}>
                     <Flag code={l.code} size={30} />
                     <span style={{ fontSize: 16, fontWeight: 700, color: "#333" }}>{l.label}</span>
                     {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900 }}>✓</span>}
@@ -231,35 +228,24 @@ function Welcome({ lang, setLang, onPassenger, onDriver, onHasAccount }) {
             )}
           </div>
         </div>
-        <div style={{ marginTop: 22, textAlign: "center" }}>
-          <b style={{ fontSize: 24, display: "block", lineHeight: 1.2, textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>{w.title}</b>
-          <span style={{ fontSize: 13, color: "#FFF3D6", textShadow: "0 1px 6px rgba(0,0,0,0.6)", display: "block", marginTop: 6 }}>{w.sub}</span>
-        </div>
-        <div style={{ marginTop: 16, background: "rgba(0,0,0,0.35)", backdropFilter: "blur(6px)", borderRadius: 18, padding: 14, border: "1px solid rgba(255,255,255,0.2)" }}>
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <span style={{ fontSize: 26 }}>💰</span>
-            <b style={{ fontSize: 16 }}>{w.earnTitle}</b>
-          </div>
-          <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 5, fontSize: 13, fontWeight: 600 }}>
-            <div>🕐 {w.earn1}</div>
-            <div>💰 {w.earn2}</div>
-            <div>📉 {w.earn3}</div>
-          </div>
+        <div style={{ marginTop: 28, textAlign: "center", background: "rgba(0,60,55,0.32)", borderRadius: 16, padding: "14px 10px", backdropFilter: "blur(4px)" }}>
+          <b style={{ fontSize: 24, display: "block", lineHeight: 1.2, color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)" }}>{w.title}</b>
+          <span style={{ fontSize: 14, color: "white", textShadow: "0 1px 6px rgba(0,60,55,0.9)", display: "block", marginTop: 6, fontWeight: 700 }}>{w.sub}</span>
         </div>
       </SunsetBG>
 
-      <div style={{ padding: "18px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
+      <div style={{ padding: "20px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
         <button onClick={onPassenger} style={{ background: DARK, border: 0, borderRadius: 18, padding: "18px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 10px 25px rgba(10,15,30,0.25)" }}>
           <span style={{ width: 52, height: 52, background: "white", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>🧳</span>
           <span style={{ flex: 1 }}>
             <b style={{ display: "block", fontSize: 19, color: "white" }}>{w.passenger}</b>
-            <span style={{ fontSize: 12, color: "#FFD88A" }}>{w.passengerSub}</span>
+            <span style={{ fontSize: 12, color: "#A7E8E0" }}>{w.passengerSub}</span>
           </span>
           <span style={{ fontSize: 22, color: "white" }}>→</span>
         </button>
 
-        <button onClick={onDriver} style={{ background: "white", border: "1px solid #F3EAD9", borderRadius: 18, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 8px 20px rgba(10,15,30,0.06)" }}>
-          <span style={{ width: 48, height: 48, background: "#FFF4E6", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🚕</span>
+        <button onClick={onDriver} style={{ background: "white", border: "1px solid #D6F0EC", borderRadius: 18, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left", boxShadow: "0 8px 20px rgba(10,15,30,0.06)" }}>
+          <span style={{ width: 48, height: 48, background: "#E0F7F5", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🚕</span>
           <span style={{ flex: 1 }}>
             <b style={{ display: "block", fontSize: 17, color: "#0A0F1E" }}>{w.driver}</b>
             <span style={{ fontSize: 12, color: "#888" }}>{w.driverSub}</span>
@@ -267,7 +253,7 @@ function Welcome({ lang, setLang, onPassenger, onDriver, onHasAccount }) {
           <span style={{ fontSize: 20, color: "#0A0F1E" }}>→</span>
         </button>
 
-        <button onClick={onHasAccount} style={{ background: "transparent", border: "1px solid #E8DCC8", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
+        <button onClick={onHasAccount} style={{ background: "transparent", border: "1px solid #B8E8E0", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
           {w.hasAccount}
         </button>
 
@@ -573,8 +559,8 @@ function App() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }}>
             <div style={{ minWidth: 0 }}>
-              <b style={{ fontSize: 21, display: "block", lineHeight: 1, whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.7)", letterSpacing: 0.5 }}>GO TRANSFER</b>
-              <span style={{ fontSize: 9, letterSpacing: 0.4, color: "#FFE9A8", fontWeight: 800, whiteSpace: "nowrap", display: "block", marginTop: 4, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{SLOGAN[lang]}</span>
+              <b style={{ fontSize: 21, display: "block", lineHeight: 1, whiteSpace: "nowrap", color: "white", textShadow: "0 2px 8px rgba(0,60,55,0.9)", background: "rgba(0,60,55,0.28)", padding: "6px 10px", borderRadius: 10, letterSpacing: 0.5 }}>GO TRANSFER</b>
+              <span style={{ fontSize: 10, letterSpacing: 0.4, color: "white", fontWeight: 800, whiteSpace: "nowrap", display: "block", marginTop: 6, textShadow: "0 1px 6px rgba(0,60,55,0.9)", background: "rgba(0,60,55,0.28)", padding: "4px 8px", borderRadius: 8 }}>{SLOGAN[lang]}</span>
             </div>
             <div style={{ position: "relative", flexShrink: 0 }}>
               <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
@@ -584,7 +570,7 @@ function App() {
               {showLangMenu && (
                 <div style={{ position: "absolute", top: 40, left: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", overflow: "hidden", zIndex: 9999, minWidth: 170, padding: "6px 0" }}>
                   {LANG_LIST.map(l => (
-                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? CREAM : "white", cursor: "pointer", textAlign: "left" }}>
+                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? "#E0F7F5" : "white", cursor: "pointer", textAlign: "left" }}>
                       <Flag code={l.code} size={30} />
                       <span style={{ fontSize: 16, fontWeight: 700, color: "#333" }}>{l.label}</span>
                       {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900 }}>✓</span>}
@@ -696,7 +682,7 @@ function App() {
         {mode==="driver" && (
           <>
             {!driverUser ? (
-              <SunsetBG radius="22px">
+              <div style={{ background: DARK, borderRadius: 22, padding: 14, boxShadow: "0 10px 30px rgba(10,15,30,0.15)" }}>
                 <div style={{ background: "rgba(255,255,255,0.97)", borderRadius: 18, padding: 16, color: TEXT_DARK }}>
                   <h3 style={{ margin: 0 }}>{t.driverTitle}</h3>
                   <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>Welcome back - Chauffeur Login</p>
@@ -705,27 +691,27 @@ function App() {
                   <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>{isSignup ? t.signup : t.login}</button>
                   <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? t.hasAccount : t.noAccount}</button>
                 </div>
-              </SunsetBG>
+              </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <SunsetBG radius="22px">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "white" }}>
+                <div style={{ background: DARK, borderRadius: 22, padding: 18, color: "white", boxShadow: "0 10px 30px rgba(10,15,30,0.18)" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <div>
-                      <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>Driver<br />Dashboard</b>
-                      <div style={{ fontSize: 11, color: "white", marginTop: 6, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{driverUser.email}</div>
+                      <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", color: "white" }}>Driver Dashboard</b>
+                      <div style={{ fontSize: 12, color: "#A7E8E0", marginTop: 6 }}>{driverUser.email}</div>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ fontSize: 13, fontWeight: 700, textAlign: "right", lineHeight: 1.2, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{t.notify}</span>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "10px 12px" }}>
+                      <span style={{ fontSize: 13, fontWeight: 700 }}>{t.notify}</span>
                       <button onClick={()=>{
                         const next = !notifyNew;
                         setNotifyNew(next);
                         if(next && "Notification" in window && Notification.permission === "default"){ Notification.requestPermission(); }
-                      }} style={{ width: 68, height: 38, borderRadius: 20, border: 0, background: notifyNew ? TEAL : "#CCC", color: "white", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
+                      }} style={{ width: 68, height: 38, borderRadius: 20, border: 0, background: notifyNew ? TEAL : "#666", color: "white", fontWeight: 900, fontSize: 14, cursor: "pointer" }}>
                         {notifyNew ? "ON" : "OFF"}
                       </button>
                     </div>
                   </div>
-                </SunsetBG>
+                </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 2px" }}>
                   <b style={{ fontSize: 20 }}>{t.incoming} • {driverBookings.length}</b>
