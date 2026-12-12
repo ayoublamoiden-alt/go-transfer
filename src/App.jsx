@@ -12,6 +12,14 @@ const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
+const LANG_LIST = [
+  { code: "fr", label: "French", flag: "🇫🇷" },
+  { code: "ar", label: "Arabic", flag: "🇲🇦" },
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "de", label: "Deutsch", flag: "🇩🇪" },
+  { code: "es", label: "Español", flag: "🇪🇸" },
+];
+
 const LANGS = {
   fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "🚕 Chauffeur", client: "👤 Client", suivi: "📍 Suivi", install: "📲 Installer l'App", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "📦 الحجوزات", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Partager ma position avec le client", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "💰 Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", youAreHere: "📍 انت دابا في", notify: "Notify me about new requests" },
   ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "🚕 السائق", client: "👤 الزبون", suivi: "📍 التتبع", install: "📲 ثبت التطبيق", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "📦 الحجوزات", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 صيفط بلاصتي للزبون", shareClient: "📍 صيفط بلاصتي للسائق - التتبع بدا", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا - كتشوف بلاصة الزبون دابا", commission: "💰 العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", youAreHere: "📍 انت دابا في", notify: "Notify me about new requests" },
@@ -110,7 +118,8 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack }) 
     if (customerPos) markersRef.current.push(L.circleMarker(customerPos, { radius: 14, fillColor: "#FF6B35", color: "white", weight: 4, fillOpacity: 1 }).addTo(map).bindPopup("📍 Client"));
     if (userPos && !isTrack) {
       markersRef.current.push(L.circleMarker(userPos, { radius: 18, fillColor: "#FF6B35", color: "white", weight: 4, fillOpacity: 1 }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
-      map.setView(userPos, 15);
+      // زوم 16 = تقريبا 1 كيلومتر على بلاصتك
+      map.setView(userPos, 16);
       setTimeout(()=> map.invalidateSize(), 200);
       return;
     }
@@ -125,14 +134,16 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack }) 
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack]);
-  return <div ref={mapRef} style={{ height: isTrack ? "450px" : "380px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#0A0F1E", filter: "invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(1.1)" }} />;
+  // الخريطة صغرات بـ 20% : 380 -> 304 و 450 -> 360
+  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#0A0F1E", filter: "invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(1.1)" }} />;
 }
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [lang, setLang] = useState("fr");
+  const [showLangMenu, setShowLangMenu] = useState(false);
   const t = LANGS[lang];
-  const cycleLang = () => { if(lang==="fr") setLang("ar"); else if(lang==="ar") setLang("en"); else if(lang==="en") setLang("de"); else if(lang==="de") setLang("es"); else setLang("fr"); };
+  const currentLang = LANG_LIST.find(l => l.code === lang);
   const [mode, setMode] = useState("client");
   const [pickup, setPickup] = useState("Agadir");
   const [dropoff, setDropoff] = useState("Marrakech");
@@ -191,7 +202,6 @@ export default function App() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
-  // 🔔 Notification للسائق إلا فعلها و جا حجز جديد
   useEffect(()=>{
     if(!driverUser || !notifyNew) return;
     const iv = setInterval(async ()=>{
@@ -327,12 +337,27 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "system-ui", background: "#0A0F1E", minHeight: "100vh", paddingBottom: 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
-      <div style={{ background: GRAD, padding: "18px 16px", borderRadius: "0 0 24px 24px", color: "white" }}>
+      <div style={{ background: GRAD, padding: "18px 16px", borderRadius: "0 0 24px 24px", color: "white", position: "relative" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative" }}>
             <b style={{ fontSize: 20 }}>GO TRANSFER</b>
-            <button onClick={cycleLang} title="Language / اللغة / Sprache / Idioma" style={{ background: "white", border: 0, borderRadius: 50, width: 38, height: 38, fontSize: 20, cursor: "pointer", flexShrink: 0 }}>🌐</button>
-            <span style={{ fontSize: 11, fontWeight: 900, background: "rgba(255,255,255,0.3)", padding: "4px 8px", borderRadius: 20 }}>{lang.toUpperCase()}</span>
+            <div style={{ position: "relative" }}>
+              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "6px 10px", display: "flex", alignItems: "center", gap: 6, cursor: "pointer", fontWeight: 900, fontSize: 16 }}>
+                <span style={{ fontSize: 22 }}>{currentLang.flag}</span>
+                <span style={{ fontSize: 12, color: "#0A0F1E" }}>▼</span>
+              </button>
+              {showLangMenu && (
+                <div style={{ position: "absolute", top: 42, left: 0, background: "white", borderRadius: 14, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", overflow: "hidden", zIndex: 999, minWidth: 170 }}>
+                  {LANG_LIST.map(l => (
+                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", border: 0, background: lang===l.code ? "#FFF4E6" : "white", cursor: "pointer", textAlign: "left" }}>
+                      <span style={{ fontSize: 22 }}>{l.flag}</span>
+                      <span style={{ fontSize: 17, fontWeight: 700, color: "#333" }}>{l.label}</span>
+                      {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL }}>✓</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <div style={{ display: "flex", gap: 4 }}>
             <button onClick={()=>setMode("client")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="client"?"white":"transparent", color: mode==="client"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.client}</button>
