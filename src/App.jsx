@@ -282,18 +282,34 @@ function Welcome({ lang, setLang, onRider, onDriver, onHasAccount }) {
     </div>
   );
 }
-function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver }) {
+function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy }) {
   const mapRef = useRef(null);
   const mapInstance = useRef(null);
   const markersRef = useRef([]);
+  const circleRef = useRef(null);
+  const [isFull, setIsFull] = useState(false);
+  const pressTimer = useRef(null);
+
+  function startPress(){ pressTimer.current = setTimeout(()=> setIsFull(true), 600); }
+  function endPress(){ if(pressTimer.current) clearTimeout(pressTimer.current); }
+
   useEffect(() => {
     if (mapRef.current && !mapInstance.current) {
-      const map = L.map(mapRef.current, { zoomControl: false }).setView([30.4278,-9.5981], 11);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      const map = L.map(mapRef.current, {
+        zoomControl: false,
+        attributionControl: false,
+        worldCopyJump: false,
+        maxBounds: [[-90,-180],[90,180]],
+        maxBoundsViscosity: 1.0,
+        minZoom: 2,
+        maxZoom: 19,
+      }).setView([30.4278,-9.5981], 11);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, noWrap: true, attribution: "" }).addTo(map);
       mapInstance.current = map;
     }
     const map = mapInstance.current; if (!map) return;
     markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
+    if (circleRef.current) { map.removeLayer(circleRef.current); circleRef.current = null; }
     if (COORDS[pickup]) markersRef.current.push(L.marker(COORDS[pickup], { icon: PIN_ORANGE() }).addTo(map).bindPopup(pickup));
     if (COORDS[dropoff]) markersRef.current.push(L.marker(COORDS[dropoff], { icon: PIN_TEAL() }).addTo(map).bindPopup(dropoff));
     if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚕 Driver").openPopup());
@@ -303,7 +319,9 @@ function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDri
     }
     if (riderPos && !userPos) markersRef.current.push(L.marker(riderPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 " + PWORD_CAP));
     if (userPos && !isTrack) {
-      markersRef.current.push(L.marker(userPos, { icon: PIN_TEAL() }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
+      const blueIcon = L.divIcon({ className: "", iconSize: [22,22], iconAnchor: [11,11], html: `<div style="width:22px;height:22px;background:#2E7DFF;border:3px solid white;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,0.4)"></div>` });
+      markersRef.current.push(L.marker(userPos, { icon: blueIcon }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
+      if (accuracy) { circleRef.current = L.circle(userPos, { radius: accuracy, color: "#2E7DFF", fillColor: "#2E7DFF", fillOpacity: 0.12, weight: 1 }).addTo(map); }
       map.setView(userPos, 16);
       setTimeout(()=> map.invalidateSize(), 200);
       return;
@@ -318,8 +336,30 @@ function MapView({ pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDri
       map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [50,50] });
     }
     setTimeout(()=> map.invalidateSize(), 200);
-  }, [pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver]);
-  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)" }} />;
+  }, [pickup, dropoff, driverPos, riderPos, userPos, isTrack, isDriver, accuracy]);
+
+  const mapBox = (
+    <div ref={mapRef} onTouchStart={startPress} onTouchEnd={endPress} onTouchMove={endPress} onMouseDown={startPress} onMouseUp={endPress} onMouseLeave={endPress}
+      style={{ height: isFull ? "100%" : (isTrack ? "360px" : "304px"), width: "100%", borderRadius: isFull ? 0 : 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: isFull ? "none" : "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)", touchAction: "pan-x pan-y" }} />
+  );
+  if (isFull) {
+    return (
+      <div style={{ position: "fixed", inset: 0, background: "white", zIndex: 9999, display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 14px", background: "#0A0F1E", color: "white" }}>
+          <b>🗺️ الخريطة - Carte plein écran</b>
+          <button onClick={()=>setIsFull(false)} style={{ background: "white", border: 0, padding: "8px 14px", borderRadius: 20, fontWeight: 900 }}>✕ Fermer</button>
+        </div>
+        <div style={{ flex: 1 }}>{mapBox}</div>
+        <div style={{ padding: 12, textAlign: "center", fontSize: 12, color: "#888" }}>ضغط مطولا للشاشة الكاملة</div>
+      </div>
+    );
+  }
+  return (
+    <div style={{ position: "relative" }}>
+      {mapBox}
+      <div style={{ position: "absolute", top: 8, right: 8, background: "rgba(255,255,255,0.9)", padding: "5px 10px", borderRadius: 20, fontSize: 11, fontWeight: 800, zIndex: 500, pointerEvents: "none" }}>👆 ضغط مطولا للشاشة الكاملة</div>
+    </div>
+  );
 }
 
 function DriverRiderMap({ driverPos, riderPos }) {
@@ -328,8 +368,8 @@ function DriverRiderMap({ driverPos, riderPos }) {
   const markersRef = useRef([]);
   useEffect(() => {
     if (mapRef.current && !mapInstance.current) {
-      const map = L.map(mapRef.current, { zoomControl: false }).setView([30.4278,-9.5981], 16);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      const map = L.map(mapRef.current, { zoomControl: false, attributionControl: false, worldCopyJump: false, maxBounds: [[-90,-180],[90,180]], maxBoundsViscosity: 1.0, minZoom: 2, maxZoom: 19 }).setView([30.4278,-9.5981], 16);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, noWrap: true, attribution: "" }).addTo(map);
       mapInstance.current = map;
     }
     const map = mapInstance.current; if (!map) return;
@@ -386,6 +426,7 @@ function App() {
   const [isInstalled, setIsInstalled] = useState(false);
   const [installStep, setInstallStep] = useState(0);
   const [userPos, setUserPos] = useState(null);
+  const [accuracy, setAccuracy] = useState(null);
   const [userArea, setUserArea] = useState("");
   const [notifyNew, setNotifyNew] = useState(true);
   const [lastBookingCount, setLastBookingCount] = useState(0);
@@ -434,22 +475,28 @@ function App() {
   }
 
   useEffect(()=>{
-    if(navigator.geolocation){
-      navigator.geolocation.getCurrentPosition((pos)=>{
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
-        setUserPos([lat, lng]);
-        setRiderPos([lat, lng]);
-        let nearest = "Agadir";
-        let minDist = 99999;
-        Object.entries(COORDS).forEach(([name, c])=>{
-          const d = Math.sqrt(Math.pow(c[0]-lat,2) + Math.pow(c[1]-lng,2));
-          if(d < minDist){ minDist = d; nearest = name; }
-        });
-        setUserArea(nearest);
-        setPickup(nearest);
-      }, ()=>{}, { enableHighAccuracy: true, timeout: 10000 });
-    }
+    if(!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition((pos)=>{
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      setUserPos([lat, lng]);
+      setRiderPos([lat, lng]);
+      setAccuracy(pos.coords.accuracy);
+      let nearest = "Agadir";
+      let minDist = 99999;
+      Object.entries(COORDS).forEach(([name, c])=>{
+        const d = Math.sqrt(Math.pow(c[0]-lat,2) + Math.pow(c[1]-lng,2));
+        if(d < minDist){ minDist = d; nearest = name; }
+      });
+      setUserArea(nearest);
+      setPickup(nearest);
+    }, ()=>{}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    const watchId = navigator.geolocation.watchPosition((pos)=>{
+      setUserPos([pos.coords.latitude, pos.coords.longitude]);
+      setRiderPos([pos.coords.latitude, pos.coords.longitude]);
+      setAccuracy(pos.coords.accuracy);
+    }, ()=>{}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    return ()=> navigator.geolocation.clearWatch(watchId);
   },[]);
 
   useEffect(() => {
@@ -605,6 +652,8 @@ function App() {
   return (
     <div style={{ fontFamily: "system-ui", background: BG, minHeight: "100vh", paddingBottom: mode==="driver" && driverUser ? 80 : 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
       <style>{`
+        .leaflet-control-attribution { display: none !important; }
+        .leaflet-control-zoom { display: none !important; }
         @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
         @keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
         @keyframes bounceBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -694,7 +743,7 @@ function App() {
       <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14, position: "relative", zIndex: 1 }}>
         {mode==="rider" && (
           <>
-            <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} riderPos={riderPos} />
+            <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} riderPos={riderPos} accuracy={accuracy} />
             <form onSubmit={handleBook} style={{ ...CARD }}>
               <h3 style={{ margin: "0 0 12px", fontSize: 18 }}>{t.book}</h3>
               <div style={{ display: "flex", gap: 10 }}>
@@ -760,7 +809,7 @@ function App() {
             <h3 style={{ margin: "0 0 8px" }}>{t.driverArrive}</h3>
             <div style={{ fontWeight: 800 }}>{myBooking.pickup} → {myBooking.dropoff}</div>
             <div style={{ marginTop: 8, background: CREAM, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.distance}: {driverDistance || "Calcul..."}<br />{t.status}: {myBooking.status}</div>
-            <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} riderPos={riderPos} isTrack={true} /></div>
+            <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} riderPos={riderPos} isTrack={true} accuracy={accuracy} /></div>
           </div>
         )}
 
@@ -804,7 +853,7 @@ function App() {
                       <b style={{ fontSize: 20 }}>{t.incoming} • {driverBookings.length}</b>
                       <button onClick={handleRefresh} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800, display: "flex", alignItems: "center", gap: 6 }}>{refreshing ? <span style={{ display: "inline-block", animation: "spin 0.8s linear infinite" }}>🔄</span> : "🔄"} {refreshing ? "..." : t.refresh}</button>
                     </div>
-                    {riderPos && <div style={{ ...CARD }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du {PWORD_CAP} - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} riderPos={riderPos} isTrack={true} /></div>}
+                    {riderPos && <div style={{ ...CARD }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du {PWORD_CAP} - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} riderPos={riderPos} isTrack={true} accuracy={accuracy} /></div>}
                     {driverBookings.length===0 && <div style={{ ...CARD, textAlign: "center" }}>{t.noOrder} - <button onClick={handleRefresh}>{t.refresh}</button></div>}
                     {driverBookings.map(b=>(
                       <div key={b.id} style={{ ...CARD }}>
@@ -830,7 +879,7 @@ function App() {
                       </div>
                     ))}
                     <div style={{ ...CARD, padding: 10 }}>
-                      <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} riderPos={riderPos} isDriver={true} />
+                      <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} riderPos={riderPos} isDriver={true} accuracy={accuracy} />
                     </div>
                     <div style={{ ...CARD }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
