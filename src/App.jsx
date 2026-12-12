@@ -115,11 +115,11 @@ const WELCOME_TEXT = {
   ar: { title: "مرحبا بيك في GO TRANSFER", sub: "شنو بغيتي تدير اليوم ؟", passenger: "أنا مسافر", passengerSub: "بغيت نسافر - أڭادير • مراكش • الدار البيضاء", driver: "أنا سائق", driverSub: "بغيت نربح - خدم معانا و ربح", hasAccount: "عندي حساب" },
   en: { title: "Welcome to GO TRANSFER", sub: "What do you want to do today ?", passenger: "I am a passenger", passengerSub: "I want to travel - Agadir • Marrakech • Casablanca", driver: "I am a driver", driverSub: "I want to earn - Work with us", hasAccount: "I already have an account" },
   de: { title: "Willkommen bei GO TRANSFER", sub: "Was möchten Sie heute tun ?", passenger: "Ich bin Passagier", passengerSub: "Ich will reisen - Agadir • Marrakesch • Casablanca", driver: "Ich bin Fahrer", driverSub: "Ich will verdienen - Arbeite mit uns", hasAccount: "Ich habe schon ein Konto" },
-  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", passenger: "Soy pasajero", passengerSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
+  es: { title: "Bienvenido a GO TRANSFER", sub: "¿Qué quieres hacer hoy ?", 【entity-passenger¦canonical_name=Passenger】: "Soy pasajero", passengerSub: "Quiero viajar - Agadir • Marrakech • Casablanca", driver: "Soy conductor", driverSub: "Quiero ganar - Trabaja con nosotros", hasAccount: "Ya tengo una cuenta" }
 };
 
 const LANGS = {
-  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", passenger: "Passenger", suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", sharePassenger: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", passengerTitle: "🧳 Compte Passager", passengerSub: "Garde tes voyages - حفظ الرحلات ديالك", createAccount: "Créer un compte", loginPassenger: "J'ai déjà un compte - دخول", passengerName: "Nom - السمية", passengerPhone: "Téléphone - الهاتف", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil" },
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", 【entity-passenger¦canonical_name=Passenger】: "【entity-Passenger¦canonical_name=Passenger】", suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", sharePassenger: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", passengerTitle: "🧳 Compte Passager", passengerSub: "Garde tes voyages - حفظ الرحلات ديالك", createAccount: "Créer un compte", loginPassenger: "J'ai déjà un compte - دخول", passengerName: "Nom - السمية", passengerPhone: "Téléphone - الهاتف", myBookings: "Mes voyages", history: "Historique", earnings: "Mes gains", profile: "Profil" },
   ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", passenger: "Passenger", suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", sharePassenger: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", passengerTitle: "🧳 حساب المسافر", passengerSub: "حفظ الرحلات ديالك", createAccount: "فتح حساب", loginPassenger: "عندي حساب - دخول", passengerName: "السمية", passengerPhone: "الهاتف", myBookings: "الرحلات ديالي", history: "التاريخ", earnings: "الأرباح", profile: "البروفيل" },
   en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", passenger: "Passenger", suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location", sharePassenger: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", passengerTitle: "🧳 Passenger Account", passengerSub: "Save your trips", createAccount: "Create account", loginPassenger: "I have an account - Login", passengerName: "Name", passengerPhone: "Phone", myBookings: "My trips", history: "History", earnings: "Earnings", profile: "Profile" },
   de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", passenger: "Passenger", suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Share my location", sharePassenger: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee", passengerTitle: "🧳 Passagier Konto", passengerSub: "Speichere deine Fahrten", createAccount: "Konto erstellen", loginPassenger: "Ich habe ein Konto - Anmelden", passengerName: "Name", passengerPhone: "Telefon", myBookings: "Meine Fahrten", history: "Verlauf", earnings: "Verdienst", profile: "Profil" },
@@ -456,10 +456,11 @@ function App() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
+  // FIX الحل 1: الواجهة Passenger، ولكن Supabase كيبقى customer_bookings / customer_locations باش الحجوزات يخدمو
   useEffect(()=>{
     if(!driverUser || !notifyNew) return;
     const iv = setInterval(async ()=>{
-      const { data } = await supabase.from("passenger_bookings").select("id,pickup,dropoff,price,status").eq("status", "Pending").order("created_at", { ascending: false });
+      const { data } = await supabase.from("customer_bookings").select("id,pickup,dropoff,price,status").eq("status", "Pending").order("created_at", { ascending: false });
       if(!data) return;
       if(lastBookingCount !== 0 && data.length > lastBookingCount){
         const newest = data[0];
@@ -492,7 +493,7 @@ function App() {
     e.preventDefault();
     if(!name||!phone||!travelDate) return alert("3amer ga3 les infos");
     const code = "GO-" + Math.random().toString(36).slice(2,7).toUpperCase();
-    const { data, error } = await supabase.from("passenger_bookings").insert([{
+    const { data, error } = await supabase.from("customer_bookings").insert([{
       pickup, dropoff, name, phone, travel_date: travelDate, travel_time: travelTime,
       passengers: Number(passengers), price: 650, status: "Pending", track_code: code
     }]).select().single();
@@ -506,7 +507,7 @@ function App() {
 
   async function handleTrack(){
     if(!trackCode) return alert("Dkhel code");
-    const { data } = await supabase.from("passenger_bookings").select("*").eq("track_code", trackCode).single();
+    const { data } = await supabase.from("customer_bookings").select("*").eq("track_code", trackCode).single();
     if(!data) return alert("Code غالط");
     if(!isTrackingAllowed(data)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق\nرحلتك: " + data.travel_date + " à " + data.travel_time);
     setMyBooking(data); setMode("track");
@@ -530,7 +531,7 @@ function App() {
     const iv = setInterval(async ()=>{
       const b = driverBookings.find(x=>x.status==="Accepted") || driverBookings[0];
       if(!b || !isTrackingAllowed(b)) return;
-      const { data: loc } = await supabase.from("passenger_locations").select("*").eq("booking_id", b.id).order("updated_at", { ascending: false }).limit(1).single();
+      const { data: loc } = await supabase.from("customer_locations").select("*").eq("booking_id", b.id).order("updated_at", { ascending: false }).limit(1).single();
       if(loc) setPassengerPos([loc.lat, loc.lng]);
     }, 5000);
     return ()=>clearInterval(iv);
@@ -551,7 +552,7 @@ function App() {
 
   async function loadDriverBookings(userId){
     const id = userId || driverUser?.id;
-    const { data, error } = await supabase.from("passenger_bookings")
+    const { data, error } = await supabase.from("customer_bookings")
       .select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code,driver_id")
       .in("status", ["Pending","Accepted"])
       .order("created_at", { ascending: false });
@@ -565,9 +566,9 @@ function App() {
   async function handlePayCommission(b){
     const commission = Math.round(b.price * 0.15);
     if(!window.confirm(`Tu vas payer ${commission} MAD (15%) à Go Transfer.\nContinuer ?`)) return;
-    const { data: full } = await supabase.from("passenger_bookings").select("*").eq("id", b.id).single();
-    await supabase.from("passenger_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
-    alert(`✅ Paiement ${commission} MAD reçu.\nCommande acceptée !\nTéléphone passenger: ${full.phone}\nCode: ${full.track_code}`);
+    const { data: full } = await supabase.from("customer_bookings").select("*").eq("id", b.id).single();
+    await supabase.from("customer_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
+    alert(`✅ Paiement ${commission} MAD reçu.\nCommande acceptée !\nTéléphone 【entity-passenger¦canonical_name=Passenger】: ${full.phone}\nCode: ${full.track_code}`);
     loadDriverBookings(driverUser.id);
   }
 
@@ -584,7 +585,7 @@ function App() {
     if(!isTrackingAllowed(myBooking)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق");
     if(navigator.geolocation){
       navigator.geolocation.watchPosition(async (pos)=>{
-        await supabase.from("passenger_locations").upsert({ booking_id: bookingId, lat: pos.coords.latitude, lng: pos.coords.longitude, updated_at: new Date().toISOString() });
+        await supabase.from("customer_locations").upsert({ booking_id: bookingId, lat: pos.coords.latitude, lng: pos.coords.longitude, updated_at: new Date().toISOString() });
       });
       alert("📍 كتصيفط بلاصتك للسائق دابا");
     }
@@ -596,7 +597,7 @@ function App() {
   const driverFees = driverAccepted.reduce((s,b)=>s + Math.round(b.price*0.15), 0);
 
   if(showSplash) return <Splash lang={lang} />;
-  if(showWelcome) return <Welcome lang={lang} setLang={setLang} onPassenger={()=>finishWelcome("passenger")} onDriver={()=>finishWelcome("driver")} onHasAccount={()=>finishWelcome("driver")} />;
+  if(showWelcome) return <Welcome lang={lang} setLang={setLang} onPassenger={()=>finishWelcome("【entity-passenger¦canonical_name=Passenger】")} onDriver={()=>finishWelcome("driver")} onHasAccount={()=>finishWelcome("driver")} />;
 
   return (
     <div style={{ fontFamily: "system-ui", background: BG, minHeight: "100vh", paddingBottom: mode==="driver" && driverUser ? 80 : 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
@@ -905,4 +906,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
