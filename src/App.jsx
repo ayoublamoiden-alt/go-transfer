@@ -870,14 +870,13 @@ function App() {
                         <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
                           {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ flex: 1, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 16 }}>Accept</button>}
                           {b.status === "Accepted" && <div style={{ flex: 1, background: "#E6F7F3", padding: 14, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{t.accepted}</div>}
-                                                    <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
+                          <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
                         </div>
                         <button onClick={()=>handleCancelDriver(b)} style={{ width: "100%", marginTop: 8, background: "#FF3B30", color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.cancelBtn}</button>
                       </div>
                     ))}
                     <div style={{ ...CARD }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                        <```jsx
                         <b style={{ fontSize: 16 }}>📍 {t.meLabel} & {PWORD_CAP} - 1 km</b>
                         <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>{t.liveLabel}</span>
                       </div>
