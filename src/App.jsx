@@ -12,6 +12,14 @@ const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
+const LANGS = {
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "🚕 Chauffeur", client: "👤 Client", suivi: "📍 Suivi", install: "📲 Installer l'App", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "📦 الحجوزات", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Partager ma position avec le client", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "💰 Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status" },
+  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "🚕 السائق", client: "👤 الزبون", suivi: "📍 التتبع", install: "📲 ثبت التطبيق", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "📦 الحجوزات", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 صيفط بلاصتي للزبون", shareClient: "📍 صيفط بلاصتي للسائق - التتبع بدا", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا - كتشوف بلاصة الزبون دابا", commission: "💰 العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة" },
+  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "🚕 Driver", client: "👤 Client", suivi: "📍 Tracking", install: "📲 Install App", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "📦 Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location with client", shareClient: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "💰 Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status" },
+  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "🚕 Fahrer", client: "👤 Kunde", suivi: "📍 Verfolgung", install: "📲 App installieren", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "📦 Buchungen", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Meinen Standort mit Kunde teilen", shareClient: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "💰 Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status" },
+  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "🚕 Conductor", client: "👤 Cliente", suivi: "📍 Seguimiento", install: "📲 Instalar App", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "📦 Reservas", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Compartir mi ubicación con cliente", shareClient: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "💰 Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado" }
+};
+
 function isTrackingAllowed(booking){
   if(!booking) return false;
   const tripTime = new Date(booking.travel_date + "T" + booking.travel_time);
@@ -116,6 +124,9 @@ function MapView({ pickup, dropoff, driverPos, customerPos, isTrack }) {
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [lang, setLang] = useState("fr");
+  const t = LANGS[lang];
+  const cycleLang = () => { if(lang==="fr") setLang("ar"); else if(lang==="ar") setLang("en"); else if(lang==="en") setLang("de"); else if(lang==="de") setLang("es"); else setLang("fr"); };
   const [mode, setMode] = useState("client");
   const [pickup, setPickup] = useState("Agadir");
   const [dropoff, setDropoff] = useState("Marrakech");
@@ -141,9 +152,7 @@ export default function App() {
 
   useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
-  useEffect(()=>{
-    if(driverUser) loadDriverBookings(driverUser.id);
-  },[driverUser]);
+  useEffect(()=>{ if(driverUser) loadDriverBookings(driverUser.id); },[driverUser]);
   useEffect(() => {
     const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
     window.addEventListener("beforeinstallprompt", handler);
@@ -222,7 +231,6 @@ export default function App() {
     }
   }
 
-  // ===== إصلاح الحجوزات - السائق كيشوف Pending + Accepted ديالو =====
   async function loadDriverBookings(userId){
     const id = userId || driverUser?.id;
     const { data, error } = await supabase.from("customer_bookings")
@@ -267,19 +275,23 @@ export default function App() {
   if(showSplash) return <Splash />;
 
   return (
-    <div style={{ fontFamily: "system-ui", background: "#0A0F1E", minHeight: "100vh", paddingBottom: 30, color: TEXT_DARK }}>
+    <div style={{ fontFamily: "system-ui", background: "#0A0F1E", minHeight: "100vh", paddingBottom: 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
       <div style={{ background: GRAD, padding: "18px 16px", borderRadius: "0 0 24px 24px", color: "white" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <b style={{ fontSize: 22 }}>GO TRANSFER</b>
-          <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={()=>setMode("client")} style={{ padding: "8px 14px", borderRadius: 10, border: 0, background: mode==="client"?"white":"transparent", color: mode==="client"?TEXT_DARK:"white", fontWeight: 900 }}>👤 Client</button>
-            <button onClick={()=>setMode("driver")} style={{ padding: "8px 14px", borderRadius: 10, border: 0, background: mode==="driver"?"white":"transparent", color: mode==="driver"?TEXT_DARK:"white", fontWeight: 900 }}>🚕 Chauffeur</button>
-            <button onClick={()=>setMode("track")} style={{ padding: "8px 14px", borderRadius: 10, border: 0, background: mode==="track"?"white":"transparent", color: mode==="track"?TEXT_DARK:"white", fontWeight: 900 }}>📍 Suivi</button>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <b style={{ fontSize: 20 }}>GO TRANSFER</b>
+            <button onClick={cycleLang} title="Language / اللغة / Sprache / Idioma" style={{ background: "white", border: 0, borderRadius: 50, width: 38, height: 38, fontSize: 20, cursor: "pointer", flexShrink: 0 }}>🌐</button>
+            <span style={{ fontSize: 11, fontWeight: 900, background: "rgba(255,255,255,0.3)", padding: "4px 8px", borderRadius: 20 }}>{lang.toUpperCase()}</span>
+          </div>
+          <div style={{ display: "flex", gap: 4 }}>
+            <button onClick={()=>setMode("client")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="client"?"white":"transparent", color: mode==="client"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.client}</button>
+            <button onClick={()=>setMode("driver")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="driver"?"white":"transparent", color: mode==="driver"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.driver}</button>
+            <button onClick={()=>setMode("track")} style={{ padding: "8px 10px", borderRadius: 10, border: 0, background: mode==="track"?"white":"transparent", color: mode==="track"?TEXT_DARK:"white", fontWeight: 900, fontSize: 12 }}>{t.suivi}</button>
           </div>
         </div>
         {!isInstalled && (
           <button onClick={handleInstallClick} style={{ width: "100%", marginTop: 12, background: "white", color: TEXT_DARK, padding: 13, border: 0, borderRadius: 12, fontWeight: 900, cursor: "pointer", fontSize: 16 }}>
-            📲 Installer l'App
+            {t.install}
           </button>
         )}
         {isInstalled && <div style={{ marginTop: 10, background: "rgba(255,255,255,0.2)", padding: 8, borderRadius: 10, textAlign: "center", fontWeight: 800, fontSize: 13 }}>✅ App Installée</div>}
@@ -334,42 +346,42 @@ export default function App() {
           <>
             <MapView pickup={pickup} dropoff={dropoff} />
             <form onSubmit={handleBook} style={{ background: "white", borderRadius: 20, padding: 16 }}>
-              <h3 style={{ margin: "0 0 12px" }}>🚕 Réserver sans compte</h3>
+              <h3 style={{ margin: "0 0 12px" }}>{t.book}</h3>
               <div style={{ display: "flex", gap: 10 }}>
                 <select value={pickup} onChange={e=>setPickup(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
                 <select value={dropoff} onChange={e=>setDropoff(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
               </div>
-              <input value={name} onChange={e=>setName(e.target.value)} placeholder="Nom" style={{ ...inputStyle, marginTop: 10 }} />
-              <input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Téléphone" style={{ ...inputStyle, marginTop: 10 }} />
+              <input value={name} onChange={e=>setName(e.target.value)} placeholder={t.name} style={{ ...inputStyle, marginTop: 10 }} />
+              <input value={phone} onChange={e=>setPhone(e.target.value)} placeholder={t.phone} style={{ ...inputStyle, marginTop: 10 }} />
               <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
                 <input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)} style={inputStyle} />
                 <input type="time" value={travelTime} onChange={e=>setTravelTime(e.target.value)} style={inputStyle} />
               </div>
-              <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>Réserver</button>
+              <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>{t.reserve}</button>
               {myBooking && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800 }}>✅ Code suivi: {myBooking.track_code}</div>}
               {myBooking && !isTrackingAllowed(myBooking) && (
                 <div style={{ marginTop: 10, background: "#FFF4E6", padding: 12, borderRadius: 12, fontSize: 13, fontWeight: 800, textAlign: "center" }}>
-                  ⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق<br />رحلتك: {myBooking.travel_date} à {myBooking.travel_time}
+                  {t.trackingSoon}<br />{myBooking.travel_date} à {myBooking.travel_time}
                 </div>
               )}
               {myBooking && isTrackingAllowed(myBooking) && (
                 <button type="button" onClick={()=>startSharingCustomerLocation(myBooking.id)} style={{ width: "100%", marginTop: 10, background: TEAL, color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>
-                  📍 Partager ma position avec le chauffeur - التتبع بدا
+                  {t.shareClient}
                 </button>
               )}
             </form>
             <div style={{ background: "white", borderRadius: 16, padding: 14 }}>
-              <b>📍 Suivre ma course</b>
-              <input value={trackCode} onChange={e=>setTrackCode(e.target.value)} placeholder="Code GO-XXXXX" style={{ ...inputStyle, marginTop: 8 }} />
-              <button onClick={handleTrack} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>Suivre mon chauffeur</button>
+              <b>{t.trackTitle}</b>
+              <input value={trackCode} onChange={e=>setTrackCode(e.target.value)} placeholder={t.code} style={{ ...inputStyle, marginTop: 8 }} />
+              <button onClick={handleTrack} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.follow}</button>
             </div>
           </>
         )}
         {mode==="track" && myBooking && (
           <div style={{ background: "white", borderRadius: 20, padding: 16 }}>
-            <h3>📍 Ton chauffeur arrive</h3>
+            <h3>{t.driverArrive}</h3>
             <div style={{ fontWeight: 800 }}>{myBooking.pickup} → {myBooking.dropoff}</div>
-            <div style={{ marginTop: 8, background: "#FFF4E6", padding: 12, borderRadius: 12, fontWeight: 800 }}>🚕 Distance: {driverDistance || "Calcul..."}<br />Status: {myBooking.status}</div>
+            <div style={{ marginTop: 8, background: "#FFF4E6", padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.distance}: {driverDistance || "Calcul..."}<br />{t.status}: {myBooking.status}</div>
             <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} customerPos={customerPos} isTrack={true} /></div>
           </div>
         )}
@@ -377,32 +389,32 @@ export default function App() {
           <>
             {!driverUser ? (
               <div style={{ background: "white", borderRadius: 20, padding: 16 }}>
-                <h3>🚕 Compte Chauffeur - خاصك حساب</h3>
+                <h3>{t.driverTitle}</h3>
                 <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{ ...inputStyle, marginTop: 8 }} />
                 <input type="password" value={driverPass} onChange={e=>setDriverPass(e.target.value)} placeholder="Password" style={{ ...inputStyle, marginTop: 8 }} />
-                <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{isSignup ? "Créer compte" : "Se connecter"}</button>
-                <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? "Déjà un compte ? Se connecter" : "Pas de compte ? Créer un compte"}</button>
+                <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{isSignup ? t.signup : t.login}</button>
+                <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? t.hasAccount : t.noAccount}</button>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <div style={{ background: "white", padding: 14, borderRadius: 16, display: "flex", justifyContent: "space-between" }}><b>{driverUser.email}</b><button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ border: 0, background: "#F5F5F5", padding: "8px 12px", borderRadius: 10, fontWeight: 800 }}>Déconnexion</button></div>
+                <div style={{ background: "white", padding: 14, borderRadius: 16, display: "flex", justifyContent: "space-between" }}><b>{driverUser.email}</b><button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ border: 0, background: "#F5F5F5", padding: "8px 12px", borderRadius: 10, fontWeight: 800 }}>{t.logout}</button></div>
                 <div style={{ background: "white", padding: 14, borderRadius: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <b>📦 الحجوزات: {driverBookings.length}</b>
-                  <button onClick={()=>loadDriverBookings(driverUser.id)} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800 }}>🔄 Actualiser</button>
+                  <b>{t.bookings}: {driverBookings.length}</b>
+                  <button onClick={()=>loadDriverBookings(driverUser.id)} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800 }}>{t.refresh}</button>
                 </div>
                 {customerPos && <div style={{ background: "white", borderRadius: 20, padding: 16 }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du client - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} customerPos={customerPos} isTrack={true} /></div>}
-                {driverBookings.length===0 && <div style={{ background: "white", padding: 20, borderRadius: 16, textAlign: "center" }}>Aucune commande - <button onClick={()=>loadDriverBookings(driverUser.id)}>Actualiser</button></div>}
+                {driverBookings.length===0 && <div style={{ background: "white", padding: 20, borderRadius: 16, textAlign: "center" }}>{t.noOrder} - <button onClick={()=>loadDriverBookings(driverUser.id)}>{t.refresh}</button></div>}
                 {driverBookings.map(b=>(
                   <div key={b.id} style={{ background: "white", borderRadius: 20, padding: 16 }}>
                     <b>{b.pickup} → {b.dropoff}</b> <b style={{ color: GOLD, float: "right" }}>{b.price} MAD</b>
                     <div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b.passengers} • Code: {b.track_code} • Status: {b.status}</div>
-                    <div style={{ fontSize: 13, color: "#888", marginTop: 4 }}>📱 Téléphone caché - غادي يبان غير ملي تخلص 15%</div>
-                    {!isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#FFF4E6", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>⏰ تتبع الزبون غادي يبدا قبل الرحلة بـ 10 دقايق</div>}
-                    {isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#E6F7F3", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>📍 التتبع بدا - كتشوف بلاصة الزبون دابا</div>}
-                    <div style={{ marginTop: 10, background: "#FFF4E6", padding: 10, borderRadius: 12, fontWeight: 800 }}>💰 Commission: {Math.round(b.price*0.15)} MAD</div>
-                    {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>💳 Payer 15% & Accepter</button>}
-                    {b.status === "Accepted" && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 10, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>✅ مقبولة من عندك</div>}
-                    <button onClick={()=>startSharingLocation(b.id)} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 11, border: 0, borderRadius: 12, fontWeight: 800 }}>📍 Partager ma position avec le client</button>
+                    <div style={{ fontSize: 13, color: "#888", marginTop: 4 }}>{t.phoneHidden}</div>
+                    {!isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#FFF4E6", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingSoon}</div>}
+                    {isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#E6F7F3", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingOn}</div>}
+                    <div style={{ marginTop: 10, background: "#FFF4E6", padding: 10, borderRadius: 12, fontWeight: 800 }}>{t.commission}: {Math.round(b.price*0.15)} MAD</div>
+                    {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.pay}</button>}
+                    {b.status === "Accepted" && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 10, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{t.accepted}</div>}
+                    <button onClick={()=>startSharingLocation(b.id)} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 11, border: 0, borderRadius: 12, fontWeight: 800 }}>{t.shareDriver}</button>
                   </div>
                 ))}
               </div>
