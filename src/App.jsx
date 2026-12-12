@@ -11,6 +11,17 @@ const GRAD = "linear-gradient(90deg,#0A0F1E,#FF6B35,#FFB627,#FFD88A,#00C2A8)";
 const BG = "#FFFBF2";
 const CREAM = "#FFF4E6";
 
+// 🌅 تصميم الغروب من إبداعي - حط التصويرة في public/agadir-sunset.jpg
+const HEADER_BG = "/agadir-sunset.jpg";
+const SUNSET = {
+  backgroundImage: `linear-gradient(180deg, rgba(10,15,30,0.58) 0%, rgba(10,15,30,0.22) 45%, rgba(10,15,30,0.68) 100%), url(${HEADER_BG})`,
+  backgroundSize: "cover",
+  backgroundPosition: "center 62%",
+  backgroundRepeat: "no-repeat",
+};
+const GLASS = { background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.25)" };
+const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
+
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
@@ -30,16 +41,16 @@ const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
 function ClientIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite" }}>🧳</span>
-      <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Client</span>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🧳</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>Client</span>
     </span>
   );
 }
 function DriverIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
-      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite" }}>🚕</span>
-      <span style={{ fontSize: 11, fontWeight: 900, color: active ? "#0A0F1E" : "white" }}>Chauffeur</span>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🚕</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>Chauffeur</span>
     </span>
   );
 }
@@ -195,7 +206,7 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack, is
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver]);
-  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1 }} />;
+  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)" }} />;
 }
 
 function DriverCustomerMap({ driverPos, customerPos }) {
@@ -222,7 +233,7 @@ function DriverCustomerMap({ driverPos, customerPos }) {
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [driverPos, customerPos]);
-  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1 }} />;
+  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9" }} />;
 }
 
 function App() {
@@ -419,7 +430,7 @@ function App() {
     }
   }
 
-  const inputStyle = { width: "100%", padding: 13, borderRadius: 12, border: "1.5px solid #E8DCC8", fontSize: 15, background: "white", color: TEXT_DARK, boxSizing: "border-box" };
+  const inputStyle = { width: "100%", padding: 14, borderRadius: 14, border: "1.5px solid #EFE6D6", fontSize: 15, background: "#FFFBF2", color: TEXT_DARK, boxSizing: "border-box" };
 
   if(showSplash) return <Splash />;
 
@@ -432,16 +443,15 @@ function App() {
         @keyframes driveMove { 0%,100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(2px) rotate(1deg); } 50% { transform: translateX(0) rotate(0deg); } 75% { transform: translateX(-2px) rotate(-1deg); } }
         @keyframes walkMove { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3px) rotate(-4deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-2px) rotate(4deg); } }
       `}</style>
-      {/* HEADER - FIX اللغات */}
-      <div style={{ background: GRAD, padding: "14px 12px 14px", borderRadius: "0 0 24px 24px", color: "white", position: "relative", overflow: "visible", zIndex: 9999 }}>
+      <div style={{ ...SUNSET, padding: "16px 12px 18px", borderRadius: "0 0 28px 28px", color: "white", position: "relative", overflow: "visible", zIndex: 9999, boxShadow: "0 12px 30px rgba(10,15,30,0.25)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }}>
             <div style={{ minWidth: 0 }}>
-              <b style={{ fontSize: 20, display: "block", lineHeight: 1, whiteSpace: "nowrap" }}>GO TRANSFER</b>
-              <span style={{ fontSize: 9, letterSpacing: 0.3, color: "#FFD88A", fontWeight: 800, whiteSpace: "nowrap", display: "block", marginTop: 3 }}>{SLOGAN[lang]}</span>
+              <b style={{ fontSize: 21, display: "block", lineHeight: 1, whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.7)", letterSpacing: 0.5 }}>GO TRANSFER</b>
+              <span style={{ fontSize: 9, letterSpacing: 0.4, color: "#FFE9A8", fontWeight: 800, whiteSpace: "nowrap", display: "block", marginTop: 4, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{SLOGAN[lang]}</span>
             </div>
             <div style={{ position: "relative", flexShrink: 0 }}>
-              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
+              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
                 <Flag code={lang} size={24} />
                 <span style={{ fontSize: 10, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
               </button>
@@ -459,17 +469,17 @@ function App() {
             </div>
           </div>
           <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
-            <button onClick={()=>setMode("client")} style={{ padding: "6px 8px", borderRadius: 12, border: 0, background: mode==="client" ? "rgba(255,255,255,0.35)" : "transparent", cursor: "pointer" }}>
+            <button onClick={()=>setMode("client")} style={{ padding: "7px 9px", borderRadius: 14, border: 0, background: mode==="client" ? "rgba(255,255,255,0.32)" : "rgba(0,0,0,0.22)", cursor: "pointer", ...GLASS }}>
               <ClientIcon active={mode==="client"} />
             </button>
-            <button onClick={()=>setMode("driver")} style={{ padding: "6px 8px", borderRadius: 12, border: 0, background: mode==="driver" ? "white" : "transparent", cursor: "pointer", boxShadow: mode==="driver" ? "0 4px 12px rgba(0,0,0,0.15)" : "none" }}>
+            <button onClick={()=>setMode("driver")} style={{ padding: "7px 9px", borderRadius: 14, border: 0, background: mode==="driver" ? "white" : "rgba(0,0,0,0.22)", cursor: "pointer", boxShadow: mode==="driver" ? "0 6px 16px rgba(0,0,0,0.25)" : "none", ...GLASS }}>
               <DriverIcon active={mode==="driver"} />
             </button>
           </div>
         </div>
         {!isInstalled && (
-          <div style={{ marginTop: 12 }}>
-            <button onClick={handleInstallClick} style={{ background: "white", color: TEXT_DARK, padding: "7px 14px", border: 0, borderRadius: 20, fontWeight: 900, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6, animation: "bounceBtn 1.6s infinite", boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}>
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button onClick={handleInstallClick} style={{ background: "white", color: TEXT_DARK, padding: "8px 16px", border: 0, borderRadius: 24, fontWeight: 900, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6, animation: "bounceBtn 1.6s infinite", boxShadow: "0 8px 20px rgba(0,0,0,0.3)" }}>
               <InstallIcon /> {t.install} <span style={{ background: GRAD, color: "white", padding: "2px 8px", borderRadius: 20, fontSize: 10 }}>FREE</span>
             </button>
           </div>
@@ -510,8 +520,8 @@ function App() {
         {mode==="client" && (
           <>
             <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} customerPos={customerPos} />
-            <form onSubmit={handleBook} style={{ background: "white", borderRadius: 20, padding: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
-              <h3 style={{ margin: "0 0 12px" }}>{t.book}</h3>
+            <form onSubmit={handleBook} style={{ ...CARD }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: 18 }}>{t.book}</h3>
               <div style={{ display: "flex", gap: 10 }}>
                 <select value={pickup} onChange={e=>setPickup(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
                 <select value={dropoff} onChange={e=>setDropoff(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
@@ -522,7 +532,12 @@ function App() {
                 <input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)} style={inputStyle} />
                 <input type="time" value={travelTime} onChange={e=>setTravelTime(e.target.value)} style={inputStyle} />
               </div>
-              <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>{t.reserve}</button>
+              <div style={{ display: "flex", gap: 8, marginTop: 12, alignItems: "center" }}>
+                <span style={{ fontSize: 12, fontWeight: 800, background: CREAM, padding: "6px 10px", borderRadius: 20 }}>👥 {passengers} Passagers</span>
+                <button type="button" onClick={()=>setPassengers(Math.max(1, passengers-1))} style={{ width: 32, height: 32, borderRadius: 50, border: "1px solid #E8DCC8", background: "white", fontWeight: 900, fontSize: 18 }}>-</button>
+                <button type="button" onClick={()=>setPassengers(passengers+1)} style={{ width: 32, height: 32, borderRadius: 50, border: "1px solid #E8DCC8", background: "white", fontWeight: 900, fontSize: 18 }}>+</button>
+              </div>
+              <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 15, border: 0, borderRadius: 16, fontWeight: 900, fontSize: 16, boxShadow: "0 8px 20px rgba(10,15,30,0.25)" }}>{t.reserve}</button>
               {myBooking && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800 }}>✅ Code suivi: {myBooking.track_code}</div>}
               {myBooking && !isTrackingAllowed(myBooking) && (
                 <div style={{ marginTop: 10, background: CREAM, padding: 12, borderRadius: 12, fontSize: 13, fontWeight: 800, textAlign: "center" }}>
@@ -535,17 +550,17 @@ function App() {
                 </button>
               )}
             </form>
-            <div style={{ background: "white", borderRadius: 16, padding: 14 }}>
+            <div style={{ ...CARD }}>
               <b>{t.trackTitle}</b>
               <input value={trackCode} onChange={e=>setTrackCode(e.target.value)} placeholder={t.code} style={{ ...inputStyle, marginTop: 8 }} />
-              <button onClick={handleTrack} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>{t.follow}</button>
+              <button onClick={handleTrack} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 13, border: 0, borderRadius: 14, fontWeight: 900 }}>{t.follow}</button>
             </div>
           </>
         )}
 
         {mode==="track" && myBooking && (
-          <div style={{ background: "white", borderRadius: 20, padding: 16 }}>
-            <h3>{t.driverArrive}</h3>
+          <div style={{ ...CARD }}>
+            <h3 style={{ margin: "0 0 8px" }}>{t.driverArrive}</h3>
             <div style={{ fontWeight: 800 }}>{myBooking.pickup} → {myBooking.dropoff}</div>
             <div style={{ marginTop: 8, background: CREAM, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.distance}: {driverDistance || "Calcul..."}<br />{t.status}: {myBooking.status}</div>
             <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} customerPos={customerPos} isTrack={true} /></div>
@@ -555,27 +570,30 @@ function App() {
         {mode==="driver" && (
           <>
             {!driverUser ? (
-              <div style={{ background: "white", borderRadius: 20, padding: 16 }}>
-                <h3>{t.driverTitle}</h3>
-                <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{ ...inputStyle, marginTop: 8 }} />
-                <input type="password" value={driverPass} onChange={e=>setDriverPass(e.target.value)} placeholder="Password" style={{ ...inputStyle, marginTop: 8 }} />
-                <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 13, border: 0, borderRadius: 12, fontWeight: 900 }}>{isSignup ? t.signup : t.login}</button>
-                <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? t.hasAccount : t.noAccount}</button>
+              <div style={{ ...SUNSET, borderRadius: 22, padding: 14, overflow: "hidden", boxShadow: "0 10px 30px rgba(10,15,30,0.15)" }}>
+                <div style={{ background: "rgba(255,255,255,0.97)", borderRadius: 18, padding: 16, color: TEXT_DARK }}>
+                  <h3 style={{ margin: 0 }}>{t.driverTitle}</h3>
+                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>Welcome back - Chauffeur Login</p>
+                  <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{ ...inputStyle, marginTop: 10 }} />
+                  <input type="password" value={driverPass} onChange={e=>setDriverPass(e.target.value)} placeholder="Password" style={{ ...inputStyle, marginTop: 8 }} />
+                  <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>{isSignup ? t.signup : t.login}</button>
+                  <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? t.hasAccount : t.noAccount}</button>
+                </div>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <div style={{ background: CREAM, borderRadius: 20, padding: 18, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ ...SUNSET, borderRadius: 22, padding: 18, display: "flex", justifyContent: "space-between", alignItems: "center", color: "white", boxShadow: "0 10px 30px rgba(10,15,30,0.18)" }}>
                   <div>
-                    <b style={{ fontSize: 24, lineHeight: 1.1, display: "block" }}>Driver<br />Dashboard</b>
-                    <div style={{ fontSize: 11, color: "#666", marginTop: 6 }}>{driverUser.email}</div>
+                    <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>Driver<br />Dashboard</b>
+                    <div style={{ fontSize: 11, color: "white", marginTop: 6, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{driverUser.email}</div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, textAlign: "right", lineHeight: 1.2 }}>{t.notify}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, textAlign: "right", lineHeight: 1.2, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{t.notify}</span>
                     <button onClick={()=>{
                       const next = !notifyNew;
                       setNotifyNew(next);
                       if(next && "Notification" in window && Notification.permission === "default"){ Notification.requestPermission(); }
-                    }} style={{ width: 68, height: 38, borderRadius: 20, border: 0, background: notifyNew ? TEAL : "#CCC", color: "white", fontWeight: 900, fontSize: 14, cursor: "pointer" }}>
+                    }} style={{ width: 68, height: 38, borderRadius: 20, border: 0, background: notifyNew ? TEAL : "#CCC", color: "white", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
                       {notifyNew ? "ON" : "OFF"}
                     </button>
                   </div>
@@ -586,11 +604,11 @@ function App() {
                   <button onClick={()=>loadDriverBookings(driverUser.id)} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800 }}>{t.refresh}</button>
                 </div>
 
-                {customerPos && <div style={{ background: "white", borderRadius: 20, padding: 16 }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du client - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} customerPos={customerPos} isTrack={true} /></div>}
-                {driverBookings.length===0 && <div style={{ background: "white", padding: 20, borderRadius: 16, textAlign: "center" }}>{t.noOrder} - <button onClick={()=>loadDriverBookings(driverUser.id)}>{t.refresh}</button></div>}
+                {customerPos && <div style={{ ...CARD }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du client - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} customerPos={customerPos} isTrack={true} /></div>}
+                {driverBookings.length===0 && <div style={{ ...CARD, textAlign: "center" }}>{t.noOrder} - <button onClick={()=>loadDriverBookings(driverUser.id)}>{t.refresh}</button></div>}
 
                 {driverBookings.map(b=>(
-                  <div key={b.id} style={{ background: "white", borderRadius: 20, padding: 16, boxShadow: "0 6px 20px rgba(0,0,0,0.06)" }}>
+                  <div key={b.id} style={{ ...CARD }}>
                     <span style={{ background: CREAM, color: GOLD, padding: "6px 12px", borderRadius: 8, fontWeight: 900, fontSize: 13 }}>NEW • 2 min ago</span>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12 }}>
                       <span style={{ width: 28, height: 28, background: TEAL, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: 10, height: 10, background: "white", borderRadius: 50, transform: "rotate(45deg)" }} /></span>
@@ -613,11 +631,11 @@ function App() {
                   </div>
                 ))}
 
-                <div style={{ background: "white", borderRadius: 20, padding: 10 }}>
+                <div style={{ ...CARD, padding: 10 }}>
                   <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} customerPos={customerPos} isDriver={true} />
                 </div>
 
-                <div style={{ background: "white", borderRadius: 20, padding: 14 }}>
+                <div style={{ ...CARD }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                     <b style={{ fontSize: 16 }}>📍 Moi & Client - 1 km</b>
                     <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>LIVE</span>
@@ -638,7 +656,7 @@ function App() {
       </div>
 
       {mode==="driver" && driverUser && (
-        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, background: "white", display: "flex", justifyContent: "space-around", padding: "10px 0 16px", borderTop: "1px solid #EEE", zIndex: 100 }}>
+        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, background: "white", display: "flex", justifyContent: "space-around", padding: "10px 0 16px", borderTop: "1px solid #EEE", zIndex: 100, boxShadow: "0 -4px 20px rgba(0,0,0,0.06)" }}>
           <button onClick={()=>setDriverTab("bookings")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="bookings" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>🏠<span>Bookings</span></button>
           <button onClick={()=>setDriverTab("history")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="history" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>🧾<span>History</span></button>
           <button onClick={()=>setDriverTab("earnings")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="earnings" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>📋<span>Earnings</span></button>
