@@ -12,20 +12,45 @@ const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
 const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
+// 📍 العلامة الجديدة - بحال التصويرة بالضبط
+function makePinIcon(color = "#00C2A8") {
+  return L.divIcon({
+    className: "",
+    iconSize: [44, 54],
+    iconAnchor: [22, 52],
+    popupAnchor: [0, -50],
+    html: `<div style="width:44px;height:44px;background:${color};border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,0.35);border:2px solid white;"><div style="width:18px;height:18px;background:white;border-radius:50%;transform:rotate(45deg);"></div></div>`
+  });
+}
+const PIN_TEAL = () => makePinIcon("#00C2A8");
+const PIN_ORANGE = () => makePinIcon("#FF6B35");
+const PIN_BLUE = () => makePinIcon("#2E7DFF");
+
+function Flag({ code, size = 26 }) {
+  const w = size, h = Math.round(size * 0.7);
+  const base = { width: w, height: h, borderRadius: 4, overflow: "hidden", position: "relative", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.25)", border: "1px solid rgba(0,0,0,0.1)" };
+  if (code === "fr") return <div style={{ ...base, display: "flex" }}><div style={{ flex: 1, background: "#0055A4" }} /><div style={{ flex: 1, background: "white" }} /><div style={{ flex: 1, background: "#EF4135" }} /></div>;
+  if (code === "ar") return <div style={{ ...base, background: "#C1272D", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontSize: size * 0.55, color: "#006233", lineHeight: 1 }}>✦</div></div>;
+  if (code === "en") return <div style={{ ...base, background: "#012169" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.2, marginTop: -h * 0.1, background: "white" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.2, marginLeft: -w * 0.1, background: "white" }} /><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.12, marginTop: -h * 0.06, background: "#C8102E" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.12, marginLeft: -w * 0.06, background: "#C8102E" }} /></div>;
+  if (code === "de") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#000" }} /><div style={{ flex: 1, background: "#DD0000" }} /><div style={{ flex: 1, background: "#FFCE00" }} /></div>;
+  if (code === "es") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#AA151B" }} /><div style={{ flex: 2, background: "#F1BF00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.35 }}>👑</div><div style={{ flex: 1, background: "#AA151B" }} /></div>;
+  return null;
+}
+
 const LANG_LIST = [
-  { code: "fr", label: "French", flag: "🇫🇷" },
-  { code: "ar", label: "Arabic", flag: "🇲🇦" },
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "de", label: "Deutsch", flag: "🇩🇪" },
-  { code: "es", label: "Español", flag: "🇪🇸" },
+  { code: "fr", label: "French" },
+  { code: "ar", label: "Arabic" },
+  { code: "en", label: "English" },
+  { code: "de", label: "Deutsch" },
+  { code: "es", label: "Español" },
 ];
 
 const LANGS = {
-  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "🚕 Chauffeur", client: "👤 Client", suivi: "📍 Suivi", install: "📲 Installer l'App", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "📦 الحجوزات", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Partager ma position avec le client", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "💰 Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", youAreHere: "📍 انت دابا في", notify: "Notify me about new requests" },
-  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "🚕 السائق", client: "👤 الزبون", suivi: "📍 التتبع", install: "📲 ثبت التطبيق", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "📦 الحجوزات", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 صيفط بلاصتي للزبون", shareClient: "📍 صيفط بلاصتي للسائق - التتبع بدا", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا - كتشوف بلاصة الزبون دابا", commission: "💰 العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", youAreHere: "📍 انت دابا في", notify: "Notify me about new requests" },
-  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "🚕 Driver", client: "👤 Client", suivi: "📍 Tracking", install: "📲 Install App", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "📦 Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location with client", shareClient: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "💰 Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", youAreHere: "📍 You are now in", notify: "Notify me about new requests" },
-  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "🚕 Fahrer", client: "👤 Kunde", suivi: "📍 Verfolgung", install: "📲 App installieren", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "📦 Buchungen", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Meinen Standort mit Kunde teilen", shareClient: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "💰 Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", youAreHere: "📍 Du bist jetzt in", notify: "Notify me about new requests" },
-  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "🚕 Conductor", client: "👤 Cliente", suivi: "📍 Seguimiento", install: "📲 Instalar App", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "📦 Reservas", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Compartir mi ubicación con cliente", shareClient: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "💰 Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", youAreHere: "📍 Estás ahora en", notify: "Notify me about new requests" }
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "🚕 Chauffeur", client: "👤 Client", suivi: "📍 Suivi", install: "📲 Installer l'App", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "📦 الحجوزات", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Partager ma position avec le client", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "💰 Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests" },
+  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "🚕 السائق", client: "👤 الزبون", suivi: "📍 التتبع", install: "📲 ثبت التطبيق", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "📦 الحجوزات", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 صيفط بلاصتي للزبون", shareClient: "📍 صيفط بلاصتي للسائق - التتبع بدا", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا - كتشوف بلاصة الزبون دابا", commission: "💰 العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests" },
+  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "🚕 Driver", client: "👤 Client", suivi: "📍 Tracking", install: "📲 Install App", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "📦 Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location with client", shareClient: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "💰 Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests" },
+  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "🚕 Fahrer", client: "👤 Kunde", suivi: "📍 Verfolgung", install: "📲 App installieren", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "📦 Buchungen", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Meinen Standort mit Kunde teilen", shareClient: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "💰 Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests" },
+  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "🚕 Conductor", client: "👤 Cliente", suivi: "📍 Seguimiento", install: "📲 Instalar App", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "📦 Reservas", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Compartir mi ubicación con cliente", shareClient: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "💰 Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Notify me about new requests" }
 };
 
 function isTrackingAllowed(booking){
@@ -112,13 +137,12 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack }) 
     }
     const map = mapInstance.current; if (!map) return;
     markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
-    if (COORDS[pickup]) markersRef.current.push(L.marker(COORDS[pickup]).addTo(map).bindPopup(pickup));
-    if (COORDS[dropoff]) markersRef.current.push(L.marker(COORDS[dropoff]).addTo(map).bindPopup(dropoff));
-    if (driverPos) markersRef.current.push(L.circleMarker(driverPos, { radius: 14, fillColor: "#2E7DFF", color: "white", weight: 4, fillOpacity: 1 }).addTo(map).bindPopup("🚕 Chauffeur").openPopup());
-    if (customerPos) markersRef.current.push(L.circleMarker(customerPos, { radius: 14, fillColor: "#FF6B35", color: "white", weight: 4, fillOpacity: 1 }).addTo(map).bindPopup("📍 Client"));
+    if (COORDS[pickup]) markersRef.current.push(L.marker(COORDS[pickup], { icon: PIN_ORANGE() }).addTo(map).bindPopup(pickup));
+    if (COORDS[dropoff]) markersRef.current.push(L.marker(COORDS[dropoff], { icon: PIN_TEAL() }).addTo(map).bindPopup(dropoff));
+    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_BLUE() }).addTo(map).bindPopup("🚕 Chauffeur").openPopup());
+    if (customerPos && !userPos) markersRef.current.push(L.marker(customerPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 Client"));
     if (userPos && !isTrack) {
-      markersRef.current.push(L.circleMarker(userPos, { radius: 18, fillColor: "#FF6B35", color: "white", weight: 4, fillOpacity: 1 }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
-      // زوم 16 = تقريبا 1 كيلومتر على بلاصتك
+      markersRef.current.push(L.marker(userPos, { icon: PIN_TEAL() }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
       map.setView(userPos, 16);
       setTimeout(()=> map.invalidateSize(), 200);
       return;
@@ -134,7 +158,6 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack }) 
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack]);
-  // الخريطة صغرات بـ 20% : 380 -> 304 و 450 -> 360
   return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#0A0F1E", filter: "invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(1.1)" }} />;
 }
 
@@ -143,7 +166,6 @@ export default function App() {
   const [lang, setLang] = useState("fr");
   const [showLangMenu, setShowLangMenu] = useState(false);
   const t = LANGS[lang];
-  const currentLang = LANG_LIST.find(l => l.code === lang);
   const [mode, setMode] = useState("client");
   const [pickup, setPickup] = useState("Agadir");
   const [dropoff, setDropoff] = useState("Marrakech");
@@ -342,17 +364,17 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative" }}>
             <b style={{ fontSize: 20 }}>GO TRANSFER</b>
             <div style={{ position: "relative" }}>
-              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "6px 10px", display: "flex", alignItems: "center", gap: 6, cursor: "pointer", fontWeight: 900, fontSize: 16 }}>
-                <span style={{ fontSize: 22 }}>{currentLang.flag}</span>
-                <span style={{ fontSize: 12, color: "#0A0F1E" }}>▼</span>
+              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "6px 8px", display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
+                <Flag code={lang} size={28} />
+                <span style={{ fontSize: 11, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
               </button>
               {showLangMenu && (
-                <div style={{ position: "absolute", top: 42, left: 0, background: "white", borderRadius: 14, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", overflow: "hidden", zIndex: 999, minWidth: 170 }}>
+                <div style={{ position: "absolute", top: 42, left: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.3)", overflow: "hidden", zIndex: 999, minWidth: 180, padding: "6px 0" }}>
                   {LANG_LIST.map(l => (
-                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", border: 0, background: lang===l.code ? "#FFF4E6" : "white", cursor: "pointer", textAlign: "left" }}>
-                      <span style={{ fontSize: 22 }}>{l.flag}</span>
-                      <span style={{ fontSize: 17, fontWeight: 700, color: "#333" }}>{l.label}</span>
-                      {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL }}>✓</span>}
+                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? "#FFF4E6" : "white", cursor: "pointer", textAlign: "left" }}>
+                      <Flag code={l.code} size={30} />
+                      <span style={{ fontSize: 16, fontWeight: 700, color: "#333" }}>{l.label}</span>
+                      {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900 }}>✓</span>}
                     </button>
                   ))}
                 </div>
@@ -420,11 +442,6 @@ export default function App() {
       <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14 }}>
         {mode==="client" && (
           <>
-            {userArea && (
-              <div style={{ background: "#E6F7F3", padding: 10, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>
-                {t.youAreHere}: {userArea} - الخريطة زومات ليك تلقائيا 📍
-              </div>
-            )}
             <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} customerPos={customerPos} />
             <form onSubmit={handleBook} style={{ background: "white", borderRadius: 20, padding: 16 }}>
               <h3 style={{ margin: "0 0 12px" }}>{t.book}</h3>
