@@ -27,7 +27,6 @@ const PIN_TEAL = () => makePinIcon("#00C2A8", "");
 const PIN_ORANGE = () => makePinIcon("#FF6B35", "");
 const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
 
-// 🧳 CLIENT - كيمشي و كيتهز
 function ClientIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
@@ -36,7 +35,6 @@ function ClientIcon({ active }) {
     </span>
   );
 }
-// 🚕 CHAUFFEUR - كيسوق و كيتحرك
 function DriverIcon({ active }) {
   return (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
@@ -197,7 +195,7 @@ function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack, is
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver]);
-  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8" }} />;
+  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1 }} />;
 }
 
 function DriverCustomerMap({ driverPos, customerPos }) {
@@ -224,7 +222,7 @@ function DriverCustomerMap({ driverPos, customerPos }) {
     }
     setTimeout(()=> map.invalidateSize(), 200);
   }, [driverPos, customerPos]);
-  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8" }} />;
+  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 20, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1 }} />;
 }
 
 function App() {
@@ -434,7 +432,8 @@ function App() {
         @keyframes driveMove { 0%,100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(2px) rotate(1deg); } 50% { transform: translateX(0) rotate(0deg); } 75% { transform: translateX(-2px) rotate(-1deg); } }
         @keyframes walkMove { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3px) rotate(-4deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-2px) rotate(4deg); } }
       `}</style>
-      <div style={{ background: GRAD, padding: "14px 12px 14px", borderRadius: "0 0 24px 24px", color: "white", position: "relative", overflow: "hidden" }}>
+      {/* HEADER - FIX اللغات */}
+      <div style={{ background: GRAD, padding: "14px 12px 14px", borderRadius: "0 0 24px 24px", color: "white", position: "relative", overflow: "visible", zIndex: 9999 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }}>
             <div style={{ minWidth: 0 }}>
@@ -447,7 +446,7 @@ function App() {
                 <span style={{ fontSize: 10, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
               </button>
               {showLangMenu && (
-                <div style={{ position: "absolute", top: 40, left: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.3)", overflow: "hidden", zIndex: 999, minWidth: 170, padding: "6px 0" }}>
+                <div style={{ position: "absolute", top: 40, left: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", overflow: "hidden", zIndex: 9999, minWidth: 170, padding: "6px 0" }}>
                   {LANG_LIST.map(l => (
                     <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? CREAM : "white", cursor: "pointer", textAlign: "left" }}>
                       <Flag code={l.code} size={30} />
@@ -507,7 +506,7 @@ function App() {
         </div>
       )}
 
-      <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14, position: "relative", zIndex: 1 }}>
         {mode==="client" && (
           <>
             <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} customerPos={customerPos} />
