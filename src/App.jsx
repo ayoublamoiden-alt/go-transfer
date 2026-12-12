@@ -11,7 +11,6 @@ const GRAD = "linear-gradient(90deg,#0A0F1E,#FF6B35,#FFB627,#FFD88A,#00C2A8)";
 const BG = "#FFFBF2";
 const CREAM = "#FFF4E6";
 
-// 🌅 تصميم الغروب من إبداعي - حط التصويرة في public/agadir-sunset.jpg
 const HEADER_BG = "/agadir-sunset.jpg";
 const SUNSET = {
   backgroundImage: `linear-gradient(180deg, rgba(10,15,30,0.58) 0%, rgba(10,15,30,0.22) 45%, rgba(10,15,30,0.68) 100%), url(${HEADER_BG})`,
@@ -169,6 +168,66 @@ function Splash() {
     </div>
   );
 }
+
+// WELCOME - مور Splash نيشان - Get income with us
+function Welcome({ onDriver, onPassenger, onHasAccount }) {
+  return (
+    <div style={{ minHeight: "100vh", background: "#0A0F1E", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "white" }}>
+      <div style={{ ...SUNSET, padding: "28px 18px 22px", borderRadius: "0 0 28px 28px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <b style={{ fontSize: 20, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>GO TRANSFER</b>
+          <span style={{ fontSize: 22 }}>☰</span>
+        </div>
+        <div style={{ marginTop: 26, background: "rgba(0,0,0,0.35)", backdropFilter: "blur(6px)", borderRadius: 18, padding: 16, border: "1px solid rgba(255,255,255,0.2)" }}>
+          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <span style={{ fontSize: 28 }}>💰</span>
+            <div>
+              <b style={{ fontSize: 19, display: "block", lineHeight: 1.2 }}>Get income with us</b>
+              <span style={{ fontSize: 12, color: "#FFE9A8" }}>Khdem m3ana w rbeh 💪</span>
+            </div>
+          </div>
+          <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 6, fontSize: 13, fontWeight: 600 }}>
+            <div>🕐 Flexible hours - خدم وقت ما بغيتي</div>
+            <div>💰 Your prices - نتا اللي كتحدد</div>
+            <div>📉 Low service payments - Commission 15% فقط</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: "18px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
+        <button onClick={onDriver} style={{ background: "white", border: 0, borderRadius: 16, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left" }}>
+          <span style={{ width: 44, height: 44, background: "#0A0F1E", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>🚕</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 17, color: "#0A0F1E" }}>Driver</b>
+            <span style={{ fontSize: 12, color: "#666" }}>Chauffeur - بدا تربح دابا</span>
+          </span>
+          <span style={{ fontSize: 20, color: "#0A0F1E" }}>→</span>
+        </button>
+
+        <button onClick={()=>alert("Courier - قريباً ⏳\nغادي نزيدوه من بعد")} style={{ background: "#1E2A3A", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 16, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left" }}>
+          <span style={{ width: 44, height: 44, background: "rgba(255,255,255,0.12)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>📦</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 17, color: "white" }}>Courier <span style={{ fontSize: 10, background: "#FF6B35", color: "white", padding: "2px 7px", borderRadius: 20, marginLeft: 6 }}>SOON</span></b>
+            <span style={{ fontSize: 12, color: "#AAA" }}>Tawsil - جاي قريباً</span>
+          </span>
+          <span style={{ fontSize: 20, color: "white" }}>→</span>
+        </button>
+
+        <button onClick={onHasAccount} style={{ background: "white", border: 0, borderRadius: 16, padding: 15, fontWeight: 900, fontSize: 16, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
+          I already have an account
+        </button>
+
+        <button onClick={onPassenger} style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "white", cursor: "pointer" }}>
+          Go to passenger mode → دخل كـ Client 🧳
+        </button>
+
+        <div style={{ textAlign: "center", fontSize: 11, color: "#888", marginTop: "auto", padding: "10px 0 4px" }}>
+          Agadir • Marrakech • Casablanca • Essaouira
+        </div>
+      </div>
+    </div>
+  );
+}
 function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver }) {
   const mapRef = useRef(null);
   const mapInstance = useRef(null);
@@ -238,6 +297,9 @@ function DriverCustomerMap({ driverPos, customerPos }) {
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try { return !localStorage.getItem("go_seen_welcome"); } catch(e) { return true; }
+  });
   const [lang, setLang] = useState("fr");
   const [showLangMenu, setShowLangMenu] = useState(false);
   const t = LANGS[lang];
@@ -272,6 +334,12 @@ function App() {
   useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
   useEffect(()=>{ if(driverUser) loadDriverBookings(driverUser.id); },[driverUser]);
+
+  function finishWelcome(nextMode){
+    try { localStorage.setItem("go_seen_welcome", "1"); } catch(e) {}
+    setShowWelcome(false);
+    if(nextMode) setMode(nextMode);
+  }
 
   useEffect(()=>{
     if(navigator.geolocation){
@@ -433,6 +501,7 @@ function App() {
   const inputStyle = { width: "100%", padding: 14, borderRadius: 14, border: "1.5px solid #EFE6D6", fontSize: 15, background: "#FFFBF2", color: TEXT_DARK, boxSizing: "border-box" };
 
   if(showSplash) return <Splash />;
+  if(showWelcome) return <Welcome onDriver={()=>finishWelcome("driver")} onPassenger={()=>finishWelcome("client")} onHasAccount={()=>finishWelcome("driver")} />;
 
   return (
     <div style={{ fontFamily: "system-ui", background: BG, minHeight: "100vh", paddingBottom: mode==="driver" && driverUser ? 80 : 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
