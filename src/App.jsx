@@ -877,7 +877,7 @@ function App() {
                         <select value={driverSeats} onChange={e=>setDriverSeats(Number(e.target.value))} style={inputStyle}><option value={4}>4 places</option><option value={7}>7 places</option></select>
                         <select value={driverCity} onChange={e=>setDriverCity(e.target.value)} style={inputStyle}><option>Agadir</option><option>Marrakech</option><option>Casablanca</option><option>Essaouira</option></select>
                       </div>
-                      <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10,```jsx
+                      <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{t.photoNote}</div>
                       <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{t.photoNote}</div>
                     </>
                   )}
