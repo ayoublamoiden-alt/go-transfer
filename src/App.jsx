@@ -1,261 +1,739 @@
-import { useState, useEffect, useRef } from 'react';
-import { supabase } from './supabase';
+import { useState, useEffect, useRef } from "react";
+import { supabase } from "./supabase";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 
-// ============ CONFIG - GO TRANSFER - مصحح - بلا CMI ============
-const DARK = '#0A0F1E'; const GOLD = '#FF6B35'; const TEAL = '#00C2A8';
-const TEXT_DARK = '#0A2A4A'; const GRAD = 'linear-gradient(135deg,#00C2A8,#0A2A4A)';
-const BG = '#F3EFE8'; const CREAM = '#FFFBF0';
-const PWORD = 'Pass'; const PWORD_CAP = 'enger'; const PWORD_PLURAL = 'Passengers';
-const COL_RIDERS = 'customer_bookings';
+const DARK = "#0A0F1E";
+const GOLD = "#FF6B35";
+const TEAL = "#00C2A8";
+const TEXT_DARK = "#0A0F1E";
+const GRAD = "linear-gradient(90deg,#0A0F1E,#FF6B35,#FFB627,#FFD88A,#00C2A8)";
+const BG = "#FFFBF2";
+const CREAM = "#FFF4E6";
 
-// --- STORAGE - Vérification Chauffeur - بلا CMI ---
-const uploadDriverDoc = async (file, driverId, type) => {
-  if(!file) return '';
-  const name = `${driverId}/${type}_${Date.now()}.jpg`;
-  const { data, error } = await supabase.storage.from('driver-docs').upload(name, file);
-  if(error) return '';
-  return supabase.storage.from('driver-docs').getPublicUrl(name).data.publicUrl;
+const HEADER_BG = "/agadir-sunset.jpg";
+const SUNSET = {
+  backgroundImage: linear-gradient(180deg, rgba(10,15,30,0.58) 0%, rgba(10,15,30,0.22) 45%, rgba(10,15,30,0.68) 100%), url(${HEADER_BG}),
+  backgroundSize: "cover",
+  backgroundPosition: "center 62%",
+  backgroundRepeat: "no-repeat",
 };
+const GLASS = { background: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.25)" };
+const CARD = { background: "white", borderRadius: 22, padding: 16, boxShadow: "0 10px 30px rgba(10,15,30,0.08)", border: "1px solid #F3EAD9" };
 
-const SunsetBG = () => (<div style={{position:'relative',height:170,background:'linear-gradient(180deg,#007A6E 0%,#00A89B 45%,#E0F7F5 100%)',overflow:'hidden',borderRadius:'0 0 28px 28px'}}>
-  <div style={{position:'absolute',top:18,left:'50%',transform:'translateX(-50%)',width:62,height:62,borderRadius:'50%',background:'#FFF3C4',boxShadow:'0 0 40px #FFE88A'}} />
-  <div style={{position:'absolute',bottom:0,left:0,right:0,height:70,background:'radial-gradient(ellipse at 20% 100%,rgba(255,255,255,0.6) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(255,255,255,0.6) 0%,transparent 50%)'}} />
-  <div style={{position:'absolute',top:22,left:22,fontSize:18}}>✨</div><div style={{position:'absolute',top:32,right:28,fontSize:16}}>⭐</div>
-</div>);
+const DESTINATIONS = ["Agadir","Marrakech","Casablanca","Essaouira","Aéroport Agadir","Taghazout","Tamraght","Aourir","Taroudant","Imsouane","Tiznit","Ouarzazate","Agadir Centre"];
+const COORDS = { "Agadir": [30.4278,-9.5981], "Marrakech": [31.6258,-8.0082], "Casablanca": [33.5731,-7.5898], "Essaouira": [31.5085,-9.7595], "Aéroport Agadir": [30.325,-9.4131], "Taghazout": [30.543,-9.708], "Tamraght": [30.518,-9.684], "Aourir": [30.499,-9.649], "Taroudant": [30.47,-8.877], "Imsouane": [30.84,-9.82], "Tiznit": [29.698,-9.731], "Ouarzazate": [30.9335,-6.937], "Agadir Centre": [30.42,-9.60] };
 
-const GLASS = { background:'rgba(255,255,255,0.92)', backdropFilter:'blur(8px)', borderRadius:18 };
-const CARD = { background:'#fff', borderRadius:22, padding:18, boxShadow:'0 4px 18px rgba(0,0,0,0.08)', margin:'12px 16px' };
-
-const DESTINATIONS = ['Agadir','Agadir Centre','Aéroport','Aourir','Tamraght','Taghazout','Aghroud','Tamri','Imsouane','Taroudant','Tiznit','Tafraout','Essaouira','Marrakech','Ouarzazate','Tantan','Laayoune','Casablanca','Rabat'];
-const COORDS = { 'Agadir':[30.4278,-9.5981],'Agadir Centre':[30.4202,-9.5980],'Aéroport':[30.325,-9.4131],'Aourir':[30.503,-9.618],'Tamraght':[30.518,-9.645],'Taghazout':[30.545,-9.708],'Aghroud':[30.56,-9.75],'Tamri':[30.68,-9.83],'Imsouane':[30.843,-9.823],'Taroudant':[30.47,-8.877],'Tiznit':[29.697,-9.731],'Tafraout':[29.722,-8.976],'Essaouira':[31.512,-9.77],'Marrakech':[31.629,-7.981],'Ouarzazate':[30.933,-6.937],'Tantan':[28.44,-11.1],'Laayoune':[27.08,-13.43],'Casablanca':[33.573,-7.589],'Rabat':[33.971,-6.849] };
-
-const ONDA_PRICES = { 'Agadir':190,'Aourir':290,'Tamraght':290,'Taghazout':290,'Aghroud':390,'Tamri':495,'Imsouane':480,'Taroudant':443.5,'Tiznit':443.5,'Tafraout':907,'Essaouira':750,'Marrakech':1210,'Ouarzazate':1300,'Tantan':1210,'Laayoune':2210,'Casablanca':2210,'Rabat':2510 };
-const getPrice = (a,b) => {
-  if(!a||!b) return 0; if(a===b) return 50;
-  if(a==='Aéroport') return ONDA_PRICES[b]||650; if(b==='Aéroport') return ONDA_PRICES[a]||650;
-  if((a==='Aourir'&&b==='Tamraght')||(a==='Tamraght'&&b==='Aourir')) return 50;
-  if((a==='Tamraght'&&b==='Taghazout')||(a==='Taghazout'&&b==='Tamraght')) return 80;
-  if((a==='Aourir'&&b==='Taghazout')||(a==='Taghazout'&&b==='Aourir')) return 100;
-  return 650;
-};
-const getCommission = (price) => Math.round(price*0.15);
-const getAvgRating = (ratings) => { if(!ratings||!ratings.length) return 5; return (ratings.reduce((s,r)=>s+r.stars,0)/ratings.length).toFixed(1); };
-
-const MODE_LABELS = { fr:{rider:'Client',driver:'Chauffeur'}, ar:{rider:'زبون',driver:'سائق'}, en:{rider:'Rider',driver:'Driver'}, de:{rider:'Fahrgast',driver:'Fahrer'}, es:{rider:'Cliente',driver:'Conductor'} };
-const RiderIcon = () => <span style={{fontSize:22}}>🧳</span>;
-const DriverIcon = () => <span style={{fontSize:22}}>🚕</span>;
-const InstallIcon = () => <span style={{fontSize:22}}>⬇️</span>;
-
-const Flag = ({code}) => {
-  if(code==='fr') return <span style={{display:'inline-flex',width:26,height:18,borderRadius:4,overflow:'hidden',border:'1px solid #DDD'}}><span style={{flex:1,background:'#0055A4'}}/><span style={{flex:1,background:'#fff'}}/><span style={{flex:1,background:'#EF4135'}}/></span>;
-  if(code==='ar') return <span style={{display:'inline-flex',width:26,height:18,borderRadius:4,background:'#C1272D',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:10}}>★</span>;
-  if(code==='en') return <span style={{display:'inline-flex',width:26,height:18,borderRadius:4,background:'#012169',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:10}}>🇬🇧</span>;
-  if(code==='de') return <span style={{display:'inline-flex',flexDirection:'column',width:26,height:18,borderRadius:4,overflow:'hidden'}}><span style={{flex:1,background:'#000'}}/><span style={{flex:1,background:'#DD0000'}}/><span style={{flex:1,background:'#FFCE00'}}/></span>;
-  return <span style={{display:'inline-flex',flexDirection:'column',width:26,height:18,borderRadius:4,overflow:'hidden'}}><span style={{flex:1,background:'#AA151B'}}/><span style={{flex:1,background:'#F1BF00'}}/><span style={{flex:1,background:'#AA151B'}}/></span>;
-};
-
-const LANG_LIST = [{code:'fr',label:'Français'},{code:'ar',label:'العربية'},{code:'en',label:'English'},{code:'de',label:'Deutsch'},{code:'es',label:'Español'}];
-const SLOGAN = { fr:'✨ Votre Voyage, Notre Priorité', ar:'✨ رحلتك، أولويتنا', en:'✨ Your Trip, Our Priority', de:'✨ Ihre Reise, Unsere Priorität', es:'✨ Tu Viaje, Nuestra Prioridad' };
-const WELCOME_TEXT = {
-  fr:{title:'Bienvenue sur GO TRANSFER',rider:'Je suis passager',driver:'Je suis chauffeur',hasAccount:"J'ai déjà un compte"},
-  ar:{title:'مرحبا بك في GO TRANSFER',rider:'أنا زبون',driver:'أنا سائق',hasAccount:'عندي حساب'},
-  en:{title:'Welcome to GO TRANSFER',rider:'I am a rider',driver:'I am a driver',hasAccount:'I already have an account'},
-  de:{title:'Willkommen bei GO TRANSFER',rider:'Ich bin Fahrgast',driver:'Ich bin Fahrer',hasAccount:'Ich habe schon ein Konto'},
-  es:{title:'Bienvenido a GO TRANSFER',rider:'Soy pasajero',driver:'Soy conductor',hasAccount:'Ya tengo cuenta'}
-};
-const SETTINGS_TEXT = {
-  fr:{settings:'Paramètres',language:'Langue',legal:'Documents légaux',legalTitle:'Mentions Légales - CGV - Confidentialité',myTrips:'Mes voyages',myPoints:'Mes points',notifications:'Notifications',shareLocation:'Partager ma position',appVersion:"Version de l'app",back:'Retour',close:'Fermer',payCash:'Payer en espèces',chat:'Chat',rating:'Évaluer le chauffeur',invoice:'Facture',verifyDriver:'Vérification chauffeur'},
-  ar:{settings:'الإعدادات',language:'اللغة',legal:'الوثائق القانونية',legalTitle:'الشروط القانونية',myTrips:'رحلاتي',myPoints:'نقطي',notifications:'الإشعارات',shareLocation:'مشاركة موقعي',appVersion:'إصدار التطبيق',back:'رجوع',close:'إغلاق',payCash:'الدفع نقدا',chat:'محادثة',rating:'تقييم السائق',invoice:'فاتورة',verifyDriver:'التحقق من السائق'},
-  en:{settings:'Settings',language:'Language',legal:'Legal documents',legalTitle:'Legal - Terms - Privacy',myTrips:'My trips',myPoints:'My points',notifications:'Notifications',shareLocation:'Share my location',appVersion:'App version',back:'Back',close:'Close',payCash:'Pay cash',chat:'Chat',rating:'Rate driver',invoice:'Invoice',verifyDriver:'Driver verification'},
-  de:{settings:'Einstellungen',language:'Sprache',legal:'Rechtliche Dokumente',legalTitle:'Rechtliches - AGB - Datenschutz',myTrips:'Meine Fahrten',myPoints:'Meine Punkte',notifications:'Benachrichtigungen',shareLocation:'Standort teilen',appVersion:'App-Version',back:'Zurück',close:'Schließen',payCash:'Bar zahlen',chat:'Chat',rating:'Fahrer bewerten',invoice:'Rechnung',verifyDriver:'Fahrer-Verifizierung'},
-  es:{settings:'Ajustes',language:'Idioma',legal:'Documentos legales',legalTitle:'Legal - Términos - Privacidad',myTrips:'Mis viajes',myPoints:'Mis puntos',notifications:'Notificaciones',shareLocation:'Compartir mi ubicación',appVersion:'Versión de la app',back:'Volver',close:'Cerrar',payCash:'Pagar en efectivo',chat:'Chat',rating:'Valorar conductor',invoice:'Factura',verifyDriver:'Verificación del conductor'}
-};
-// ============ LANGS - 5 LANGUES ============
-const LANGS = {
-fr:{book:'Réserver sans compte',name:'Nom',phone:'Téléphone',reserve:'Réserver',trackTitle:'Suivre ma course',follow:'Suivre',driver:'Chauffeur',rider:'Client',suivi:'Suivi',install:'Installer',code:'Code',pay:'Payer',driverTitle:'Espace Chauffeur',login:'Connexion',signup:'Inscription',bookings:'Commandes',refresh:'Actualiser',noOrder:'Aucune commande',accepted:'Acceptée',shareDriver:'Partager ma position',shareRider:'Partager ma position',trackingSoon:'Le suivi commencera 10 min avant',trackingOn:'Suivi en direct',commission:'Commission',phoneHidden:'Téléphone masqué',logout:'Déconnexion',driverArrive:'Chauffeur en route',distance:'Distance',status:'Statut',notify:'Nouvelle demande',dashboard:'Tableau de bord',incoming:'Demandes',fare:'Prix',fee:'Commission',riderTitle:'Réserver un transfert',riderSub:'Agadir • Marrakech • Casablanca',createAccount:'Créer un compte',loginRider:'Connexion client',myBookings:'Mes réservations',history:'Historique',earnings:'Gains',profile:'Profil',cancelInfo:'Annulation gratuite +60 min avant',cancelBtn:'Annuler',cannotCancel:'Annulation impossible -60 min',cancelConfirm:'Confirmer annulation ?',cancelDone:'Annulée',bannedMsg:'Vous êtes banni',driverCancelInfo:'Annulation chauffeur',driverCancelLate:'Annulation tardive',driverCancelEarly:'Annulation anticipée',driverCancelLateDone:'Annulée - commission perdue',driverCancelEarlyDone:'Annulée - commission remboursée',clientLabel:'Client',fillAll:'Remplissez tout',bannedUntil:'Banni jusqu’à',banRule:'2 annulations / jour = banni 1 mois',driverInfoTitle:'Infos chauffeur',driverFullName:'Nom complet',driverPhone:'Téléphone',driverCIN:'CIN',driverLicense:'Permis',driverPlate:'Plaque',driverColor:'Couleur',driverCity:'Ville',photoNote:'Photo de la voiture',welcomeBack:'Bon retour',trackCodeLabel:'Code de suivi',newLabel:'Nouveau',youAreHere:'Vous êtes ici',mapFullscreen:'Plein écran',mapClose:'Fermer',mapLongPress:'Appui long',rulesTitle:'Règles',rules1:'Annulation +60 min',rules2:'2 annulations / jour = banni 1 mois',rules3:'10 points = 1 course gratuite',rulesAccept:'J’accepte',rulesDecline:'Refuser',hello:'Bonjour',coursesAccepted:'Courses acceptées',commissionPaid:'Commission payée',totalEarned:'Total gagné',codeWrong:'Code incorrect',enterCode:'Entrez le code',trackingWillStart:'Suivi dans',yourTrip:'Votre course',sharingNow:'Position partagée',bookingSent:'Réservation envoyée',closeBtn:'Fermer',langTitle:'Langue',installNow:'Installer',installDesc:'Installez GO TRANSFER',nextBtn:'Suivant',notNow:'Pas maintenant',backBtn:'Retour',installBtn:'Installer',shareStep:'Partager',addHome:'Ajouter à l’écran d’accueil',addBtn:'Ajouter',installMenu:'Menu Installer',helloDriver:'Bonjour chauffeur',vehicleLabel:'Véhicule',vehicleOther:'Autre',vehicleCustomPlaceholder:'Votre véhicule',noteLabel:'Note',phoneLabel:'Téléphone',liveLabel:'En direct',meLabel:'Moi',distanceLabel:'Distance',newReq:'Nouvelle demande',phoneVerified:'Vérifié',sendCode:'Envoyer code',verifyCode:'Vérifier',enterCodeLabel:'Code SMS',codeExpired:'Code expiré',otpDemo:'Code démo',resendCode:'Renvoyer',smsSent:'SMS envoyé',totalPrice:'Total',promoLabel:'Code promo',promoApplied:'Promo appliquée',promoWrong:'Promo incorrecte',offerLabel:'Proposez votre prix',offerPlaceholder:'Votre prix',driverOffer:'Offre chauffeur',acceptOffer:'Accepter',counterOffer:'Contre-offre',pointsLabel:'Points',pointsInfo:'10 pts = 1 course gratuite',freeRide:'Course gratuite',payCash:'Payer en espèces',chat:'Chat',rating:'Évaluer',invoice:'Facture',sendMsg:'Envoyer',typeMsg:'Écrivez...',rateDriver:'Notez le chauffeur',comment:'Commentaire',submitRating:'Envoyer avis',verifyDocs:'Documents chauffeur',cinPhoto:'Photo CIN',licensePhoto:'Photo Permis',carPhoto:'Photo Voiture',pendingVerify:'En attente de vérification',verified:'Vérifié',rejected:'Refusé'},
-ar:{book:'حجز بلا حساب',name:'الاسم',phone:'الهاتف',reserve:'حجز',trackTitle:'تتبع رحلتي',follow:'تتبع',driver:'سائق',rider:'زبون',suivi:'تتبع',install:'تثبيت',code:'الكود',pay:'الدفع',driverTitle:'فضاء السائق',login:'دخول',signup:'تسجيل',bookings:'الطلبات',refresh:'تحديث',noOrder:'لا طلبات',accepted:'مقبولة',shareDriver:'شارك موقعي',shareRider:'شارك موقعي',trackingSoon:'التتبع يبدا قبل 10 دقايق',trackingOn:'تتبع مباشر',commission:'العمولة',phoneHidden:'الهاتف مخفي',logout:'خروج',driverArrive:'السائق في الطريق',distance:'المسافة',status:'الحالة',notify:'طلب جديد',dashboard:'لوحة القيادة',incoming:'الطلبات',fare:'الثمن',fee:'العمولة',riderTitle:'حجز نقل',riderSub:'أكادير • مراكش • الدار البيضاء',createAccount:'إنشاء حساب',loginRider:'دخول الزبون',myBookings:'حجوزاتي',history:'السجل',earnings:'الأرباح',profile:'الملف',cancelInfo:'إلغاء مجاني قبل 60 دقيقة',cancelBtn:'إلغاء',cannotCancel:'لا يمكن الإلغاء -60 دقيقة',cancelConfirm:'تأكيد الإلغاء؟',cancelDone:'تم الإلغاء',bannedMsg:'أنت محظور',driverCancelInfo:'إلغاء السائق',driverCancelLate:'إلغاء متأخر',driverCancelEarly:'إلغاء مبكر',driverCancelLateDone:'تم الإلغاء - ضاعت العمولة',driverCancelEarlyDone:'تم الإلغاء - استرجاع العمولة',clientLabel:'زبون',fillAll:'عمر كلشي',bannedUntil:'محظور حتى',banRule:'2 إلغاءات / يوم = حظر شهر',driverInfoTitle:'معلومات السائق',driverFullName:'الاسم الكامل',driverPhone:'الهاتف',driverCIN:'بطاقة التعريف',driverLicense:'رخصة السياقة',driverPlate:'لوحة السيارة',driverColor:'اللون',driverCity:'المدينة',photoNote:'صورة السيارة',welcomeBack:'مرحبا بعودتك',trackCodeLabel:'كود التتبع',newLabel:'جديد',youAreHere:'أنت هنا',mapFullscreen:'ملء الشاشة',mapClose:'إغلاق',mapLongPress:'ضغطة طويلة',rulesTitle:'القوانين',rules1:'إلغاء قبل 60 دقيقة',rules2:'2 إلغاءات / يوم = حظر شهر',rules3:'10 نقط = رحلة مجانية',rulesAccept:'أوافق',rulesDecline:'رفض',hello:'مرحبا',coursesAccepted:'رحلات مقبولة',commissionPaid:'تم دفع العمولة',totalEarned:'مجموع الأرباح',codeWrong:'كود خاطئ',enterCode:'دخل الكود',trackingWillStart:'التتبع في',yourTrip:'رحلتك',sharingNow:'تمت مشاركة الموقع',bookingSent:'تم إرسال الحجز',closeBtn:'إغلاق',langTitle:'اللغة',installNow:'تثبيت',installDesc:'ثبت GO TRANSFER',nextBtn:'التالي',notNow:'ليس الآن',backBtn:'رجوع',installBtn:'تثبيت',shareStep:'مشاركة',addHome:'أضف للشاشة الرئيسية',addBtn:'إضافة',installMenu:'قائمة التثبيت',helloDriver:'مرحبا أيها السائق',vehicleLabel:'السيارة',vehicleOther:'أخرى',vehicleCustomPlaceholder:'سيارتك',noteLabel:'ملاحظة',phoneLabel:'الهاتف',liveLabel:'مباشر',meLabel:'أنا',distanceLabel:'المسافة',newReq:'طلب جديد',phoneVerified:'تم التحقق',sendCode:'إرسال الكود',verifyCode:'تحقق',enterCodeLabel:'كود SMS',codeExpired:'انتهى الكود',otpDemo:'كود تجريبي',resendCode:'إعادة إرسال',smsSent:'تم إرسال SMS',totalPrice:'المجموع',promoLabel:'كود تخفيض',promoApplied:'تم تطبيق التخفيض',promoWrong:'كود خاطئ',offerLabel:'اقترح ثمنك',offerPlaceholder:'ثمنك',driverOffer:'عرض السائق',acceptOffer:'قبول',counterOffer:'عرض مضاد',pointsLabel:'النقط',pointsInfo:'10 نقط = رحلة مجانية',freeRide:'رحلة مجانية',payCash:'الدفع نقدا',chat:'محادثة',rating:'تقييم',invoice:'فاتورة',sendMsg:'إرسال',typeMsg:'اكتب...',rateDriver:'قيّم السائق',comment:'تعليق',submitRating:'إرسال التقييم',verifyDocs:'وثائق السائق',cinPhoto:'صورة البطاقة',licensePhoto:'صورة الرخصة',carPhoto:'صورة السيارة',pendingVerify:'في انتظار التحقق',verified:'تم التحقق',rejected:'مرفوض'},
-en:{book:'Book without account',name:'Name',phone:'Phone',reserve:'Book',trackTitle:'Track my ride',follow:'Track',driver:'Driver',rider:'Rider',suivi:'Tracking',install:'Install',code:'Code',pay:'Pay',driverTitle:'Driver Space',login:'Login',signup:'Sign up',bookings:'Bookings',refresh:'Refresh',noOrder:'No orders',accepted:'Accepted',shareDriver:'Share my location',shareRider:'Share my location',trackingSoon:'Tracking starts 10 min before',trackingOn:'Live tracking',commission:'Commission',phoneHidden:'Phone hidden',logout:'Logout',driverArrive:'Driver on the way',distance:'Distance',status:'Status',notify:'New request',dashboard:'Dashboard',incoming:'Requests',fare:'Fare',fee:'Commission',riderTitle:'Book a transfer',riderSub:'Agadir • Marrakech • Casablanca',createAccount:'Create account',loginRider:'Rider login',myBookings:'My bookings',history:'History',earnings:'Earnings',profile:'Profile',cancelInfo:'Free cancel +60 min before',cancelBtn:'Cancel',cannotCancel:'Cannot cancel -60 min',cancelConfirm:'Confirm cancel?',cancelDone:'Cancelled',bannedMsg:'You are banned',driverCancelInfo:'Driver cancel',driverCancelLate:'Late cancel',driverCancelEarly:'Early cancel',driverCancelLateDone:'Cancelled - commission lost',driverCancelEarlyDone:'Cancelled - commission refunded',clientLabel:'Client',fillAll:'Fill all',bannedUntil:'Banned until',banRule:'2 cancels / day = banned 1 month',driverInfoTitle:'Driver info',driverFullName:'Full name',driverPhone:'Phone',driverCIN:'ID Card',driverLicense:'License',driverPlate:'Plate',driverColor:'Color',driverCity:'City',photoNote:'Car photo',welcomeBack:'Welcome back',trackCodeLabel:'Tracking code',newLabel:'New',youAreHere:'You are here',mapFullscreen:'Fullscreen',mapClose:'Close',mapLongPress:'Long press',rulesTitle:'Rules',rules1:'Cancel +60 min',rules2:'2 cancels / day = banned 1 month',rules3:'10 points = 1 free ride',rulesAccept:'I accept',rulesDecline:'Decline',hello:'Hello',coursesAccepted:'Accepted rides',commissionPaid:'Commission paid',totalEarned:'Total earned',codeWrong:'Wrong code',enterCode:'Enter code',trackingWillStart:'Tracking in',yourTrip:'Your trip',sharingNow:'Location shared',bookingSent:'Booking sent',closeBtn:'Close',langTitle:'Language',installNow:'Install',installDesc:'Install GO TRANSFER',nextBtn:'Next',notNow:'Not now',backBtn:'Back',installBtn:'Install',shareStep:'Share',addHome:'Add to home screen',addBtn:'Add',installMenu:'Install menu',helloDriver:'Hello driver',vehicleLabel:'Vehicle',vehicleOther:'Other',vehicleCustomPlaceholder:'Your vehicle',noteLabel:'Note',phoneLabel:'Phone',liveLabel:'Live',meLabel:'Me',distanceLabel:'Distance',newReq:'New request',phoneVerified:'Verified',sendCode:'Send code',verifyCode:'Verify',enterCodeLabel:'SMS code',codeExpired:'Code expired',otpDemo:'Demo code',resendCode:'Resend',smsSent:'SMS sent',totalPrice:'Total',promoLabel:'Promo code',promoApplied:'Promo applied',promoWrong:'Wrong promo',offerLabel:'Propose your price',offerPlaceholder:'Your price',driverOffer:'Driver offer',acceptOffer:'Accept',counterOffer:'Counter-offer',pointsLabel:'Points',pointsInfo:'10 pts = 1 free ride',freeRide:'Free ride',payCash:'Pay cash',chat:'Chat',rating:'Rate',invoice:'Invoice',sendMsg:'Send',typeMsg:'Type...',rateDriver:'Rate driver',comment:'Comment',submitRating:'Submit rating',verifyDocs:'Driver documents',cinPhoto:'ID Photo',licensePhoto:'License Photo',carPhoto:'Car Photo',pendingVerify:'Pending verification',verified:'Verified',rejected:'Rejected'},
-de:{book:'Buchen ohne Konto',name:'Name',phone:'Telefon',reserve:'Buchen',trackTitle:'Meine Fahrt verfolgen',follow:'Verfolgen',driver:'Fahrer',rider:'Fahrgast',suivi:'Verfolgung',install:'Installieren',code:'Code',pay:'Bezahlen',driverTitle:'Fahrerbereich',login:'Anmelden',signup:'Registrieren',bookings:'Bestellungen',refresh:'Aktualisieren',noOrder:'Keine Bestellungen',accepted:'Akzeptiert',shareDriver:'Standort teilen',shareRider:'Standort teilen',trackingSoon:'Tracking startet 10 Min vorher',trackingOn:'Live-Tracking',commission:'Provision',phoneHidden:'Telefon versteckt',logout:'Abmelden',driverArrive:'Fahrer unterwegs',distance:'Entfernung',status:'Status',notify:'Neue Anfrage',dashboard:'Dashboard',incoming:'Anfragen',fare:'Preis',fee:'Provision',riderTitle:'Transfer buchen',riderSub:'Agadir • Marrakesch • Casablanca',createAccount:'Konto erstellen',loginRider:'Fahrgast-Login',myBookings:'Meine Buchungen',history:'Verlauf',earnings:'Verdienst',profile:'Profil',cancelInfo:'Kostenlos stornieren +60 Min vorher',cancelBtn:'Stornieren',cannotCancel:'Stornieren nicht möglich -60 Min',cancelConfirm:'Stornieren bestätigen?',cancelDone:'Storniert',bannedMsg:'Sie sind gesperrt',driverCancelInfo:'Fahrer-Storno',driverCancelLate:'Späte Stornierung',driverCancelEarly:'Frühe Stornierung',driverCancelLateDone:'Storniert - Provision verloren',driverCancelEarlyDone:'Storniert - Provision erstattet',clientLabel:'Kunde',fillAll:'Alles ausfüllen',bannedUntil:'Gesperrt bis',banRule:'2 Stornos / Tag = 1 Monat gesperrt',driverInfoTitle:'Fahrer-Info',driverFullName:'Vollständiger Name',driverPhone:'Telefon',driverCIN:'Ausweis',driverLicense:'Führerschein',driverPlate:'Kennzeichen',driverColor:'Farbe',driverCity:'Stadt',photoNote:'Autofoto',welcomeBack:'Willkommen zurück',trackCodeLabel:'Tracking-Code',newLabel:'Neu',youAreHere:'Sie sind hier',mapFullscreen:'Vollbild',mapClose:'Schließen',mapLongPress:'Lange drücken',rulesTitle:'Regeln',rules1:'Stornieren +60 Min',rules2:'2 Stornos / Tag = 1 Monat gesperrt',rules3:'10 Punkte = 1 Gratis-Fahrt',rulesAccept:'Ich akzeptiere',rulesDecline:'Ablehnen',hello:'Hallo',coursesAccepted:'Akzeptierte Fahrten',commissionPaid:'Provision bezahlt',totalEarned:'Gesamtverdienst',codeWrong:'Falscher Code',enterCode:'Code eingeben',trackingWillStart:'Tracking in',yourTrip:'Ihre Fahrt',sharingNow:'Standort geteilt',bookingSent:'Buchung gesendet',closeBtn:'Schließen',langTitle:'Sprache',installNow:'Installieren',installDesc:'GO TRANSFER installieren',nextBtn:'Weiter',notNow:'Nicht jetzt',backBtn:'Zurück',installBtn:'Installieren',shareStep:'Teilen',addHome:'Zum Startbildschirm',addBtn:'Hinzufügen',installMenu:'Installationsmenü',helloDriver:'Hallo Fahrer',vehicleLabel:'Fahrzeug',vehicleOther:'Andere',vehicleCustomPlaceholder:'Ihr Fahrzeug',noteLabel:'Hinweis',phoneLabel:'Telefon',liveLabel:'Live',meLabel:'Ich',distanceLabel:'Entfernung',newReq:'Neue Anfrage',phoneVerified:'Verifiziert',sendCode:'Code senden',verifyCode:'Verifizieren',enterCodeLabel:'SMS-Code',codeExpired:'Code abgelaufen',otpDemo:'Demo-Code',resendCode:'Erneut senden',smsSent:'SMS gesendet',totalPrice:'Gesamt',promoLabel:'Promo-Code',promoApplied:'Promo angewendet',promoWrong:'Falscher Promo',offerLabel:'Schlagen Sie Ihren Preis vor',offerPlaceholder:'Ihr Preis',driverOffer:'Fahrer-Angebot',acceptOffer:'Akzeptieren',counterOffer:'Gegenangebot',pointsLabel:'Punkte',pointsInfo:'10 Pkt = 1 Gratis-Fahrt',freeRide:'Gratis-Fahrt',payCash:'Bar zahlen',chat:'Chat',rating:'Bewerten',invoice:'Rechnung',sendMsg:'Senden',typeMsg:'Schreiben...',rateDriver:'Fahrer bewerten',comment:'Kommentar',submitRating:'Bewertung senden',verifyDocs:'Fahrer-Dokumente',cinPhoto:'Ausweis-Foto',licensePhoto:'Führerschein-Foto',carPhoto:'Autofoto',pendingVerify:'Warten auf Verifizierung',verified:'Verifiziert',rejected:'Abgelehnt'},
-es:{book:'Reservar sin cuenta',name:'Nombre',phone:'Teléfono',reserve:'Reservar',trackTitle:'Seguir mi viaje',follow:'Seguir',driver:'Conductor',rider:'Pasajero',suivi:'Seguimiento',install:'Instalar',code:'Código',pay:'Pagar',driverTitle:'Espacio Conductor',login:'Iniciar sesión',signup:'Registrarse',bookings:'Pedidos',refresh:'Actualizar',noOrder:'Sin pedidos',accepted:'Aceptado',shareDriver:'Compartir mi ubicación',shareRider:'Compartir mi ubicación',trackingSoon:'Seguimiento empieza 10 min antes',trackingOn:'Seguimiento en vivo',commission:'Comisión',phoneHidden:'Teléfono oculto',logout:'Cerrar sesión',driverArrive:'Conductor en camino',distance:'Distancia',status:'Estado',notify:'Nueva solicitud',dashboard:'Panel',incoming:'Solicitudes',fare:'Precio',fee:'Comisión',riderTitle:'Reservar traslado',riderSub:'Agadir • Marrakech • Casablanca',createAccount:'Crear cuenta',loginRider:'Login pasajero',myBookings:'Mis reservas',history:'Historial',earnings:'Ganancias',profile:'Perfil',cancelInfo:'Cancelación gratis +60 min antes',cancelBtn:'Cancelar',cannotCancel:'No se puede cancelar -60 min',cancelConfirm:'¿Confirmar cancelación?',cancelDone:'Cancelado',bannedMsg:'Estás bloqueado',driverCancelInfo:'Cancelación conductor',driverCancelLate:'Cancelación tardía',driverCancelEarly:'Cancelación anticipada',driverCancelLateDone:'Cancelado - comisión perdida',driverCancelEarlyDone:'Cancelado - comisión reembolsada',clientLabel:'Cliente',fillAll:'Completa todo',bannedUntil:'Bloqueado hasta',banRule:'2 cancelaciones / día = bloqueado 1 mes',driverInfoTitle:'Info conductor',driverFullName:'Nombre completo',driverPhone:'Teléfono',driverCIN:'DNI',driverLicense:'Carnet',driverPlate:'Matrícula',driverColor:'Color',driverCity:'Ciudad',photoNote:'Foto del coche',welcomeBack:'Bienvenido',trackCodeLabel:'Código de seguimiento',newLabel:'Nuevo',youAreHere:'Estás aquí',mapFullscreen:'Pantalla completa',mapClose:'Cerrar',mapLongPress:'Pulsación larga',rulesTitle:'Reglas',rules1:'Cancelar +60 min',rules2:'2 cancelaciones / día = bloqueado 1 mes',rules3:'10 puntos = 1 viaje gratis',rulesAccept:'Acepto',rulesDecline:'Rechazar',hello:'Hola',coursesAccepted:'Viajes aceptados',commissionPaid:'Comisión pagada',totalEarned:'Total ganado',codeWrong:'Código incorrecto',enterCode:'Introduce el código',trackingWillStart:'Seguimiento en',yourTrip:'Tu viaje',sharingNow:'Ubicación compartida',bookingSent:'Reserva enviada',closeBtn:'Cerrar',langTitle:'Idioma',installNow:'Instalar',installDesc:'Instalar GO TRANSFER',nextBtn:'Siguiente',notNow:'Ahora no',backBtn:'Volver',installBtn:'Instalar',shareStep:'Compartir',addHome:'Añadir a pantalla de inicio',addBtn:'Añadir',installMenu:'Menú instalar',helloDriver:'Hola conductor',vehicleLabel:'Vehículo',vehicleOther:'Otro',vehicleCustomPlaceholder:'Tu vehículo',noteLabel:'Nota',phoneLabel:'Teléfono',liveLabel:'En vivo',meLabel:'Yo',distanceLabel:'Distancia',newReq:'Nueva solicitud',phoneVerified:'Verificado',sendCode:'Enviar código',verifyCode:'Verificar',enterCodeLabel:'Código SMS',codeExpired:'Código caducado',otpDemo:'Código demo',resendCode:'Reenviar',smsSent:'SMS enviado',totalPrice:'Total',promoLabel:'Código promo',promoApplied:'Promo aplicada',promoWrong:'Promo incorrecta',offerLabel:'Propón tu precio',offerPlaceholder:'Tu precio',driverOffer:'Oferta conductor',acceptOffer:'Aceptar',counterOffer:'Contraoferta',pointsLabel:'Puntos',pointsInfo:'10 pts = 1 viaje gratis',freeRide:'Viaje gratis',payCash:'Pagar en efectivo',chat:'Chat',rating:'Valorar',invoice:'Factura',sendMsg:'Enviar',typeMsg:'Escribe...',rateDriver:'Valorar conductor',comment:'Comentario',submitRating:'Enviar valoración',verifyDocs:'Documentos conductor',cinPhoto:'Foto DNI',licensePhoto:'Foto Carnet',carPhoto:'Foto Coche',pendingVerify:'Pendiente de verificación',verified:'Verificado',rejected:'Rechazado'}
-};
-
-const isTrackingAllowed = (d,t) => { if(!d||!t) return false; const trip = new Date(`${d}T${t}`); const now = new Date(); const diff = (trip-now)/60000; return diff <= 10 && diff >= -120; };
-const minutesUntilTrip = (d,t) => { if(!d||!t) return 999; return Math.round((new Date(`${d}T${t}`)-new Date())/60000); };
-const canCancelNow = (d,t) => minutesUntilTrip(d,t) > 60;
-const getPhoneLang = () => { const l = (navigator.language||'fr').slice(0,2).toLowerCase(); return ['fr','ar','en','de','es'].includes(l)?l:'fr'; };
-
-const Splash = ({t,lang}) => (<div style={{minHeight:'100vh',background:'#E0F7F5',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center',padding:20}}>
-  <div style={{fontSize:120,fontWeight:900,color:'#0A2A4A',lineHeight:1}}>G</div>
-  <div style={{fontSize:28,fontWeight:900,color:'#0A2A4A',letterSpacing:2}}>GO TRANSFER</div>
-  <div style={{marginTop:10,color:'#007A6E',fontWeight:700}}>{SLOGAN[lang]}</div>
-  <div style={{marginTop:20,width:120,height:6,background:'#EDE6D6',borderRadius:99,overflow:'hidden'}}><div style={{width:'100%',height:'100%',background:'linear-gradient(90deg,#00C2A8,#0A2A4A)'}}/></div>
-</div>);
-
-const Welcome = ({t,lang,onRider,onDriver,onHasAccount,onOpenSettings}) => (<div style={{minHeight:'100vh',background:BG}}>
-  <div style={{position:'relative'}}><SunsetBG/>
-    <button onClick={onOpenSettings} style={{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:12,background:'rgba(0,60,55,0.28)',color:'#fff',border:'none',fontSize:20}}>☰</button>
-    <div style={{position:'absolute',top:16,right:16,fontSize:22}}>🚕</div>
-    <div style={{position:'absolute',bottom:10,left:0,right:0,textAlign:'center',color:'#fff',fontWeight:900,fontSize:22}}>GO TRANSFER</div>
-  </div>
-  <div style={{padding:20,textAlign:'center'}}><h2 style={{color:TEXT_DARK}}>{WELCOME_TEXT[lang].title}</h2><p style={{color:'#666'}}>{SLOGAN[lang]}</p>
-    <button onClick={onRider} style={{display:'block',width:'100%',padding:16,borderRadius:16,background:DARK,color:'#fff',border:'none',fontWeight:800,fontSize:16,marginTop:16}}>🧳 {WELCOME_TEXT[lang].rider}</button>
-    <button onClick={onDriver} style={{display:'block',width:'100%',padding:16,borderRadius:16,background:'#fff',color:DARK,border:'1px solid #DDD',fontWeight:800,fontSize:16,marginTop:12}}>🚕 {WELCOME_TEXT[lang].driver}</button>
-    <button onClick={onHasAccount} style={{display:'block',width:'100%',padding:12,background:'transparent',color:TEAL,border:'none',fontWeight:700,marginTop:8}}>{WELCOME_TEXT[lang].hasAccount}</button>
-    <div style={{marginTop:16,color:'#999',fontSize:13}}>Agadir • Marrakech • Casablanca • Essaouira</div>
-  </div>
-</div>);
-
-const MapView = ({center}) => { const [full,setFull] = useState(false); const q = center ? `${center[0]},${center[1]}` : '30.4278,-9.5981'; const url = `https://maps.google.com/maps?q=${q}&z=14&output=embed`; if(full) return <div style={{position:'fixed',inset:0,zIndex:9999,background:'#fff'}}><button onClick={()=>setFull(false)} style={{position:'absolute',top:12,right:12,zIndex:2,padding:'8px 14px',borderRadius:99,border:'none',background:DARK,color:'#fff'}}>✕</button><iframe src={url} style={{width:'100%',height:'100%',border:0}} /></div>; return <div style={{...CARD,padding:0,overflow:'hidden'}}><iframe src={url} style={{width:'100%',height:220,border:0}} /><div style={{padding:12,display:'flex',justifyContent:'space-between'}}><span>📍 {q}</span><button onClick={()=>setFull(true)} style={{border:'none',background:TEAL,color:'#fff',padding:'6px 12px',borderRadius:99}}>⛶ Plein écran</button></div></div>; };
-
-const SettingsMenu = ({t,lang,setLang,onClose,onLegal,points,notify,setNotify}) => (<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:10000}} onClick={onClose}><div style={{background:'#111',width:'85%',maxWidth:360,height:'100%',padding:18,color:'#fff'}} onClick={e=>e.stopPropagation()}>
-  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><b style={{fontSize:18}}>{SETTINGS_TEXT[lang].settings}</b><button onClick={onClose} style={{background:'#333',color:'#fff',border:'none',width:32,height:32,borderRadius:99}}>✕</button></div>
-  <div style={{background:'#222',borderRadius:16,padding:14,marginTop:16}}><div style={{fontWeight:700,marginBottom:10}}>🌍 {SETTINGS_TEXT[lang].language}</div>{LANG_LIST.map(l=><button key={l.code} onClick={()=>setLang(l.code)} style={{display:'flex',width:'100%',alignItems:'center',gap:10,padding:'10px 6px',background:'transparent',border:'none',color:'#fff',textAlign:'left'}}><Flag code={l.code}/>{l.label}{lang===l.code&&<span style={{marginLeft:'auto',color:TEAL}}>✓</span>}</button>)}
-  <button onClick={onLegal} style={{display:'flex',width:'100%',alignItems:'center',gap:10,padding:'10px 6px',background:'transparent',border:'none',color:'#fff',marginTop:8}}>📄 {SETTINGS_TEXT[lang].legal}</button></div>
-  <div style={{background:'#222',borderRadius:16,padding:14,marginTop:12}}><div>⭐ {SETTINGS_TEXT[lang].myPoints} : <b style={{color:'#FFD700'}}>{points} pts</b></div><div style={{display:'flex',justifyContent:'space-between',marginTop:12}}>🔔 {SETTINGS_TEXT[lang].notifications}<button onClick={()=>setNotify(!notify)} style={{background:notify?TEAL:'#444',color:'#fff',border:'none',padding:'4px 14px',borderRadius:99}}>{notify?'On':'Off'}</button></div><div style={{display:'flex',justifyContent:'space-between',marginTop:12}}>📍 {SETTINGS_TEXT[lang].shareLocation}<span style={{color:TEAL}}>On</span></div></div>
-  <div style={{marginTop:16,color:'#888',fontSize:13}}>{SETTINGS_TEXT[lang].appVersion} - 1.0.0</div>
-</div></div>);
-
-const LegalPage = ({onBack}) => (<div style={{maxWidth:800,margin:'0 auto',padding:20,lineHeight:1.7,background:'#fff',minHeight:'100vh'}}><button onClick={onBack} style={{background:'#007A6E',color:'#fff',border:'none',padding:'8px 16px',borderRadius:99}}>← Retour</button><h1>GO TRANSFER - Tamraght - Agadir</h1><p>Dernière mise à jour : Décembre 2026</p><h2>1. Mentions Légales</h2><p>Éditeur: GO TRANSFER - Auto-Entrepreneur / Gérant: [Votre Nom] / Adresse: Tamraght - Agadir / Email: [Votre Email] / Tél: [Votre Numéro] / ICE: [Votre ICE] / Hébergeur: Vercel Inc. / Activité: Autres transports terrestres de voyageurs - Tamraght - Taghazout - Agadir - Aéroport Al Massira</p><h2>2. CGV</h2><p>Prix ONDA - Commission chauffeur 15% / Annulation +60 min uniquement / 2 annulations / jour = banni 1 mois / Fidélité 10 points = 1 course gratuite Agadir Centre / Code GO20 = -20 DH 1ère course</p><h2>3. Confidentialité</h2><p>Données - nom, téléphone, destination, GPS - utilisées uniquement pour la réservation / Jamais vendues / Loi 09-08 Maroc / Conservation 1 an</p><h2>4. Retour / Remboursement</h2><p>Client: Chauffeur annule +60 min = 100% remboursé / Chauffeur: Annule +60 min = 15% remboursé sous 48h / -60 min = 15% perdu / Demande par 【entity-WhatsApp¦canonical_name=WhatsApp】 / Email avec code GO-XXXXX</p></div>);
-
-const ChatBox = ({t, bookingId, sender}) => { const [msgs,setMsgs] = useState([]); const [input,setInput] = useState(''); useEffect(()=>{ if(!bookingId) return; supabase.from('messages').select('*').eq('booking_id',bookingId).order('created_at').then(({data})=>setMsgs(data||[])); const ch = supabase.channel('chat-'+bookingId).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`booking_id=eq.${bookingId}`},p=>setMsgs(m=>[...m,p.new])).subscribe(); return ()=>supabase.removeChannel(ch); },[bookingId]); const send = async()=>{ if(!input.trim()) return; await supabase.from('messages').insert({booking_id:bookingId,sender,text:input}); setInput(''); }; return <div style={{...CARD}}><b>💬 {t.chat}</b><div style={{maxHeight:180,overflowY:'auto',marginTop:10}}>{msgs.map((m,i)=><div key={i} style={{textAlign:m.sender===sender?'right':'left',margin:'6px 0'}}><span style={{background:m.sender===sender?TEAL:'#EEE',color:m.sender===sender?'#fff':'#000',padding:'6px 12px',borderRadius:14,display:'inline-block'}}>{m.text}</span></div>)}</div><div style={{display:'flex',gap:8,marginTop:10}}><input value={input} onChange={e=>setInput(e.target.value)} placeholder={t.typeMsg} style={{flex:1,padding:10,borderRadius:12,border:'1px solid #DDD'}}/><button onClick={send} style={{background:TEAL,color:'#fff',border:'none',padding:'10px 16px',borderRadius:12}}>{t.sendMsg}</button></div></div>; };
-
-const RatingModal = ({t, booking, onClose, onSubmit}) => { const [stars,setStars] = useState(5); const [comment,setComment] = useState(''); return <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}><div style={{background:'#fff',borderRadius:20,padding:20,width:'100%',maxWidth:360,textAlign:'center'}}><h3>{t.rateDriver}</h3><div style={{fontSize:36}}>{[1,2,3,4,5].map(s=><span key={s} onClick={()=>setStars(s)} style={{cursor:'pointer',color:s<=stars?'#FFD700':'#DDD'}}>★</span>)}</div><textarea value={comment} onChange={e=>setComment(e.target.value)} placeholder={t.comment} style={{width:'100%',padding:10,borderRadius:12,border:'1px solid #DDD',marginTop:12, minHeight:60}}/><button onClick={()=>onSubmit(stars,comment)} style={{width:'100%',padding:12,background:TEAL,color:'#fff',border:'none',borderRadius:12,marginTop:12,fontWeight:800}}>{t.submitRating}</button><button onClick={onClose} style={{width:'100%',padding:10,background:'transparent',border:'none',marginTop:6}}>{t.closeBtn}</button></div></div>; };
-
-const printInvoice = (b) => { const w = window.open('','','width=600,height=600'); w.document.write(`<h1>GO TRANSFER - Facture</h1><p>Code: ${b.track_code||b.id}</p><p>Date: ${b.travel_date} ${b.travel_time||''}</p><p>De: ${b.pickup} → À: ${b.dropoff}</p><p>Prix: ${b.price} DH</p><p>Commission 15%: ${Math.round(b.price*0.15)} DH</p><p>Merci - Tamraght - Agadir</p>`); w.document.close(); w.print(); };
-// ============ APP - COMPLET - مصحح ============
-function App(){
-  const [showSplash,setShowSplash]=useState(true); const [showSettings,setShowSettings]=useState(false); const [showLegal,setShowLegal]=useState(false);
-  const [showWelcome,setShowWelcome]=useState(true); const [lang,setLang]=useState(()=>localStorage.getItem('go_lang')||getPhoneLang()); const t = LANGS[lang]||LANGS.fr;
-  const [mode,setMode]=useState('rider');
-  const [pickup,setPickup]=useState('Tamraght'); const [dropoff,setDropoff]=useState('Agadir'); const [name,setName]=useState(''); const [phone,setPhone]=useState('');
-  const [travelDate,setTravelDate]=useState(''); const [travelTime,setTravelTime]=useState('09:00'); const [riders,setRiders]=useState(1);
-  const [myBooking,setMyBooking]=useState(null); const [trackCode,setTrackCode]=useState(''); const [driverPos,setDriverPos]=useState(null); const [riderPos,setRiderPos]=useState(null);
-  const [driverEmail,setDriverEmail]=useState(''); const [driverPass,setDriverPass]=useState(''); const [driverUser,setDriverUser]=useState(null); const [driverBookings,setDriverBookings]=useState([]);
-  const [isSignup,setIsSignup]=useState(false); const [installPrompt,setInstallPrompt]=useState(null); const [isInstalled,setIsInstalled]=useState(false); const [installStep,setInstallStep]=useState(0);
-  const [userPos,setUserPos]=useState(null); const [userArea,setUserArea]=useState(''); const [notifyNew,setNotifyNew]=useState(true); const [lastBookingCount,setLastBookingCount]=useState(0);
-  const [riderBookings,setRiderBookings]=useState(()=>JSON.parse(localStorage.getItem('go_rider_bookings')||'[]'));
-  const [banUntil,setBanUntil]=useState(()=>localStorage.getItem('go_ban_until')||''); const [showRules,setShowRules]=useState(false);
-  const [otpCode,setOtpCode]=useState(''); const [otpInput,setOtpInput]=useState(''); const [phoneVerified,setPhoneVerified]=useState(false); const [showOtpModal,setShowOtpModal]=useState(false);
-  const [driverFullName,setDriverFullName]=useState(''); const [driverPhone,setDriverPhone]=useState(''); const [driverCIN,setDriverCIN]=useState(''); const [driverLicense,setDriverLicense]=useState('');
-  const [driverVehicle,setDriverVehicle]=useState('Dacia Logan'); const [driverVehicleCustom,setDriverVehicleCustom]=useState(''); const [driverColor,setDriverColor]=useState('Blanc'); const [driverPlate,setDriverPlate]=useState(''); const [driverCity,setDriverCity]=useState('Agadir');
-  const [promoCode,setPromoCode]=useState(''); const [promoDiscount,setPromoDiscount]=useState(0); const [offerPrice,setOfferPrice]=useState(''); const [driverOfferPrice,setDriverOfferPrice]=useState('');
-  const [riderPoints,setRiderPoints]=useState(()=>Number(localStorage.getItem('go_points')||0)); const [useFreeRide,setUseFreeRide]=useState(false);
-  const [cinFile,setCinFile]=useState(null); const [licenseFile,setLicenseFile]=useState(null); const [carFile,setCarFile]=useState(null);
-  const [driverStatus,setDriverStatus]=useState(()=>localStorage.getItem('go_driver_status')||'pending'); const [showChat,setShowChat]=useState(false); const [showRating,setShowRating]=useState(false);
-  const [driverRatings,setDriverRatings]=useState([]); const [notify,setNotify]=useState(true);
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  const basePrice = getPrice(pickup,dropoff); const finalPrice = useFreeRide ? 0 : Math.max(0, basePrice - promoDiscount); const displayPrice = offerPrice ? Number(offerPrice) : finalPrice; const currentPrice = displayPrice;
-
-  useEffect(()=>{ const tm=setTimeout(()=>setShowSplash(false),3600); return ()=>clearTimeout(tm); },[]);
-  useEffect(()=>{ localStorage.setItem('go_lang',lang); },[lang]);
-  useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session?.user){ setDriverUser(data.session.user); loadDriverBookings(data.session.user.id); } }); },[]);
-  useEffect(()=>{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ const pos=[p.coords.latitude,p.coords.longitude]; setUserPos(pos); let best='Agadir',bd=9999; Object.entries(COORDS).forEach(([k,v])=>{ const d=Math.hypot(v[0]-pos[0],v[1]-pos[1]); if(d<bd){bd=d;best=k;} }); setUserArea(best); setPickup(best); },{},{enableHighAccuracy:true}); } },[]);
-  useEffect(()=>{ const h1=(e)=>{ e.preventDefault(); setInstallPrompt(e); }; const h2=()=>setIsInstalled(true); window.addEventListener('beforeinstallprompt',h1); window.addEventListener('appinstalled',h2); return ()=>{ window.removeEventListener('beforeinstallprompt',h1); window.removeEventListener('appinstalled',h2); }; },[]);
-  // Notification chauffeur - مصحح - بلا Audio
-  useEffect(()=>{ if(!driverUser||!notifyNew) return; const iv=setInterval(async()=>{ const {data}=await supabase.from(COL_RIDERS).select('id').eq('status','Pending'); if(data && data.length>lastBookingCount){ if(lastBookingCount>0){ if(navigator.vibrate) navigator.vibrate([200,100,200]); alert(t.notify); } setLastBookingCount(data.length); } },5000); return ()=>clearInterval(iv); },[driverUser,lastBookingCount]);
-
-  const isBanned = banUntil && new Date(banUntil) > new Date();
-  const handleSendOTP = async()=>{ if(phone.length<9){ alert(t.fillAll); return; } if(isBanned){ alert(t.bannedMsg); return; } const code = String(Math.floor(1000+Math.random()*9000)); setOtpCode(code); setShowOtpModal(true); try{ await supabase.from('otp_codes').upsert({phone,code}); }catch(e){} alert(`${t.smsSent} - ${t.otpDemo}: ${code}`); };
-  const handleVerifyOTP = ()=>{ if(otpInput===otpCode){ setPhoneVerified(true); setShowOtpModal(false); alert(t.phoneVerified); } else alert(t.codeWrong); };
-  const handleApplyPromo = ()=>{ if(promoCode.toUpperCase()==='GO20'){ setPromoDiscount(20); alert(t.promoApplied); } else { setPromoDiscount(0); alert(t.promoWrong); } };
-
-  const doBook = async()=>{
-    setShowRules(false); if(!phoneVerified){ alert(t.enterCodeLabel); return; } if(isBanned){ alert(t.bannedMsg); return; } if(!name||!phone||!travelDate){ alert(t.fillAll); return; }
-    const code = 'GO-'+Math.floor(1000+Math.random()*9000); const priceToUse = currentPrice;
-    // بلا CMI - غير Cash
-    const {data,error} = await supabase.from(COL_RIDERS).insert({pickup,dropoff,rider_name:name,rider_phone:phone,travel_date:travelDate,travel_time:travelTime,riders,price:priceToUse,status:'Pending',track_code:code,pay_method:'cash'}).select().single();
-    if(error){ alert(error.message); return; }
-    const nb = {id:data?.id||Date.now(),pickup,dropoff,travel_date:travelDate,travel_time:travelTime,price:priceToUse,status:'Pending',track_code:code,pay_method:'cash'};
-    setMyBooking(nb); const nbList=[nb,...riderBookings]; setRiderBookings(nbList); localStorage.setItem('go_rider_bookings',JSON.stringify(nbList));
-    const np = riderPoints+1; setRiderPoints(np); localStorage.setItem('go_points',String(np)); if(useFreeRide) { const rem=np-10; setRiderPoints(rem); localStorage.setItem('go_points',String(rem)); setUseFreeRide(false); }
-    alert(`${t.bookingSent} - ${t.code}: ${code}`); setMode('track'); setTrackCode(code);
-  };
-  const handleBook = (e)=>{ e?.preventDefault(); if(!phoneVerified){ alert(t.enterCodeLabel); return; } if(isBanned){ alert(t.bannedMsg); return; } if(!name||!phone||!travelDate){ alert(t.fillAll); return; } setShowRules(true); };
-  const handleCancelRider = async()=>{ if(!myBooking) return; if(!canCancelNow(myBooking.travel_date,myBooking.travel_time)){ alert(t.cannotCancel); return; } if(!confirm(t.cancelConfirm)) return; await supabase.from(COL_RIDERS).update({status:'Cancelled'}).eq('id',myBooking.id); setMyBooking(null); const filt=riderBookings.filter(b=>b.id!==myBooking.id); setRiderBookings(filt); localStorage.setItem('go_rider_bookings',JSON.stringify(filt)); alert(t.cancelDone); };
-  const handleTrack = async()=>{ if(!trackCode){ alert(t.fillAll); return; } const {data}=await supabase.from(COL_RIDERS).select('*').eq('track_code',trackCode).single(); if(!data){ alert(t.codeWrong); return; } if(!isTrackingAllowed(data.travel_date,data.travel_time)){ alert(`${t.trackingWillStart} ${data.travel_date} ${data.travel_time}`); return; } setMyBooking(data); setMode('track'); const {data:loc}=await supabase.from('driver_locations').select('*').eq('booking_id',data.id).order('created_at',{ascending:false}).limit(1).single(); if(loc) setDriverPos([loc.lat,loc.lng]); };
-
-  useEffect(()=>{ if(mode!=='track'||!myBooking) return; if(!isTrackingAllowed(myBooking.travel_date,myBooking.travel_time)) return; const iv=setInterval(async()=>{ const {data}=await supabase.from('driver_locations').select('*').eq('booking_id',myBooking.id).order('created_at',{ascending:false}).limit(1).single(); if(data) setDriverPos([data.lat,data.lng]); },5000); return ()=>clearInterval(iv); },[mode,myBooking]);
-
-  const handleDriverAuth = async()=>{
-    if(isSignup){
-      if(!driverFullName||!driverCIN||!driverLicense||!driverPlate){ alert(t.fillAll); return; } if(!driverEmail||!driverPass){ alert(t.fillAll); return; }
-      const {data,error}=await supabase.auth.signUp({email:driverEmail,password:driverPass}); if(error){ alert(error.message); return; }
-      let cinUrl='',licUrl='',carUrl=''; if(cinFile) cinUrl=await uploadDriverDoc(cinFile,data.user.id,'cin'); if(licenseFile) licUrl=await uploadDriverDoc(licenseFile,data.user.id,'license'); if(carFile) carUrl=await uploadDriverDoc(carFile,data.user.id,'car');
-      const profile={full_name:driverFullName,phone:driverPhone,cin:driverCIN,license:driverLicense,plate:driverPlate,vehicle:driverVehicle==='Autre'?driverVehicleCustom:driverVehicle,color:driverColor,city:driverCity,cin_url:cinUrl,license_url:licUrl,car_url:carUrl,status:'pending'};
-      localStorage.setItem('go_driver_profile',JSON.stringify(profile)); localStorage.setItem('go_driver_status','pending'); setDriverStatus('pending'); setDriverUser(data.user); loadDriverBookings(data.user.id); alert(t.pendingVerify);
-    } else {
-      const {data,error}=await supabase.auth.signInWithPassword({email:driverEmail,password:driverPass}); if(error){ alert(t.codeWrong); return; } setDriverUser(data.user); loadDriverBookings(data.user.id);
-    }
-  };
-  const loadDriverBookings = async(uid)=>{ const {data}=await supabase.from(COL_RIDERS).select('*').in('status',['Pending','Accepted']).order('created_at',{ascending:false}); if(data) setDriverBookings(data.filter(b=>b.status==='Pending'||b.driver_id===uid)); const {data:ratings}=await supabase.from('driver_ratings').select('*').eq('driver_id',uid); if(ratings) setDriverRatings(ratings); };
-  const handlePayCommission = async(b)=>{ const comm=getCommission(b.price); if(!confirm(`${t.commission}: ${comm} DH - ${t.pay}`)) return; const {error}=await supabase.from(COL_RIDERS).update({status:'Accepted',driver_id:driverUser.id,commission_paid:true}).eq('id',b.id); if(error){ alert(error.message); return; } alert(t.accepted); loadDriverBookings(driverUser.id); };
-  const handleCancelDriver = async(b)=>{ const mins=minutesUntilTrip(b.travel_date,b.travel_time); if(mins<=60){ if(!confirm(t.driverCancelLate)) return; await supabase.from(COL_RIDERS).update({status:'Cancelled',commission_paid:false}).eq('id',b.id); alert(t.driverCancelLateDone); } else { if(!confirm(t.driverCancelEarly)) return; await supabase.from(COL_RIDERS).update({status:'Cancelled',commission_paid:true}).eq('id',b.id); alert(t.driverCancelEarlyDone); } loadDriverBookings(driverUser.id); };
-  const handleShareDriverLocation = ()=>{ if(!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(async p=>{ const pos=[p.coords.latitude,p.coords.longitude]; setDriverPos(pos); const b=driverBookings.find(x=>x.status==='Accepted'); if(b) await supabase.from('driver_locations').upsert({booking_id:b.id,driver_id:driverUser.id,lat:pos[0],lng:pos[1]}); alert(t.sharingNow); }); };
-  const handleShareRiderLocation = ()=>{ if(!navigator.geolocation||!myBooking) return; navigator.geolocation.getCurrentPosition(async p=>{ const pos=[p.coords.latitude,p.coords.longitude]; setRiderPos(pos); await supabase.from('customer_locations').upsert({booking_id:myBooking.id,lat:pos[0],lng:pos[1]}); alert(t.sharingNow); }); };
-  const handleSubmitRating = async(stars,comment)=>{ if(!myBooking) return; await supabase.from('driver_ratings').insert({booking_id:myBooking.id,driver_id:myBooking.driver_id,stars,comment}); setShowRating(false); alert(t.submitRating); };
-
-  if(showSplash) return <Splash t={t} lang={lang}/>;
-  if(showLegal) return <LegalPage onBack={()=>setShowLegal(false)}/>;
-  if(showWelcome) return <Welcome t={t} lang={lang} onRider={()=>{setShowWelcome(false); setMode('rider');}} onDriver={()=>{setShowWelcome(false); setMode('driver');}} onHasAccount={()=>{setShowWelcome(false); setMode('driver');}} onOpenSettings={()=>setShowSettings(true)} />;
-
-  return (<div style={{minHeight:'100vh',background:BG,maxWidth:480,margin:'0 auto',paddingBottom:30}}>
-    <div style={{position:'relative'}}><SunsetBG/>
-      <button onClick={()=>setShowSettings(true)} style={{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:12,background:'rgba(0,60,55,0.28)',color:'#fff',border:'none',fontSize:20}}>☰</button>
-      <div style={{position:'absolute',top:16,right:16,fontSize:22}}>🚕</div>
-      <div style={{position:'absolute',bottom:10,left:0,right:0,textAlign:'center',color:'#fff',fontWeight:900,fontSize:22}}>GO TRANSFER</div>
-    </div>
-    <div style={{display:'flex',gap:10,padding:'12px 16px'}}><button onClick={()=>setMode('rider')} style={{flex:1,padding:12,borderRadius:14,background:mode==='rider'?DARK:'#fff',color:mode==='rider'?'#fff':DARK,border:'1px solid #DDD',fontWeight:800}}>🧳 {MODE_LABELS[lang].rider}</button><button onClick={()=>setMode('driver')} style={{flex:1,padding:12,borderRadius:14,background:mode==='driver'?DARK:'#fff',color:mode==='driver'?'#fff':DARK,border:'1px solid #DDD',fontWeight:800}}>🚕 {MODE_LABELS[lang].driver}</button></div>
-
-    {mode==='rider' && (<>
-      <div style={CARD}><h3>{t.riderTitle}</h3><p style={{color:'#666',fontSize:13}}>{t.riderSub}</p>
-        <label>De / من</label><select value={pickup} onChange={e=>setPickup(e.target.value)} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',margin:'6px 0 12px'}}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
-        <label>À / إلى</label><select value={dropoff} onChange={e=>setDropoff(e.target.value)} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',margin:'6px 0 12px'}}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
-        <input value={name} onChange={e=>setName(e.target.value)} placeholder={t.name} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:10}}/>
-        <div style={{display:'flex',gap:8}}><input value={phone} onChange={e=>setPhone(e.target.value)} placeholder={t.phone} style={{flex:1,padding:12,borderRadius:12,border:'1px solid #DDD'}}/><button onClick={handleSendOTP} style={{background:TEAL,color:'#fff',border:'none',padding:'0 14px',borderRadius:12,fontWeight:700}}>{t.sendCode}</button></div>
-        <div style={{display:'flex',gap:8,marginTop:10}}><input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)} style={{flex:1,padding:12,borderRadius:12,border:'1px solid #DDD'}}/><input type="time" value={travelTime} onChange={e=>setTravelTime(e.target.value)} style={{flex:1,padding:12,borderRadius:12,border:'1px solid #DDD'}}/></div>
-        <div style={{marginTop:12,display:'flex',justifyContent:'space-between',alignItems:'center'}}><b>{t.totalPrice}: {currentPrice} DH</b><span style={{color:'#FF6B35',fontWeight:800}}>⭐ {riderPoints} pts</span></div>
-        <div style={{display:'flex',gap:8,marginTop:10}}><input value={promoCode} onChange={e=>setPromoCode(e.target.value)} placeholder={t.promoLabel} style={{flex:1,padding:10,borderRadius:12,border:'1px solid #DDD'}}/><button onClick={handleApplyPromo} style={{background:'#FFD700',border:'none',padding:'0 14px',borderRadius:12,fontWeight:800}}>OK</button></div>
-        {riderPoints>=10 && <label style={{display:'flex',gap:8,marginTop:10,alignItems:'center'}}><input type="checkbox" checked={useFreeRide} onChange={e=>setUseFreeRide(e.target.checked)}/> {t.freeRide} (10 pts)</label>}
-        <div style={{display:'flex',gap:8,marginTop:12}}><button style={{flex:1,padding:10,borderRadius:12,border:'none',background:DARK,color:'#fff',fontWeight:700}}>💵 {t.payCash}</button></div>
-        <button onClick={handleBook} style={{width:'100%',padding:14,borderRadius:14,background:DARK,color:'#fff',border:'none',fontWeight:800,fontSize:16,marginTop:12}}>{t.reserve} - {currentPrice} DH</button>
-        <div style={{fontSize:12,color:'#888',marginTop:8}}>{t.cancelInfo}</div>
-      </div>
-      <MapView center={userPos} />
-      <div style={CARD}><h3>{t.trackTitle}</h3><div style={{display:'flex',gap:8}}><input value={trackCode} onChange={e=>setTrackCode(e.target.value)} placeholder={t.trackCodeLabel} style={{flex:1,padding:12,borderRadius:12,border:'1px solid #DDD'}}/><button onClick={handleTrack} style={{background:TEAL,color:'#fff',border:'none',padding:'0 16px',borderRadius:12,fontWeight:700}}>{t.follow}</button></div>
-        {myBooking && <div style={{marginTop:12,background:'#F9F9F9',padding:12,borderRadius:12}}><b>{myBooking.pickup} → {myBooking.dropoff}</b><div style={{fontSize:13,color:'#666'}}>{myBooking.travel_date} - {myBooking.travel_time} • {myBooking.price} DH • {myBooking.status}</div><div style={{fontSize:13}}>Code: <b>{myBooking.track_code}</b> • 💵 Cash</div><div style={{display:'flex',gap:8,marginTop:10}}><button onClick={handleShareRiderLocation} style={{flex:1,padding:10,borderRadius:10,background:TEAL,color:'#fff',border:'none'}}>📍 {t.shareRider}</button><button onClick={()=>setShowChat(!showChat)} style={{flex:1,padding:10,borderRadius:10,background:'#EEE',border:'none'}}>💬 {t.chat}</button></div><div style={{display:'flex',gap:8,marginTop:8}}><button onClick={handleCancelRider} style={{flex:1,padding:10,borderRadius:10,background:'#FFECEC',color:'#D00',border:'none'}}>{t.cancelBtn}</button><button onClick={()=>printInvoice(myBooking)} style={{flex:1,padding:10,borderRadius:10,background:'#FFF3C4',border:'none'}}>🧾 {t.invoice}</button><button onClick={()=>setShowRating(true)} style={{flex:1,padding:10,borderRadius:10,background:'#FFE88A',border:'none'}}>⭐ {t.rating}</button></div></div>}
-      </div>
-      {myBooking && showChat && <ChatBox t={t} bookingId={myBooking.id} sender="rider" />}
-      <div style={CARD}><h3>{t.myBookings}</h3>{riderBookings.length===0?<p style={{color:'#888'}}>{t.noOrder}</p>:riderBookings.slice(0,5).map(b=><div key={b.id} style={{padding:'10px 0',borderBottom:'1px solid #EEE',display:'flex',justifyContent:'space-between'}}><span>{b.pickup} → {b.dropoff}</span><span>{b.price} DH • {b.status}</span></div>)}</div>
-    </>)}
-
-    {mode==='track' && (<><div style={CARD}><h3>{t.trackTitle}</h3><b>{myBooking?.pickup} → {myBooking?.dropoff}</b><div>{myBooking?.travel_date} - {myBooking?.travel_time} • {myBooking?.price} DH</div><div style={{marginTop:10}}>Code: <b>{myBooking?.track_code}</b></div><div style={{display:'flex',gap:8,marginTop:10}}><button onClick={handleShareRiderLocation} style={{flex:1,padding:10,background:TEAL,color:'#fff',border:'none',borderRadius:10}}>📍 {t.shareRider}</button><button onClick={()=>setShowChat(!showChat)} style={{flex:1,padding:10,background:'#EEE',border:'none',borderRadius:10}}>💬 {t.chat}</button></div></div><MapView center={driverPos||userPos} />{myBooking&&showChat&&<ChatBox t={t} bookingId={myBooking.id} sender="rider"/>}</>)}
-
-    {mode==='driver' && (<>
-      {!driverUser ? <div style={CARD}><h3>{t.driverTitle}</h3>
-        {isSignup && <><input value={driverFullName} onChange={e=>setDriverFullName(e.target.value)} placeholder={t.driverFullName} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/><input value={driverPhone} onChange={e=>setDriverPhone(e.target.value)} placeholder={t.driverPhone} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/><input value={driverCIN} onChange={e=>setDriverCIN(e.target.value)} placeholder={t.driverCIN} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/><input value={driverLicense} onChange={e=>setDriverLicense(e.target.value)} placeholder={t.driverLicense} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/><input value={driverPlate} onChange={e=>setDriverPlate(e.target.value)} placeholder={t.driverPlate} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/>
-        <div style={{background:'#FFF8E1',padding:12,borderRadius:12,marginBottom:10}}><b>📷 {t.verifyDocs}</b><div style={{fontSize:13,marginTop:8}}>{t.cinPhoto}<input type="file" accept="image/*" onChange={e=>setCinFile(e.target.files[0])} style={{display:'block',margin:'4px 0 8px'}}/>{t.licensePhoto}<input type="file" accept="image/*" onChange={e=>setLicenseFile(e.target.files[0])} style={{display:'block',margin:'4px 0 8px'}}/>{t.carPhoto}<input type="file" accept="image/*" onChange={e=>setCarFile(e.target.files[0])} style={{display:'block',margin:'4px 0'}}/></div></div>
-        <select value={driverVehicle} onChange={e=>setDriverVehicle(e.target.value)} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}><option>Dacia Logan</option><option>Dacia Sandero</option><option>Renault Clio</option><option>Hyundai i10</option><option value="Autre">Autre</option></select>{driverVehicle==='Autre'&&<input value={driverVehicleCustom} onChange={e=>setDriverVehicleCustom(e.target.value)} placeholder={t.vehicleCustomPlaceholder} style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/>}</>}
-        <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:8}}/><input type="password" value={driverPass} onChange={e=>setDriverPass(e.target.value)} placeholder="Mot de passe" style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',marginBottom:10}}/>
-        <button onClick={handleDriverAuth} style={{width:'100%',padding:14,background:DARK,color:'#fff',border:'none',borderRadius:14,fontWeight:800}}>{isSignup?t.signup:t.login}</button><button onClick={()=>setIsSignup(!isSignup)} style={{width:'100%',padding:10,background:'transparent',border:'none',color:TEAL,marginTop:6}}>{isSignup?t.login:t.createAccount}</button></div>
-      : <><div style={CARD}><div style={{display:'flex',justifyContent:'space-between'}}><b>{t.dashboard}</b><button onClick={()=>loadDriverBookings(driverUser.id)} style={{background:TEAL,color:'#fff',border:'none',padding:'6px 12px',borderRadius:99}}>{t.refresh}</button></div><div style={{marginTop:8}}>{t.hello} {driverFullName||driverEmail} • ⭐ {getAvgRating(driverRatings)} • {driverStatus==='pending'?t.pendingVerify:driverStatus==='verified'?t.verified:t.pendingVerify}</div><div style={{marginTop:8,fontSize:13,color:'#666'}}>{t.coursesAccepted}: {driverBookings.filter(b=>b.status==='Accepted').length} • {t.totalEarned}: {driverBookings.filter(b=>b.status==='Accepted').reduce((s,b)=>s+b.price,0)} DH</div><button onClick={handleShareDriverLocation} style={{width:'100%',padding:12,background:TEAL,color:'#fff',border:'none',borderRadius:12,marginTop:10,fontWeight:700}}>📍 {t.shareDriver}</button><button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{width:'100%',padding:10,background:'#EEE',border:'none',borderRadius:12,marginTop:8}}>{t.logout}</button></div>
-      <div style={CARD}><b>{t.incoming} ({driverBookings.length})</b>{driverBookings.length===0?<p style={{color:'#888'}}>{t.noOrder}</p>:driverBookings.map(b=>{
-        const dist = (Math.random()*15+2).toFixed(1); const mins = Math.round(dist*2+5);
-        return <div key={b.id} style={{border:'1px solid #EEE',borderRadius:16,padding:12,marginTop:12}}>
-          <div style={{display:'flex',gap:10,alignItems:'center'}}><div style={{width:44,height:44,borderRadius:'50%',background:'#E0F7F5',display:'flex',alignItems:'center',justifyContent:'center',fontSize:20}}>👤</div><div><b>{b.rider_name||t.clientLabel}</b><div style={{fontSize:12,color:'#666'}}>🚕 {b.driver_vehicle||'Dacia Logan'} • ⭐ {getAvgRating(driverRatings)}</div></div><span style={{marginLeft:'auto',fontSize:12,background:'#FFF3C4',padding:'4px 8px',borderRadius:99}}>💵 Cash</span></div>
-          <div style={{display:'flex',gap:12,marginTop:10,fontSize:13}}><span><b>{b.price} DH</b></span><span>📍 {dist} km</span><span>⏱ {mins} min</span><span>{b.travel_date} {b.travel_time}</span></div>
-          <div style={{fontWeight:700,marginTop:6}}>{b.pickup} → {b.dropoff}</div><div style={{fontSize:12,color:'#888'}}>{b.rider_phone?.slice(0,4)}**** • {b.riders||1} {PWORD_PLURAL}</div>
-          <div style={{display:'flex',gap:8,marginTop:10}}><input value={driverOfferPrice} onChange={e=>setDriverOfferPrice(e.target.value)} placeholder={t.offerLabel} style={{flex:1,padding:10,borderRadius:10,border:'1px solid #DDD'}}/><button onClick={()=>{ if(driverOfferPrice) alert(`${t.driverOffer}: ${driverOfferPrice} DH`); }} style={{background:'#FFD700',border:'none',padding:'0 12px',borderRadius:10,fontWeight:700}}>{t.counterOffer}</button></div>
-          <div style={{display:'flex',gap:8,marginTop:8}}><button onClick={()=>handlePayCommission(b)} style={{flex:1,padding:12,background:TEAL,color:'#fff',border:'none',borderRadius:12,fontWeight:800}}>{t.acceptOffer} • {getCommission(b.price)} DH</button><button onClick={()=>handleCancelDriver(b)} style={{padding:'0 14px',background:'#FFECEC',color:'#D00',border:'none',borderRadius:12}}>{t.cancelBtn}</button></div>
-        </div>; })}</div>
-      </>}
-    </>)}
-
-    {!isInstalled && <button onClick={()=>setInstallStep(1)} style={{display:'flex',alignItems:'center',gap:8,margin:'16px',padding:12,background:'#FFF3C4',border:'none',borderRadius:14,fontWeight:800}}>⬇️ {t.installNow}</button>}
-    {showSettings && <SettingsMenu t={t} lang={lang} setLang={setLang} onClose={()=>setShowSettings(false)} onLegal={()=>{setShowSettings(false); setShowLegal(true);}} points={riderPoints} notify={notify} setNotify={setNotify} />}
-    {showOtpModal && <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}><div style={{background:'#fff',borderRadius:20,padding:20,width:'100%',maxWidth:340,textAlign:'center'}}><h3>{t.enterCodeLabel}</h3><p style={{color:'#888'}}>{t.smsSent} - {t.otpDemo}: <b>{otpCode}</b></p><input value={otpInput} onChange={e=>setOtpInput(e.target.value)} placeholder="1234" style={{width:'100%',padding:12,borderRadius:12,border:'1px solid #DDD',textAlign:'center',fontSize:20,letterSpacing:4}}/><button onClick={handleVerifyOTP} style={{width:'100%',padding:12,background:TEAL,color:'#fff',border:'none',borderRadius:12,marginTop:12,fontWeight:800}}>{t.verifyCode}</button><button onClick={()=>setShowOtpModal(false)} style={{width:'100%',padding:10,background:'transparent',border:'none',marginTop:6}}>{t.closeBtn}</button></div></div>}
-    {showRules && <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}><div style={{background:'#fff',borderRadius:20,padding:20,width:'100%',maxWidth:360}}><h3>{t.rulesTitle}</h3><p>• {t.rules1}</p><p>• {t.rules2}</p><p>• {t.rules3}</p><button onClick={doBook} style={{width:'100%',padding:12,background:TEAL,color:'#fff',border:'none',borderRadius:12,fontWeight:800}}>{t.rulesAccept}</button><button onClick={()=>setShowRules(false)} style={{width:'100%',padding:10,background:'transparent',border:'none',marginTop:6}}>{t.rulesDecline}</button></div></div>}
-    {showRating && <RatingModal t={t} booking={myBooking} onClose={()=>setShowRating(false)} onSubmit={handleSubmitRating} />}
-    {installStep>0 && <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}><div style={{background:'#fff',borderRadius:20,padding:20,width:'100%',maxWidth:340,textAlign:'center'}}><h3>{t.installNow}</h3><p>{t.installDesc}</p><p style={{fontSize:13,color:'#666'}}>{isIOS?t.shareStep:t.installMenu} → {t.addHome}</p><button onClick={()=>{ if(installPrompt) installPrompt.prompt(); setInstallStep(0); }} style={{width:'100%',padding:12,background:DARK,color:'#fff',border:'none',borderRadius:12,fontWeight:800}}>{t.installBtn}</button><button onClick={()=>setInstallStep(0)} style={{width:'100%',padding:10,background:'transparent',border:'none',marginTop:6}}>{t.notNow}</button></div></div>}
-  </div>);
+function makePinIcon(color = "#00C2A8", emoji = "") {
+  return L.divIcon({
+    className: "",
+    iconSize: [46, 56],
+    iconAnchor: [23, 54],
+    popupAnchor: [0, -52],
+    html: <div style="width:46px;height:46px;background:${color};border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,0.35);border:2px solid white;"><div style="width:20px;height:20px;background:white;border-radius:50%;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:14px;">${emoji}</div></div>
+  });
 }
+const PIN_TEAL = () => makePinIcon("#00C2A8", "");
+const PIN_ORANGE = () => makePinIcon("#FF6B35", "");
+const PIN_CAR = () => makePinIcon("#2E7DFF", "🚗");
+
+function ClientIcon({ active }) {
+  return (
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "walkMove 1s ease-in-out infinite" : "walkMove 1.8s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🧳</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>Client</span>
+    </span>
+  );
+}
+function DriverIcon({ active }) {
+  return (
+    <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+      <span style={{ fontSize: 26, lineHeight: 1, display: "inline-block", animation: active ? "driveMove 1.2s ease-in-out infinite" : "driveMove 2s ease-in-out infinite", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))" }}>🚕</span>
+      <span style={{ fontSize: 11, fontWeight: 900, color: "white", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>Chauffeur</span>
+    </span>
+  );
+}
+function InstallIcon() {
+  return (
+    <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22 }}>
+      <span style={{ position: "absolute", inset: 0, borderRadius: 50, background: "#FF6B35", animation: "pulseRing 1.6s infinite" }} />
+      <span style={{ position: "relative", width: 20, height: 20, borderRadius: 50, background: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, animation: "bounceArrow 1s infinite" }}>⬇️</span>
+    </span>
+  );
+}
+
+function Flag({ code, size = 26 }) {
+  const w = size, h = Math.round(size * 0.7);
+  const base = { width: w, height: h, borderRadius: 4, overflow: "hidden", position: "relative", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.25)", border: "1px solid rgba(0,0,0,0.1)" };
+  if (code === "fr") return <div style={{ ...base, display: "flex" }}><div style={{ flex: 1, background: "#0055A4" }} /><div style={{ flex: 1, background: "white" }} /><div style={{ flex: 1, background: "#EF4135" }} /></div>;
+  if (code === "ar") return <div style={{ ...base, background: "#C1272D", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ fontSize: size * 0.55, color: "#006233", lineHeight: 1 }}>✦</div></div>;
+  if (code === "en") return <div style={{ ...base, background: "#012169" }}><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.2, marginTop: -h * 0.1, background: "white" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.2, marginLeft: -w * 0.1, background: "white" }} /><div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: h * 0.12, marginTop: -h * 0.06, background: "#C8102E" }} /><div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: w * 0.12, marginLeft: -w * 0.06, background: "#C8102E" }} /></div>;
+  if (code === "de") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#000" }} /><div style={{ flex: 1, background: "#DD0000" }} /><div style={{ flex: 1, background: "#FFCE00" }} /></div>;
+  if (code === "es") return <div style={{ ...base, display: "flex", flexDirection: "column" }}><div style={{ flex: 1, background: "#AA151B" }} /><div style={{ flex: 2, background: "#F1BF00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.35 }}>👑</div><div style={{ flex: 1, background: "#AA151B" }} /></div>;
+  return null;
+}
+
+const LANG_LIST = [
+  { code: "fr", label: "French" },
+  { code: "ar", label: "Arabic" },
+  { code: "en", label: "English" },
+  { code: "de", label: "Deutsch" },
+  { code: "es", label: "Español" },
+];
+
+const SLOGAN = {
+  fr: "✨ Votre Voyage, Notre Priorité",
+  ar: "✨ رحلتك هي الأولوية ديالنا",
+  en: "✨ Your Trip, Our Priority",
+  de: "✨ Ihre Reise, Unsere Priorität",
+  es: "✨ Tu Viaje, Nuestra Prioridad",
+};
+
+const LANGS = {
+  fr: { book: "🚕 Réserver sans compte", name: "Nom", phone: "Téléphone", reserve: "Réserver", trackTitle: "📍 Suivre ma course", follow: "Suivre mon chauffeur", driver: "Driver", client: "Client", suivi: "📍 Suivi", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Payer 15% & Accepter", driverTitle: "🚕 Compte Chauffeur", login: "Se connecter", signup: "Créer compte", noAccount: "Pas de compte ? Créer un compte", hasAccount: "Déjà un compte ? Se connecter", bookings: "Bookings", refresh: "🔄 Actualiser", noOrder: "Aucune commande", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareClient: "📍 Partager ma position avec le chauffeur", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "Commission", phoneHidden: "📱 Téléphone caché - غادي يبان غير ملي تخلص 15%", logout: "Déconnexion", driverArrive: "📍 Ton chauffeur arrive", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" },
+  ar: { book: "🚕 حجز بلا حساب", name: "الاسم", phone: "الهاتف", reserve: "حجز", trackTitle: "📍 تتبع الرحلة", follow: "تتبع السائق ديالي", driver: "Driver", client: "Client", suivi: "📍 التتبع", install: "INSTALL", code: "الكود GO-XXXXX", pay: "💳 خلص 15% و قبل", driverTitle: "🚕 حساب السائق", login: "دخول", signup: "خلق حساب", noAccount: "ما عندكش حساب ؟ خلق حساب", hasAccount: "عندك حساب ؟ دخول", bookings: "Bookings", refresh: "🔄 تحديث", noOrder: "لا توجد حجوزات", accepted: "✅ مقبولة من عندك", shareDriver: "📍 Share my location", shareClient: "📍 صيفط بلاصتي للسائق", trackingSoon: "⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق", trackingOn: "📍 التتبع بدا", commission: "العمولة", phoneHidden: "📱 الهاتف مخبي - غادي يبان غير ملي تخلص 15%", logout: "خروج", driverArrive: "📍 السائق ديالك جاي", distance: "🚕 المسافة", status: "الحالة", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" },
+  en: { book: "🚕 Book without account", name: "Name", phone: "Phone", reserve: "Book", trackTitle: "📍 Track my ride", follow: "Track my driver", driver: "Driver", client: "Client", suivi: "📍 Tracking", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 Pay 15% & Accept", driverTitle: "🚕 Driver Account", login: "Login", signup: "Create account", noAccount: "No account ? Create one", hasAccount: "Have account ? Login", bookings: "Bookings", refresh: "🔄 Refresh", noOrder: "No orders", accepted: "✅ Accepted by you", shareDriver: "📍 Share my location", shareClient: "📍 Share my location with driver", trackingSoon: "⏰ Tracking starts 10 min before trip", trackingOn: "📍 Tracking started", commission: "Commission", phoneHidden: "📱 Phone hidden - Will show after you pay 15%", logout: "Logout", driverArrive: "📍 Your driver is coming", distance: "🚕 Distance", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" },
+  de: { book: "🚕 Buchen ohne Konto", name: "Name", phone: "Telefon", reserve: "Buchen", trackTitle: "📍 Meine Fahrt verfolgen", follow: "Meinen Fahrer verfolgen", driver: "Driver", client: "Client", suivi: "📍 Verfolgung", install: "INSTALL", code: "Code GO-XXXXX", pay: "💳 15% zahlen & Annehmen", driverTitle: "🚕 Fahrerkonto", login: "Anmelden", signup: "Konto erstellen", noAccount: "Kein Konto ? Konto erstellen", hasAccount: "Schon ein Konto ? Anmelden", bookings: "Bookings", refresh: "🔄 Aktualisieren", noOrder: "Keine Bestellungen", accepted: "✅ Von dir akzeptiert", shareDriver: "📍 Share my location", shareClient: "📍 Meinen Standort mit Fahrer teilen", trackingSoon: "⏰ Tracking startet 10 Min vor der Fahrt", trackingOn: "📍 Tracking gestartet", commission: "Provision", phoneHidden: "📱 Telefon versteckt - Zeigt sich nach 15% Zahlung", logout: "Abmelden", driverArrive: "📍 Dein Fahrer kommt", distance: "🚕 Entfernung", status: "Status", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" },
+  es: { book: "🚕 Reservar sin cuenta", name: "Nombre", phone: "Teléfono", reserve: "Reservar", trackTitle: "📍 Seguir mi viaje", follow: "Seguir a mi conductor", driver: "Driver", client: "Client", suivi: "📍 Seguimiento", install: "INSTALL", code: "Código GO-XXXXX", pay: "💳 Pagar 15% y Aceptar", driverTitle: "🚕 Cuenta Conductor", login: "Iniciar sesión", signup: "Crear cuenta", noAccount: "¿Sin cuenta ? Crear una", hasAccount: "¿Ya tienes cuenta ? Iniciar sesión", bookings: "Bookings", refresh: "🔄 Actualizar", noOrder: "Sin pedidos", accepted: "✅ Aceptado por ti", shareDriver: "📍 Share my location", shareClient: "📍 Compartir mi ubicación con conductor", trackingSoon: "⏰ Seguimiento empieza 10 min antes del viaje", trackingOn: "📍 Seguimiento iniciado", commission: "Comisión", phoneHidden: "📱 Teléfono oculto - Se muestra después de pagar 15%", logout: "Cerrar sesión", driverArrive: "📍 Tu conductor viene", distance: "🚕 Distancia", status: "Estado", notify: "Notify me about new requests", dashboard: "Driver Dashboard", incoming: "Incoming Booking Requests", fare: "Fare", fee: "Fee" }
+};
+
+function isTrackingAllowed(booking){
+  if(!booking) return false;
+  const tripTime = new Date(booking.travel_date + "T" + booking.travel_time);
+  const now = new Date();
+  const diffMin = (tripTime - now) / 60000;
+  return diffMin <= 10 && diffMin >= -120;
+}
+
+function Splash() {
+  return (
+    <div style={{ height: "100vh", background: "#FFFBF2", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative", fontFamily: "system-ui" }}>
+      <style>{`
+        @keyframes drawG { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+        @keyframes pinDrop { 0% { transform: translateY(-120px) scale(0); opacity: 0; } 60% { transform: translateY(0) scale(1.2); opacity: 1; } 80% { transform: translateY(-12px) scale(1); } 100% { transform: translateY(0) scale(1); } }
+        @keyframes pinPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes letterUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; letter-spacing: 12px; } to { opacity: 1; letter-spacing: 6px; } }
+        @keyframes sparkle { 0%,100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+      `}</style>
+      <div style={{ position: "absolute", top: "28%", left: "22%", fontSize: 20, animation: "sparkle 1.2s 1.6s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "32%", right: "22%", fontSize: 16, animation: "sparkle 1.2s 2s infinite" }}>✨</div>
+      <div style={{ position: "absolute", top: "42%", left: "28%", fontSize: 14, animation: "sparkle 1.2s 1.8s infinite" }}>⭐</div>
+      <div style={{ position: "relative", width: 230, height: 230 }}>
+        <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
+          <defs>
+            <linearGradient id="gMy" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF8A00" />
+              <stop offset="35%" stopColor="#FFB627" />
+              <stop offset="65%" stopColor="#00C2A8" />
+              <stop offset="100%" stopColor="#0A2A4A" />
+            </linearGradient>
+          </defs>
+          <path d="M185 60 C 155 22, 95 18, 62 48 C 28 78, 26 132, 52 172 C 78 212, 138 222, 182 198 C 198 189, 208 175, 212 158 L 160 158 L 160 118 L 212 118"
+            stroke="url(#gMy)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"
+            style={{ strokeDasharray: 900, animation: "drawG 1.4s ease forwards" }} />
+          <path d="M175 70 C 150 40, 100 38, 74 62 C 48 86, 48 130, 72 162 C 96 194, 140 200, 172 182"
+            stroke="#FFB627" strokeWidth="2" opacity="0.5" strokeLinecap="round"
+            style={{ strokeDasharray: 600, animation: "drawG 1.4s 0.3s ease forwards" }} />
+        </svg>
+        <div style={{ position: "absolute", right: 18, bottom: 28, animation: "pinDrop 0.7s 1.3s both" }}>
+          <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: "#00C2A8", animation: "pinPulse 1.2s 2s infinite" }} />
+          <div style={{ width: 38, height: 38, background: "#00C2A8", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,194,168,0.4)" }}>
+            <div style={{ width: 14, height: 14, background: "white", borderRadius: "50%", transform: "rotate(45deg)" }} />
+          </div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 2, marginTop: -8 }}>
+        {"GO TRANSFER".split("").map((ch, i) => (
+          <span key={i} style={{ fontSize: 32, fontWeight: 900, color: "#0A2A4A", animation: letterUp 0.5s ${1.8 + i * 0.06}s both, letterSpacing: 1 }}>
+            {ch === " " ? "\u00A0" : ch}
+          </span>
+        ))}
+      </div>
+      <div style={{ marginTop: 6, fontSize: 11, fontWeight: 700, color: "#8A7A5A", animation: "fadeIn 0.8s 2.8s both" }}>— {SLOGAN.fr} —</div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, width: "200%", height: 70, display: "flex", animation: "waveMove 3s linear infinite" }}>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+        </svg>
+        <svg width="100%" height="70" viewBox="0 0 600 70" preserveAspectRatio="none" style={{ flexShrink: 0 }}>
+          <path d="M0 35 Q 75 0 150 35 T 300 35 T 450 35 T 600 35 V 70 H 0 Z" fill="#00C2A8" opacity="0.25" />
+          <path d="M0 45 Q 75 20 150 45 T 300 45 T 450 45 T 600 45 V 70 H 0 Z" fill="#FF8A00" opacity="0.2" />
+        </svg>
+      </div>
+      <div style={{ position: "absolute", bottom: 28, width: 120, height: 4, background: "#EDE6D6", borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#FF8A00,#FFB627,#00C2A8)", borderRadius: 10 }} />
+      </div>
+    </div>
+  );
+}
+
+// WELCOME - مور Splash نيشان - Get income with us
+function Welcome({ onDriver, onPassenger, onHasAccount }) {
+  return (
+    <div style={{ minHeight: "100vh", background: "#0A0F1E", display: "flex", flexDirection: "column", fontFamily: "system-ui", color: "white" }}>
+      <div style={{ ...SUNSET, padding: "28px 18px 22px", borderRadius: "0 0 28px 28px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <b style={{ fontSize: 20, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>GO TRANSFER</b>
+          <span style={{ fontSize: 22 }}>☰</span>
+        </div>
+        <div style={{ marginTop: 26, background: "rgba(0,0,0,0.35)", backdropFilter: "blur(6px)", borderRadius: 18, padding: 16, border: "1px solid rgba(255,255,255,0.2)" }}>
+          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <span style={{ fontSize: 28 }}>💰</span>
+            <div>
+              <b style={{ fontSize: 19, display: "block", lineHeight: 1.2 }}>Get income with us</b>
+              <span style={{ fontSize: 12, color: "#FFE9A8" }}>Khdem m3ana w rbeh 💪</span>
+            </div>
+          </div>
+          <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 6, fontSize: 13, fontWeight: 600 }}>
+            <div>🕐 Flexible hours - خدم وقت ما بغيتي</div>
+            <div>💰 Your prices - نتا اللي كتحدد</div>
+            <div>📉 Low service payments - Commission 15% فقط</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: "18px 16px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
+        <button onClick={onDriver} style={{ background: "white", border: 0, borderRadius: 16, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left" }}>
+          <span style={{ width: 44, height: 44, background: "#0A0F1E", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>🚕</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 17, color: "#0A0F1E" }}>Driver</b>
+            <span style={{ fontSize: 12, color: "#666" }}>Chauffeur - بدا تربح دابا</span>
+          </span>
+          <span style={{ fontSize: 20, color: "#0A0F1E" }}>→</span>
+        </button>
+
+        <button onClick={()=>alert("Courier - قريباً ⏳\nغادي نزيدوه من بعد")} style={{ background: "#1E2A3A", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 16, padding: "16px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", textAlign: "left" }}>
+          <span style={{ width: 44, height: 44, background: "rgba(255,255,255,0.12)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>📦</span>
+          <span style={{ flex: 1 }}>
+            <b style={{ display: "block", fontSize: 17, color: "white" }}>Courier <span style={{ fontSize: 10, background: "#FF6B35", color: "white", padding: "2px 7px", borderRadius: 20, marginLeft: 6 }}>SOON</span></b>
+            <span style={{ fontSize: 12, color: "#AAA" }}>Tawsil - جاي قريباً</span>
+          </span>
+          <span style={{ fontSize: 20, color: "white" }}>→</span>
+        </button>
+
+        <button onClick={onHasAccount} style={{ background: "white", border: 0, borderRadius: 16, padding: 15, fontWeight: 900, fontSize: 16, color: "#0A0F1E", cursor: "pointer", marginTop: 4 }}>
+          I already have an account
+        </button>
+
+        <button onClick={onPassenger} style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 16, padding: 14, fontWeight: 800, fontSize: 14, color: "white", cursor: "pointer" }}>
+          Go to passenger mode → دخل كـ Client 🧳
+        </button>
+
+        <div style={{ textAlign: "center", fontSize: 11, color: "#888", marginTop: "auto", padding: "10px 0 4px" }}>
+          Agadir • Marrakech • Casablanca • Essaouira
+        </div>
+      </div>
+    </div>
+  );
+}
+function MapView({ pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver }) {
+  const mapRef = useRef(null);
+  const mapInstance = useRef(null);
+  const markersRef = useRef([]);
+  useEffect(() => {
+    if (mapRef.current && !mapInstance.current) {
+      const map = L.map(mapRef.current, { zoomControl: false }).setView([30.4278,-9.5981], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      mapInstance.current = map;
+    }
+    const map = mapInstance.current; if (!map) return;
+    markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
+    if (COORDS[pickup]) markersRef.current.push(L.marker(COORDS[pickup], { icon: PIN_ORANGE() }).addTo(map).bindPopup(pickup));
+    if (COORDS[dropoff]) markersRef.current.push(L.marker(COORDS[dropoff], { icon: PIN_TEAL() }).addTo(map).bindPopup(dropoff));
+    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚕 Chauffeur").openPopup());
+    if (isDriver && !driverPos) {
+      markersRef.current.push(L.marker([30.4278, -9.5981], { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 You are here").openPopup());
+      map.setView([30.4278, -9.5981], 14);
+    }
+    if (customerPos && !userPos) markersRef.current.push(L.marker(customerPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 Client"));
+    if (userPos && !isTrack) {
+      markersRef.current.push(L.marker(userPos, { icon: PIN_TEAL() }).addTo(map).bindPopup("📍 Vous êtes ici").openPopup());
+      map.setView(userPos, 16);
+      setTimeout(()=> map.invalidateSize(), 200);
+      return;
+    }
+    if (isTrack && (driverPos || customerPos)) {
+      const points = [];
+      if (driverPos) points.push(driverPos);
+      if (customerPos) points.push(customerPos);
+      if (COORDS[pickup]) points.push(COORDS[pickup]);
+      map.fitBounds(points, { padding: [60,60], maxZoom: 15 });
+    } else if (COORDS[pickup] && COORDS[dropoff] && !isDriver) {
+      map.fitBounds([COORDS[pickup], COORDS[dropoff]], { padding: [50,50] });
+    }
+    setTimeout(()=> map.invalidateSize(), 200);
+  }, [pickup, dropoff, driverPos, customerPos, userPos, isTrack, isDriver]);
+  return <div ref={mapRef} style={{ height: isTrack ? "360px" : "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9", boxShadow: "0 10px 30px rgba(10,15,30,0.08)" }} />;
+}
+
+function DriverCustomerMap({ driverPos, customerPos }) {
+  const mapRef = useRef(null);
+  const mapInstance = useRef(null);
+  const markersRef = useRef([]);
+  useEffect(() => {
+    if (mapRef.current && !mapInstance.current) {
+      const map = L.map(mapRef.current, { zoomControl: false }).setView([30.4278,-9.5981], 16);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      mapInstance.current = map;
+    }
+    const map = mapInstance.current; if (!map) return;
+    markersRef.current.forEach(m => map.removeLayer(m)); markersRef.current = [];
+    if (driverPos) markersRef.current.push(L.marker(driverPos, { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Chauffeur").openPopup());
+    else markersRef.current.push(L.marker([30.4278,-9.5981], { icon: PIN_CAR() }).addTo(map).bindPopup("🚗 Moi - Chauffeur").openPopup());
+    if (customerPos) markersRef.current.push(L.marker(customerPos, { icon: PIN_ORANGE() }).addTo(map).bindPopup("📍 Client"));
+    if (driverPos && customerPos) {
+      map.fitBounds([driverPos, customerPos], { padding: [40,40], maxZoom: 16, minZoom: 16 });
+    } else if (driverPos) {
+      map.setView(driverPos, 16);
+    } else {
+      map.setView([30.4278,-9.5981], 16);
+    }
+    setTimeout(()=> map.invalidateSize(), 200);
+  }, [driverPos, customerPos]);
+  return <div ref={mapRef} style={{ height: "304px", width: "100%", borderRadius: 22, overflow: "hidden", background: "#E8F0E8", position: "relative", zIndex: 1, border: "1px solid #F3EAD9" }} />;
+}
+
+function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try { return !localStorage.getItem("go_seen_welcome"); } catch(e) { return true; }
+  });
+  const [lang, setLang] = useState("fr");
+  const [showLangMenu, setShowLangMenu] = useState(false);
+  const t = LANGS[lang];
+  const [mode, setMode] = useState("client");
+  const [driverTab, setDriverTab] = useState("bookings");
+  const [pickup, setPickup] = useState("Agadir");
+  const [dropoff, setDropoff] = useState("Marrakech");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [travelDate, setTravelDate] = useState("");
+  const [travelTime, setTravelTime] = useState("10:00");
+  const [passengers, setPassengers] = useState(2);
+  const [myBooking, setMyBooking] = useState(null);
+  const [trackCode, setTrackCode] = useState("");
+  const [driverPos, setDriverPos] = useState(null);
+  const [customerPos, setCustomerPos] = useState(null);
+  const [driverDistance, setDriverDistance] = useState("");
+  const [driverEmail, setDriverEmail] = useState("");
+  const [driverPass, setDriverPass] = useState("");
+  const [driverUser, setDriverUser] = useState(null);
+  const [driverBookings, setDriverBookings] = useState([]);
+  const [isSignup, setIsSignup] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [installStep, setInstallStep] = useState(0);
+  const [userPos, setUserPos] = useState(null);
+  const [userArea, setUserArea] = useState("");
+  const [notifyNew, setNotifyNew] = useState(true);
+  const [lastBookingCount, setLastBookingCount] = useState(0);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  useEffect(()=>{ const t=setTimeout(()=>setShowSplash(false), 3600); return ()=>clearTimeout(t); },[]);
+  useEffect(()=>{ supabase.auth.getSession().then(({data})=>{ if(data.session) setDriverUser(data.session.user); }); },[]);
+  useEffect(()=>{ if(driverUser) loadDriverBookings(driverUser.id); },[driverUser]);
+
+  function finishWelcome(nextMode){
+    try { localStorage.setItem("go_seen_welcome", "1"); } catch(e) {}
+    setShowWelcome(false);
+    if(nextMode) setMode(nextMode);
+  }
+
+  useEffect(()=>{
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setUserPos([lat, lng]);
+        setCustomerPos([lat, lng]);
+        let nearest = "Agadir";
+        let minDist = 99999;
+        Object.entries(COORDS).forEach(([name, c])=>{
+          const d = Math.sqrt(Math.pow(c[0]-lat,2) + Math.pow(c[1]-lng,2));
+          if(d < minDist){ minDist = d; nearest = name; }
+        });
+        setUserArea(nearest);
+        setPickup(nearest);
+      }, ()=>{}, { enableHighAccuracy: true, timeout: 10000 });
+    }
+  },[]);
+
+  useEffect(() => {
+    const handler = (e) => { e.preventDefault(); setInstallPrompt(e); };
+    window.addEventListener("beforeinstallprompt", handler);
+    window.addEventListener("appinstalled", () => { setIsInstalled(true); setInstallPrompt(null); });
+    if (window.matchMedia("(display-mode: standalone)").matches) setIsInstalled(true);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  useEffect(()=>{
+    if(!driverUser || !notifyNew) return;
+    const iv = setInterval(async ()=>{
+      const { data } = await supabase.from("customer_bookings").select("id,pickup,dropoff,price,status").eq("status", "Pending").order("created_at", { ascending: false });
+      if(!data) return;
+      if(lastBookingCount !== 0 && data.length > lastBookingCount){
+        const newest = data[0];
+        try{ const audio = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg"); audio.play(); }catch(e){}
+        if(navigator.vibrate) navigator.vibrate([200,100,200]);
+        if("Notification" in window && Notification.permission === "granted"){
+          new Notification("🚕 New Request - GO TRANSFER", { body: ${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD });
+        } else {
+          alert(🚕 New Request !\n${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD);
+        }
+      }
+      setLastBookingCount(data.length);
+    }, 5000);
+    return ()=>clearInterval(iv);
+  },[driverUser, notifyNew, lastBookingCount]);
+
+  function handleInstallClick(){
+    if (installPrompt && !isIOS) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(({ outcome }) => {
+        if (outcome === "accepted") setIsInstalled(true);
+        setInstallPrompt(null);
+      });
+      return;
+    }
+    setInstallStep(1);
+  }
+
+  async function handleBook(e){
+    e.preventDefault();
+    if(!name||!phone||!travelDate) return alert("3amer ga3 les infos");
+    const code = "GO-" + Math.random().toString(36).slice(2,7).toUpperCase();
+    const { data, error } = await supabase.from("customer_bookings").insert([{
+      pickup, dropoff, name, phone, travel_date: travelDate, travel_time: travelTime,
+      passengers: Number(passengers), price: 650, status: "Pending", track_code: code
+    }]).select().single();
+    if(error) return alert(error.message);
+    setMyBooking(data);
+    alert("✅ Réservation envoyée ! Code suivi: " + code);
+  }
+
+  async function handleTrack(){
+    if(!trackCode) return alert("Dkhel code");
+    const { data } = await supabase.from("customer_bookings").select("*").eq("track_code", trackCode).single();
+    if(!data) return alert("Code غالط");
+    if(!isTrackingAllowed(data)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق\nرحلتك: " + data.travel_date + " à " + data.travel_time);
+    setMyBooking(data); setMode("track");
+    const { data: loc } = await supabase.from("driver_locations").select("*").eq("booking_id", data.id).order("updated_at", { ascending: false }).limit(1).single();
+    if (loc) setDriverPos([loc.lat, loc.lng]);
+  }
+
+  useEffect(()=>{
+    if(mode!=="track" || !myBooking) return;
+    if(!isTrackingAllowed(myBooking)) return;
+    const iv = setInterval(async ()=>{
+      const { data: loc } = await supabase.from("driver_locations").select("*").eq("booking_id", myBooking.id).order("updated_at", { ascending: false }).limit(1).single();
+      if (loc) { setDriverPos([loc.lat, loc.lng]); setDriverDistance("En route..."); }
+      else { setDriverPos([30.4278 + Math.random()*0.02, -9.5981 + Math.random()*0.02]); setDriverDistance(Math.floor(Math.random()*5+1) + " km - " + Math.floor(Math.random()*10+2) + " min"); }
+    }, 5000);
+    return ()=>clearInterval(iv);
+  },[mode, myBooking]);
+
+  useEffect(()=>{
+    if(!driverUser || driverBookings.length===0) return;
+    const iv = setInterval(async ()=>{
+      const b = driverBookings.find(x=>x.status==="Accepted") || driverBookings[0];
+      if(!b || !isTrackingAllowed(b)) return;
+      const { data: loc } = await supabase.from("customer_locations").select("*").eq("booking_id", b.id).order("updated_at", { ascending: false }).limit(1).single();
+      if(loc) setCustomerPos([loc.lat, loc.lng]);
+    }, 5000);
+    return ()=>clearInterval(iv);
+  },[driverUser, driverBookings]);
+
+  async function handleDriverAuth(){
+    if(isSignup){
+      const { error } = await supabase.auth.signUp({ email: driverEmail, password: driverPass });
+      if(error) return alert(error.message);
+      alert("✅ Compte créé ! Dkhel daba"); setIsSignup(false);
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: driverEmail, password: driverPass });
+      if(error) return alert("Email / Password غالط");
+      setDriverUser(data.user);
+      loadDriverBookings(data.user.id);
+    }
+  }
+
+  async function loadDriverBookings(userId){
+    const id = userId || driverUser?.id;
+    const { data, error } = await supabase.from("customer_bookings")
+      .select("id,pickup,dropoff,travel_date,travel_time,passengers,price,status,track_code,driver_id")
+      .in("status", ["Pending","Accepted"])
+      .order("created_at", { ascending: false });
+    if(error) return alert("Erreur bookings: " + error.message);
+    if(!data) return;
+    const filtered = data.filter(b => b.status === "Pending" || b.driver_id === id);
+    setDriverBookings(filtered);
+  }
+
+  async function handlePayCommission(b){
+    const commission = Math.round(b.price * 0.15);
+    if(!window.confirm(Tu vas payer ${commission} MAD (15%) à Go Transfer.\nContinuer ?)) return;
+    const { data: full } = await supabase.from("customer_bookings").select("*").eq("id", b.id).single();
+    await supabase.from("customer_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
+    alert(✅ Paiement ${commission} MAD reçu.\nCommande acceptée !\nTéléphone client: ${full.phone}\nCode: ${full.track_code});
+    loadDriverBookings(driverUser.id);
+  }
+
+  function startSharingLocation(bookingId){
+    if(navigator.geolocation){
+      navigator.geolocation.watchPosition(async (pos)=>{
+        setDriverPos([pos.coords.latitude, pos.coords.longitude]);
+        await supabase.from("driver_locations").upsert({ booking_id: bookingId, driver_id: driverUser.id, lat: pos.coords.latitude, lng: pos.coords.longitude, updated_at: new Date().toISOString() });
+      });
+    }
+  }
+
+  function startSharingCustomerLocation(bookingId){
+    if(!isTrackingAllowed(myBooking)) return alert("⏰ التتبع غادي يبدا قبل الرحلة بـ 10 دقايق");
+    if(navigator.geolocation){
+      navigator.geolocation.watchPosition(async (pos)=>{
+        await supabase.from("customer_locations").upsert({ booking_id: bookingId, lat: pos.coords.latitude, lng: pos.coords.longitude, updated_at: new Date().toISOString() });
+      });
+      alert("📍 كتصيفط بلاصتك للسائق دابا");
+    }
+  }
+
+  const inputStyle = { width: "100%", padding: 14, borderRadius: 14, border: "1.5px solid #EFE6D6", fontSize: 15, background: "#FFFBF2", color: TEXT_DARK, boxSizing: "border-box" };
+
+  if(showSplash) return <Splash />;
+  if(showWelcome) return <Welcome onDriver={()=>finishWelcome("driver")} onPassenger={()=>finishWelcome("client")} onHasAccount={()=>finishWelcome("driver")} />;
+
+  return (
+    <div style={{ fontFamily: "system-ui", background: BG, minHeight: "100vh", paddingBottom: mode==="driver" && driverUser ? 80 : 30, color: TEXT_DARK, direction: lang==="ar" ? "rtl" : "ltr" }}>
+      <style>{`
+        @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
+        @keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+        @keyframes bounceBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+        @keyframes driveMove { 0%,100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(2px) rotate(1deg); } 50% { transform: translateX(0) rotate(0deg); } 75% { transform: translateX(-2px) rotate(-1deg); } }
+        @keyframes walkMove { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3px) rotate(-4deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-2px) rotate(4deg); } }
+      `}</style>
+      <div style={{ ...SUNSET, padding: "16px 12px 18px", borderRadius: "0 0 28px 28px", color: "white", position: "relative", overflow: "visible", zIndex: 9999, boxShadow: "0 12px 30px rgba(10,15,30,0.25)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }}>
+            <div style={{ minWidth: 0 }}>
+              <b style={{ fontSize: 21, display: "block", lineHeight: 1, whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.7)", letterSpacing: 0.5 }}>GO TRANSFER</b>
+              <span style={{ fontSize: 9, letterSpacing: 0.4, color: "#FFE9A8", fontWeight: 800, whiteSpace: "nowrap", display: "block", marginTop: 4, textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}>{SLOGAN[lang]}</span>
+            </div>
+            <div style={{ position: "relative", flexShrink: 0 }}>
+              <button onClick={()=>setShowLangMenu(!showLangMenu)} style={{ background: "white", border: 0, borderRadius: 20, padding: "5px 6px", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
+                <Flag code={lang} size={24} />
+                <span style={{ fontSize: 10, color: "#0A0F1E", fontWeight: 900 }}>▼</span>
+              </button>
+              {showLangMenu && (
+                <div style={{ position: "absolute", top: 40, left: 0, background: "white", borderRadius: 16, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", overflow: "hidden", zIndex: 9999, minWidth: 170, padding: "6px 0" }}>
+                  {LANG_LIST.map(l => (
+                    <button key={l.code} onClick={()=>{ setLang(l.code); setShowLangMenu(false); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: 0, background: lang===l.code ? CREAM : "white", cursor: "pointer", textAlign: "left" }}>
+                      <Flag code={l.code} size={30} />
+                      <span style={{ fontSize: 16, fontWeight: 700, color: "#333" }}>{l.label}</span>
+                      {lang===l.code && <span style={{ marginLeft: "auto", color: TEAL, fontWeight: 900 }}>✓</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
+            <button onClick={()=>setMode("client")} style={{ padding: "7px 9px", borderRadius: 14, border: 0, background: mode==="client" ? "rgba(255,255,255,0.32)" : "rgba(0,0,0,0.22)", cursor: "pointer", ...GLASS }}>
+              <ClientIcon active={mode==="client"} />
+            </button>
+            <button onClick={()=>setMode("driver")} style={{ padding: "7px 9px", borderRadius: 14, border: 0, background: mode==="driver" ? "white" : "rgba(0,0,0,0.22)", cursor: "pointer", boxShadow: mode==="driver" ? "0 6px 16px rgba(0,0,0,0.25)" : "none", ...GLASS }}>
+              <DriverIcon active={mode==="driver"} />
+            </button>
+          </div>
+        </div>
+        {!isInstalled && (
+          <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
+            <button onClick={handleInstallClick} style={{ background: "white", color: TEXT_DARK, padding: "8px 16px", border: 0, borderRadius: 24, fontWeight: 900, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6, animation: "bounceBtn 1.6s infinite", boxShadow: "0 8px 20px rgba(0,0,0,0.3)" }}>
+              <InstallIcon /> {t.install} <span style={{ background: GRAD, color: "white", padding: "2px 8px", borderRadius: 20, fontSize: 10 }}>FREE</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {installStep > 0 && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 9999, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+          <div style={{ background: "white", width: "100%", maxWidth: 420, borderRadius: "24px 24px 0 0", padding: 22, color: TEXT_DARK, textAlign: "center" }}>
+            {installStep === 1 && (
+              <>
+                <div style={{ fontSize: 48 }}>🚕</div>
+                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>GO TRANSFER</h2>
+                <p style={{ color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>ثبت التطبيق باش يبقى عندك في التليفون<br />و توصلك الرحلات بسرعة، بلا ما تدخل لـ Google كل مرة</p>
+                <button onClick={()=>setInstallStep(2)} style={{ width: "100%", marginTop: 18, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>Next → Suivant</button>
+                <button onClick={()=>setInstallStep(0)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>Pas maintenant</button>
+              </>
+            )}
+            {installStep === 2 && (
+              <>
+                <div style={{ fontSize: 48 }}>📲</div>
+                <h2 style={{ margin: "10px 0 6px", fontSize: 22 }}>Installer maintenant</h2>
+                {isIOS ? <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0, textAlign: "left" }}><b>1.</b> كليكي على <b>Partager ⬆️</b> لتحت<br /><b>2.</b> ختار <b>Ajouter à l'écran d'accueil</b><br /><b>3.</b> كليكي <b>Ajouter</b></p> : <p style={{ color: "#666", fontSize: 14, lineHeight: 1.8, margin: 0 }}>كليكي على <b>Install</b> لتحت<br />و غادي تولي عندك App في التليفون</p>}
+                <button onClick={async ()=>{
+                  if (installPrompt) { installPrompt.prompt(); const { outcome } = await installPrompt.userChoice; if (outcome === "accepted") setIsInstalled(true); setInstallPrompt(null); }
+                  setInstallStep(0);
+                  if (isIOS) alert("دير Partager ⬆️ → Ajouter à l'écran d'accueil");
+                  else if (!installPrompt) alert("دير Menu ⋮ → Installer l'application");
+                }} style={{ width: "100%", marginTop: 18, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900, fontSize: 16 }}>✅ Install</button>
+                <button onClick={()=>setInstallStep(1)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: "#999", fontWeight: 800 }}>← Retour</button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div style={{ maxWidth: 900, margin: "14px auto", padding: "0 12px", display: "flex", flexDirection: "column", gap: 14, position: "relative", zIndex: 1 }}>
+        {mode==="client" && (
+          <>
+            <MapView pickup={pickup} dropoff={dropoff} userPos={userPos} customerPos={customerPos} />
+            <form onSubmit={handleBook} style={{ ...CARD }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: 18 }}>{t.book}</h3>
+              <div style={{ display: "flex", gap: 10 }}>
+                <select value={pickup} onChange={e=>setPickup(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
+                <select value={dropoff} onChange={e=>setDropoff(e.target.value)} style={inputStyle}>{DESTINATIONS.map(d=><option key={d}>{d}</option>)}</select>
+              </div>
+              <input value={name} onChange={e=>setName(e.target.value)} placeholder={t.name} style={{ ...inputStyle, marginTop: 10 }} />
+              <input value={phone} onChange={e=>setPhone(e.target.value)} placeholder={t.phone} style={{ ...inputStyle, marginTop: 10 }} />
+              <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+                <input type="date" value={travelDate} onChange={e=>setTravelDate(e.target.value)} style={inputStyle} />
+                <input type="time" value={travelTime} onChange={e=>setTravelTime(e.target.value)} style={inputStyle} />
+              </div>
+              <div style={{ display: "flex", gap: 8, marginTop: 12, alignItems: "center" }}>
+                <span style={{ fontSize: 12, fontWeight: 800, background: CREAM, padding: "6px 10px", borderRadius: 20 }}>👥 {passengers} Passagers</span>
+                <button type="button" onClick={()=>setPassengers(Math.max(1, passengers-1))} style={{ width: 32, height: 32, borderRadius: 50, border: "1px solid #E8DCC8", background: "white", fontWeight: 900, fontSize: 18 }}>-</button>
+                <button type="button" onClick={()=>setPassengers(passengers+1)} style={{ width: 32, height: 32, borderRadius: 50, border: "1px solid #E8DCC8", background: "white", fontWeight: 900, fontSize: 18 }}>+</button>
+              </div>
+              <button type="submit" style={{ width: "100%", marginTop: 12, background: DARK, color: "white", padding: 15, border: 0, borderRadius: 16, fontWeight: 900, fontSize: 16, boxShadow: "0 8px 20px rgba(10,15,30,0.25)" }}>{t.reserve}</button>
+              {myBooking && <div style={{ marginTop: 10, background: "#E6F7F3", padding: 12, borderRadius: 12, fontWeight: 800 }}>✅ Code suivi: {myBooking.track_code}</div>}
+              {myBooking && !isTrackingAllowed(myBooking) && (
+                <div style={{ marginTop: 10, background: CREAM, padding: 12, borderRadius: 12, fontSize: 13, fontWeight: 800, textAlign: "center" }}>
+                  {t.trackingSoon}<br />{myBooking.travel_date} à {myBooking.travel_time}
+                </div>
+              )}
+              {myBooking && isTrackingAllowed(myBooking) && (
+                <button type="button" onClick={()=>startSharingCustomerLocation(myBooking.id)} style={{ width: "100%", marginTop: 10, background: TEAL, color: "white", padding: 12, border: 0, borderRadius: 12, fontWeight: 900 }}>
+                  {t.shareClient}
+                </button>
+              )}
+            </form>
+            <div style={{ ...CARD }}>
+              <b>{t.trackTitle}</b>
+              <input value={trackCode} onChange={e=>setTrackCode(e.target.value)} placeholder={t.code} style={{ ...inputStyle, marginTop: 8 }} />
+              <button onClick={handleTrack} style={{ width: "100%", marginTop: 8, background: TEAL, color: "white", padding: 13, border: 0, borderRadius: 14, fontWeight: 900 }}>{t.follow}</button>
+            </div>
+          </>
+        )}
+
+        {mode==="track" && myBooking && (
+          <div style={{ ...CARD }}>
+            <h3 style={{ margin: "0 0 8px" }}>{t.driverArrive}</h3>
+            <div style={{ fontWeight: 800 }}>{myBooking.pickup} → {myBooking.dropoff}</div>
+            <div style={{ marginTop: 8, background: CREAM, padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.distance}: {driverDistance || "Calcul..."}<br />{t.status}: {myBooking.status}</div>
+            <div style={{ marginTop: 12 }}><MapView pickup={myBooking.pickup} dropoff={myBooking.dropoff} driverPos={driverPos} customerPos={customerPos} isTrack={true} /></div>
+          </div>
+        )}
+
+        {mode==="driver" && (
+          <>
+            {!driverUser ? (
+              <div style={{ ...SUNSET, borderRadius: 22, padding: 14, overflow: "hidden", boxShadow: "0 10px 30px rgba(10,15,30,0.15)" }}>
+                <div style={{ background: "rgba(255,255,255,0.97)", borderRadius: 18, padding: 16, color: TEXT_DARK }}>
+                  <h3 style={{ margin: 0 }}>{t.driverTitle}</h3>
+                  <p style={{ margin: "6px 0 0", fontSize: 13, color: "#666" }}>Welcome back - Chauffeur Login</p>
+                  <input value={driverEmail} onChange={e=>setDriverEmail(e.target.value)} placeholder="Email" style={{ ...inputStyle, marginTop: 10 }} />
+                  <input type="password" value={driverPass} onChange={e=>setDriverPass(e.target.value)} placeholder="Password" style={{ ...inputStyle, marginTop: 8 }} />
+                  <button onClick={handleDriverAuth} style={{ width: "100%", marginTop: 10, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 14, fontWeight: 900 }}>{isSignup ? t.signup : t.login}</button>
+                  <button onClick={()=>setIsSignup(!isSignup)} style={{ width: "100%", marginTop: 8, background: "transparent", border: 0, color: GOLD, fontWeight: 800 }}>{isSignup ? t.hasAccount : t.noAccount}</button>
+                </div>
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <div style={{ ...SUNSET, borderRadius: 22, padding: 18, display: "flex", justifyContent: "space-between", alignItems: "center", color: "white", boxShadow: "0 10px 30px rgba(10,15,30,0.18)" }}>
+                  <div>
+                    <b style={{ fontSize: 24, lineHeight: 1.1, display: "block", textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>Driver<br />Dashboard</b>
+                    <div style={{ fontSize: 11, color: "white", marginTop: 6, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{driverUser.email}</div>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, textAlign: "right", lineHeight: 1.2, textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>{t.notify}</span>
+                    <button onClick={()=>{
+                      const next = !notifyNew;
+                      setNotifyNew(next);
+                      if(next && "Notification" in window && Notification.permission === "default"){ Notification.requestPermission(); }
+                    }} style={{ width: 68, height: 38, borderRadius: 20, border: 0, background: notifyNew ? TEAL : "#CCC", color: "white", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,0.3)" }}>
+                      {notifyNew ? "ON" : "OFF"}
+                    </button>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 2px" }}>
+                  <b style={{ fontSize: 20 }}>{t.incoming} • {driverBookings.length}</b>
+                  <button onClick={()=>loadDriverBookings(driverUser.id)} style={{ border: 0, background: DARK, color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 800 }}>{t.refresh}</button>
+                </div>
+
+                {customerPos && <div style={{ ...CARD }}><h3 style={{ margin: "0 0 10px" }}>📍 Position du client - التتبع بدا</h3><MapView pickup={driverBookings[0]?.pickup} dropoff={driverBookings[0]?.dropoff} customerPos={customerPos} isTrack={true} /></div>}
+                {driverBookings.length===0 && <div style={{ ...CARD, textAlign: "center" }}>{t.noOrder} - <button onClick={()=>loadDriverBookings(driverUser.id)}>{t.refresh}</button></div>}
+
+                {driverBookings.map(b=>(
+                  <div key={b.id} style={{ ...CARD }}>
+                    <span style={{ background: CREAM, color: GOLD, padding: "6px 12px", borderRadius: 8, fontWeight: 900, fontSize: 13 }}>NEW • 2 min ago</span>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12 }}>
+                      <span style={{ width: 28, height: 28, background: TEAL, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: 10, height: 10, background: "white", borderRadius: 50, transform: "rotate(45deg)" }} /></span>
+                      <b style={{ fontSize: 20 }}>{b.pickup} → {b.dropoff}</b>
+                    </div>
+                    <div style={{ fontSize: 13, color: "#666", marginTop: 8 }}>📅 {b.travel_date} 🕐 {b.travel_time} • 👥 {b.passengers} • Code: {b.track_code} • Status: {b.status}</div>
+                    <div style={{ fontSize: 13, color: "#888", marginTop: 4 }}>{t.phoneHidden}</div>
+                    {!isTrackingAllowed(b) && <div style={{ marginTop: 8, background: CREAM, padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingSoon}</div>}
+                    {isTrackingAllowed(b) && <div style={{ marginTop: 8, background: "#E6F7F3", padding: 8, borderRadius: 10, fontSize: 12, fontWeight: 800 }}>{t.trackingOn}</div>}
+                    <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+                      <div style={{ flex: 1, background: CREAM, borderRadius: 12, padding: 12, textAlign: "center" }}><b style={{ fontSize: 16 }}>{b.price} MAD</b><div style={{ fontSize: 12, color: "#555" }}>{t.fare}</div></div>
+                      <div style={{ flex: 1, background: CREAM, borderRadius: 12, padding: 12, textAlign: "center" }}><b style={{ fontSize: 16 }}>{Math.round(b.price*0.15)} MAD</b><div style={{ fontSize: 12, color: "#555" }}>{t.commission}</div></div>
+                      <div style={{ flex: 1, background: CREAM, borderRadius: 12, padding: 12, textAlign: "center" }}><b style={{ fontSize: 16 }}>Pay 15%</b><div style={{ fontSize: 12, color: "#555" }}>{t.fee}</div></div>
+                    </div>
+                    <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+                      {b.status === "Pending" && <button onClick={()=>handlePayCommission(b)} style={{ flex: 1, background: DARK, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 16 }}>Accept</button>}
+                      {b.status === "Accepted" && <div style={{ flex: 1, background: "#E6F7F3", padding: 14, borderRadius: 12, fontWeight: 800, textAlign: "center" }}>{t.accepted}</div>}
+                      <button onClick={()=>startSharingLocation(b.id)} style={{ flex: 1, background: TEAL, color: "white", padding: 14, border: 0, borderRadius: 12, fontWeight: 900, fontSize: 15 }}>📍 {t.shareDriver}</button>
+                    </div>
+                  </div>
+                ))}
+
+                <div style={{ ...CARD, padding: 10 }}>
+                  <MapView pickup={driverBookings[0]?.pickup || "Agadir"} dropoff={driverBookings[0]?.dropoff || "Marrakech"} driverPos={driverPos} customerPos={customerPos} isDriver={true} />
+                </div>
+
+                <div style={{ ...CARD }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                    <b style={{ fontSize: 16 }}>📍 Moi & Client - 1 km</b>
+                    <span style={{ background: "#E6F7F3", color: TEAL, padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 900 }}>LIVE</span>
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                    <span style={{ background: "#EAF2FF", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>🚗 Moi</span>
+                    <span style={{ background: CREAM, padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📍 Client</span>
+                    <span style={{ background: "#F5F5F5", padding: "6px 10px", borderRadius: 20, fontSize: 12, fontWeight: 800 }}>📏 1 km²</span>
+                  </div>
+                  <DriverCustomerMap driverPos={driverPos} customerPos={customerPos} />
+                </div>
+
+                <button onClick={async()=>{ await supabase.auth.signOut(); setDriverUser(null); }} style={{ border: 0, background: "#F5F5F5", padding: 12, borderRadius: 12, fontWeight: 800 }}>{t.logout}</button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {mode==="driver" && driverUser && (
+        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, background: "white", display: "flex", justifyContent: "space-around", padding: "10px 0 16px", borderTop: "1px solid #EEE", zIndex: 100, boxShadow: "0 -4px 20px rgba(0,0,0,0.06)" }}>
+          <button onClick={()=>setDriverTab("bookings")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="bookings" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>🏠<span>Bookings</span></button>
+          <button onClick={()=>setDriverTab("history")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="history" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>🧾<span>History</span></button>
+          <button onClick={()=>setDriverTab("earnings")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="earnings" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>📋<span>Earnings</span></button>
+          <button onClick={()=>setDriverTab("profile")} style={{ border: 0, background: "transparent", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: driverTab==="profile" ? TEAL : "#888", fontWeight: 800, fontSize: 12 }}>👤<span>Profile</span></button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default App;
