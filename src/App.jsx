@@ -13,7 +13,7 @@ const CREAM = "#FFF4E6";
 
 const HEADER_BG = "/agadir-sunset.jpg";
 const SUNSET = {
-  backgroundImage: linear-gradient(180deg, rgba(10,15,30,0.58) 0%, rgba(10,15,30,0.22) 45%, rgba(10,15,30,0.68) 100%), url(${HEADER_BG}),
+  backgroundImage: `linear-gradient(180deg, rgba(10,15,30,0.58) 0%, rgba(10,15,30,0.22) 45%, rgba(10,15,30,0.68) 100%), url(${HEADER_BG})`,
   backgroundSize: "cover",
   backgroundPosition: "center 62%",
   backgroundRepeat: "no-repeat",
