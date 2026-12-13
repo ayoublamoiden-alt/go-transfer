@@ -425,8 +425,8 @@ function App() {
         const newest = data[0];
         try{ const audio = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg"); audio.play(); }catch(e){}
         if(navigator.vibrate) navigator.vibrate([200,100,200]);
-        if("Notification" in window && Notification.permission === "granted"){ new Notification(t.newReq, { body: `${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD` }); }
-        else { alert(`${t.newReq}\n${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD`); }
+        if("Notification" in window && Notification.permission === "granted"){ new Notification(t.newReq, { body: newest.pickup + " -> " + newest.dropoff + " - " + newest.price + " MAD" }); }
+        else { alert(t.newReq + "\n" + newest.pickup + " -> " + newest.dropoff + " - " + newest.price + " MAD"); }
       }
       setLastBookingCount(data.length);
     }, 5000);
@@ -535,7 +535,7 @@ function App() {
     if(!trackCode) return alert(t.fillAll);
     const { data } = await supabase.from("customer_bookings").select("*").eq("track_code", trackCode).single();
     if(!data) return alert(t.codeWrong);
-    if(!isTrackingAllowed(data)) return alert(t.trackingWillStart + "\n" + t.yourTrip + ": " + data.travel_date + " à " + data.travel_time);
+    if(!isTrackingAllowed(data)) return alert(t.trackingWillStart + "\n" + t.yourTrip + ": " + data.travel_date + " - " + data.travel_time);
     setMyBooking(data); setMode("track");
     const { data: loc } = await supabase.from("driver_locations").select("*").eq("booking_id", data.id).order("updated_at", { ascending: false }).limit(1).single();
     if (loc) setDriverPos([loc.lat, loc.lng]);
@@ -589,9 +589,9 @@ function App() {
   }
   async function handlePayCommission(b){
     const commission = Math.round(b.price * 0.15);
-    if(!window.confirm(`${commission} MAD (15%) - GO Transfer`)) return;
+    if(!window.confirm(commission + " MAD (15%) - GO Transfer")) return;
     await supabase.from("customer_bookings").update({ status: "Accepted", driver_id: driverUser.id, commission_paid: true }).eq("id", b.id);
-    alert(`✅ ${commission} MAD\n${t.clientLabel}: ${b.name || "Client"}\n${b.pickup} → ${b.dropoff}\nCode: ${b.track_code}`);
+    alert("OK " + commission + " MAD\n" + t.clientLabel + ": " + (b.name || "Client") + "\n" + b.pickup + " -> " + b.dropoff + "\nCode: " + b.track_code);
     loadDriverBookings(driverUser.id);
   }
   async function handleDriverCounterOffer(b){
@@ -874,10 +874,10 @@ function App() {
                         <input value={driverPlate} onChange={e=>setDriverPlate(e.target.value)} placeholder={t.driverPlate} style={inputStyle} />
                       </div>
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                        <select value={driverSeats} onChange={e=>setDriverSeats(Number(e```jsx
                         <select value={driverSeats} onChange={e=>setDriverSeats(Number(e.target.value))} style={inputStyle}><option value={4}>4 places</option><option value={7}>7 places</option></select>
                         <select value={driverCity} onChange={e=>setDriverCity(e.target.value)} style={inputStyle}><option>Agadir</option><option>Marrakech</option><option>Casablanca</option><option>Essaouira</option></select>
                       </div>
+                      <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10,```jsx
                       <div style={{ marginTop: 8, background: CREAM, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{t.photoNote}</div>
                     </>
                   )}
