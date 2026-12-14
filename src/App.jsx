@@ -102,7 +102,14 @@ function App() {
   useEffect(()=>{ const lastCode = localStorage.getItem('last_booking_code'); if(lastCode) setTrackCode(lastCode); const lastPhone = localStorage.getItem('last_booking_phone'); if(lastPhone) setPhone(lastPhone.replace(/^\+212/,"").replace(/^\+1/,"").replace(/^\+61/,"")); },[]);
   useEffect(()=>{ supabase.auth.getSession().then(async ({data})=>{ if(data.session){ setDriverUser(data.session.user); loadDriverProfile(data.session.user.id); } }); },[]);
   async function loadDriverProfile(userId){ const { data } = await supabase.from("driver_profiles").select("*").eq("user_id", userId).single(); if(data){ setDriverProfile(data); setDriverStatus(data.status); localStorage.setItem('go_driver_status', data.status); } }
-  useEffect(()=>{ if(driverUser) loadDriverBookings(driverUser.id); },[driverUser]);
+useEffect(()=>{ 
+  if(!driverUser) return; 
+  loadDriverBookings(driverUser.id); 
+  const iv = setInterval(()=>{ 
+    loadDriverBookings(driverUser.id); 
+  }, 3000);
+  return ()=>clearInterval(iv);
+},[driverUser]); (driverUser.id); },[driverUser]);
   useEffect(()=>{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition((pos)=>{ const lat = pos.coords.latitude; const lng = pos.coords.longitude; setUserPos([lat, lng]); setCustomerPos([lat, lng]); let nearest = "Agadir Centre"; let minDist = 99999; Object.entries(COORDS).forEach(([nm, c])=>{ const d = Math.sqrt(Math.pow(c[0]-lat,2) + Math.pow(c[1]-lng,2)); if(d < minDist){ minDist = d; nearest = nm; } }); setUserArea(nearest); setPickup(nearest); }, ()=>{ alert(t.gpsRequired); }, { enableHighAccuracy: true, timeout: 10000 }); } },[]);
   useEffect(() => { const handler = (e) => { e.preventDefault(); setInstallPrompt(e); }; window.addEventListener("beforeinstallprompt", handler); window.addEventListener("appinstalled", () => { setIsInstalled(true); setInstallPrompt(null); }); if (window.matchMedia("(display-mode: standalone)").matches) setIsInstalled(true); return () => window.removeEventListener("beforeinstallprompt", handler); }, []);
   useEffect(()=>{ if(!driverUser || !notifyNew) return; const iv = setInterval(async ()=>{ const { data } = await supabase.from("customer_bookings").select("id,pickup,dropoff,price,status").eq("status", "Pending").order("created_at", { ascending: false }); if(!data) return; if(lastBookingCount !== 0 && data.length > lastBookingCount){ const newest = data[0]; try{ const audio = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg"); audio.play(); }catch(e){} if(navigator.vibrate) navigator.vibrate([200,100,200]); if("Notification" in window && Notification.permission === "granted"){ new Notification("🚕 New Request - GO TRANSFER", { body: `${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD` }); } else { alert(`🚕 New Request !\n${newest.pickup} → ${newest.dropoff} - ${newest.price} MAD`); } } setLastBookingCount(data.length); }, 5000); return ()=>clearInterval(iv); },[driverUser, notifyNew, lastBookingCount]);
