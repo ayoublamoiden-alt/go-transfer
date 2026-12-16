@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "./supabase";
-import Admin from "./admin";
+import Admin from "./Admin";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 const TEAL="#2DD4BF";const TEAL_DARK="#0B3D2E";const ORANGE="#A5F3FC";const TEXT_DARK="#0B3D2E";const BG="#E0F2FE";
@@ -550,7 +550,7 @@ function App(){
     </div>)}
 
     {screen==="driverMap" && <DriverMapPage bookings={driverBookings} drivers={drivers}/>}
-      {screen==="admin" && <Admin onBack={()=>setScreen("home")} />}
+      {screen==="Admin" && <Admin onBack={()=>setScreen("home")} />}
 
     {/* SUPPORT - مقسوم على جوج - بلا حتى معلومة - غير Gmail + WhatsApp */}
     <div style={{padding:"16px",display:"flex",gap:12}}>
@@ -569,7 +569,7 @@ function App(){
       <button onClick={()=>{setMode("client"); setScreen("home");}} style={{flex:1,background:mode==="client"&&screen==="home"?"white":"transparent",border:"none",padding:12,borderRadius:99,fontWeight:800,color:mode==="client"&&screen==="home"?"#0B3D2E":"white"}}>🏠 Accueil</button>
       <button onClick={()=>{setMode("client"); setScreen("track");}} style={{flex:1,background:mode==="client"&&screen==="track"?"white":"transparent",border:"none",padding:12,borderRadius:99,fontWeight:800,color:mode==="client"&&screen==="track"?"#0B3D2E":"white"}}>🔍 Suivre</button>
       <button onClick={()=>{setMode("driver"); setScreen("driver");}} style={{flex:1,background:mode==="driver"?"white":"transparent",border:"none",padding:12,borderRadius:99,fontWeight:800,color:mode==="driver"?"#0B3D2E":"white"}}>🚖 Driver</button>
-      <button onClick={()=>{setMode("client"); setScreen("admin");}} style={{flex:1,background:screen==="admin"?"white":"transparent",border:"none",padding:12,borderRadius:99,fontWeight:800,color:screen==="admin"?"#0B3D2E":"white"}}>🛡️ Admin</button>
+      <button onClick={()=>{setMode("client"); setScreen("Admin");}} style={{flex:1,background:screen==="Admin"?"white":"transparent",border:"none",padding:12,borderRadius:99,fontWeight:800,color:screen==="Admin"?"#0B3D2E":"white"}}>🛡️ Admin</button>
     </div>
 
     {showMenu && <SettingsMenu lang={lang} setLang={setLang} onClose={()=>setShowMenu(false)} onLegal={()=>{setShowMenu(false); setShowLegal(true);}} points={points} notify={notify} setNotify={setNotify} onInstall={handleInstall} isInstalled={isInstalled} onSupport={()=>{setShowMenu(false); setShowSupport(true);}} onInvite={()=>{setShowMenu(false); handleInvite();}} onDelete={()=>{ localStorage.clear(); setMyBooking(null); setMyBookings([]); setShowMenu(false); alert("Compte supprime"); }} onSwitchMode={(m)=>{setMode(m); setScreen(m==="driver"?"driver":"home"); setShowMenu(false);}} mode={mode}/>}
