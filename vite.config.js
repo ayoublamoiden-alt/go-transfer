@@ -8,9 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'GO TRANSFER - Agadir',
-        short_name: 'GO TRANSFER',
-        description: 'Book your transfer in Agadir - Fixed prices, verified drivers',
+        name: 'SOGGNA - Agadir',
+        short_name: 'SOGGNA',
+        description: 'SOGGNA - Book your transfer in Agadir - Fixed prices, verified drivers - Tamraght - Taghazout - Aéroport Agadir',
         theme_color: '#0f2e2b',
         background_color: '#0f2e2b',
         display: 'standalone',
