@@ -34,71 +34,69 @@ function ZelligeCorner({ position = "topRight" }) {
   return (<div style={{ position: "absolute", ...pos, opacity: 1, pointerEvents: "none", zIndex: 0 }}><svg width="180" height="180" viewBox="0 0 180 180"><g><polygon points="180,0 140,0 180,40" fill="#7AA0A8" /><polygon points="140,0 110,0 130,30 160,20" fill="#A8D5DE" /><polygon points="110,0 80,0 110,30" fill="#7AA0A8" /><polygon points="180,40 180,80 150,60" fill="#A8D5DE" /><polygon points="180,80 180,120 140,90" fill="#7AA0A8" /><polygon points="140,90 110,70 140,50 170,70" fill="#D8D2C4" stroke="#7AA0A8" strokeWidth="1.5" /><polygon points="110,70 140,90 110,120 80,100" fill="#A8D5DE" /><polygon points="80,100 50,80 80,60 110,70" fill="#7AA0A8" /><polygon points="110,120 80,100 110,80 140,90" fill="#3A9AA8" opacity="0.35" /></g></svg></div>);
 }
 
+function ArtisticG({ size = 86 }) {
+  return (<svg width={size} height={size} viewBox="0 0 100 100"><defs><linearGradient id="gGradArt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#1F4A4A" /><stop offset="55%" stopColor="#3A9AA8" /><stop offset="100%" stopColor="#7AA0A8" /></linearGradient></defs><circle cx="78" cy="22" r="10" fill="#F2C94C" opacity="0.9" /><path d="M78 32 C 70 18, 52 10, 36 16 C 18 22, 10 40, 14 58 C 18 76, 34 88, 52 86 C 66 84, 76 74, 78 62 L 54 62 L 54 48 L 88 48 C 88 68, 76 86, 56 90 C 32 94, 10 78, 8 54 C 6 30, 24 10, 48 8 C 64 6, 80 14, 88 26 Z" fill="url(#gGradArt)" /><path d="M20 78 Q 35 70 50 78 T 80 78" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" /><circle cx="52" cy="55" r="6" fill="white" /></svg>);
+}
+
+function SvgCamel({ w = 58, h = 44 }) {
+  return (<svg width={w} height={h} viewBox="0 0 60 44"><g fill="#8A6A3A" stroke="#5A431F" strokeWidth="1"><path d="M8 28 Q 10 18 18 18 Q 22 12 30 14 Q 38 12 42 18 Q 50 18 50 26 L 52 32 L 48 32 L 48 26 Q 42 30 36 28 Q 30 32 24 28 Q 18 32 14 28 Z" /><path d="M14 12 Q 12 4 18 4 Q 22 4 21 10 L 24 12 L 20 16 L 14 16 Z" /><circle cx="18" cy="8" r="1.2" fill="#1F4A4A" /></g><g stroke="#5A431F" strokeWidth="2" strokeLinecap="round"><line x1="16" y1="32" x2="15" y2="42" /><line x1="28" y1="32" x2="28" y2="42" /><line x1="40" y1="32" x2="41" y2="42" /><line x1="48" y1="32" x2="49" y2="42" /></g><rect x="22" y="16" width="14" height="7" rx="2" fill="#3A9AA8" stroke="white" strokeWidth="1" /></svg>);
+}
+
 function GLogo({ size = 120, showCamel = false }) {
-  return (<div style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1, position: "relative" }}><div style={{ position: "relative", width: size, height: size, display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ position: "absolute", inset: 0 }}><ZelligeStar size={size} /></div><div style={{ width: size * 0.62, height: size * 0.62, background: "#D8D2C4", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #1F4A4A", zIndex: 2 }}><span style={{ fontSize: size * 0.42, fontWeight: 900, color: DARK, fontFamily: "Georgia, serif" }}>G</span></div><div style={{ position: "absolute", bottom: size * 0.08, right: size * 0.08, zIndex: 3, fontSize: size * 0.22 }}>{showCamel ? "🐪" : "🚗"}</div></div><div style={{ fontSize: Math.round(size * 0.21), fontWeight: 900, letterSpacing: Math.round(size * 0.055), color: DARK, marginTop: 6, fontFamily: "system-ui" }}>GO TRANSFER</div></div>);
+  return (<div style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1, position: "relative" }}><div style={{ position: "relative", width: size, height: size, display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ position: "absolute", inset: 0 }}><ZelligeStar size={size} /></div><div style={{ width: size * 0.62, height: size * 0.62, background: "#D8D2C4", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #1F4A4A", zIndex: 2 }}><ArtisticG size={size * 0.52} /></div><div style={{ position: "absolute", bottom: size * 0.02, right: size * 0.02, zIndex: 3 }}>{showCamel ? <SvgCamel w={size * 0.42} h={size * 0.32} /> : <span style={{ fontSize: size * 0.22 }}>🚗</span>}</div></div><div style={{ fontSize: Math.round(size * 0.21), fontWeight: 900, letterSpacing: Math.round(size * 0.055), color: DARK, marginTop: 6, fontFamily: "system-ui" }}>GO TRANSFER</div></div>);
 }
 function GSmall({ size = 58 }) { return <GLogo size={size} showCamel={true} />; }
 
 function SplashScreen() {
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", background: "linear-gradient(180deg,#D8D2C4 0%,#A8D5DE 30%,#3A9AA8 65%,#1F4A4A 100%)" }}>
+    <div style={{ minHeight: "100vh", minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", background: "linear-gradient(180deg,#D8D2C4 0%,#A8D5DE 35%,#3A9AA8 70%,#1F4A4A 100%)", padding: "20px 16px", boxSizing: "border-box" }}>
       <style>{`
-        @keyframes fromTop { 0% { transform: translateY(-200px) rotate(-20deg); opacity: 0; } 70% { transform: translateY(10px) rotate(3deg); opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
-        @keyframes fromLeft { 0% { transform: translateX(-250px) rotate(-15deg); opacity: 0; } 70% { transform: translateX(12px) rotate(2deg); opacity: 1; } 100% { transform: translateX(0) rotate(0deg); opacity: 1; } }
-        @keyframes fromRight { 0% { transform: translateX(250px) rotate(15deg); opacity: 0; } 70% { transform: translateX(-12px) rotate(-2deg); opacity: 1; } 100% { transform: translateX(0) rotate(0deg); opacity: 1; } }
-        @keyframes fromBottom { 0% { transform: translateY(200px) rotate(10deg); opacity: 0; } 70% { transform: translateY(-12px) rotate(-2deg); opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
-        @keyframes carDrive { 0% { transform: translateX(-320px); } 70% { transform: translateX(0px); } 75% { transform: translateX(-8px); } 80% { transform: translateX(4px); } 85% { transform: translateX(-2px); } 100% { transform: translateX(0); } }
-        @keyframes carBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes fromTop { 0% { transform: translateY(-120px) rotate(-12deg); opacity: 0; } 70% { transform: translateY(6px) rotate(2deg); opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
+        @keyframes fromLeft { 0% { transform: translateX(-140px) rotate(-10deg); opacity: 0; } 70% { transform: translateX(8px) rotate(1deg); opacity: 1; } 100% { transform: translateX(0) rotate(0deg); opacity: 1; } }
+        @keyframes fromRight { 0% { transform: translateX(140px) rotate(10deg); opacity: 0; } 70% { transform: translateX(-8px) rotate(-1deg); opacity: 1; } 100% { transform: translateX(0) rotate(0deg); opacity: 1; } }
+        @keyframes fromBottom { 0% { transform: translateY(120px) rotate(8deg); opacity: 0; } 70% { transform: translateY(-8px) rotate(-1deg); opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
+        @keyframes carDrive { 0% { transform: translateX(-220px); } 70% { transform: translateX(0px); } 75% { transform: translateX(-6px); } 80% { transform: translateX(3px); } 100% { transform: translateX(0); } }
+        @keyframes carBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
         @keyframes wheelSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes bubble { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: 0.6; } 100% { transform: translateY(-600px) scale(1.4); opacity: 0; } }
-        @keyframes logoGlow { 0%,100% { box-shadow: 0 0 30px rgba(58,154,168,0.4); } 50% { box-shadow: 0 0 60px rgba(58,154,168,0.8); } }
-        @keyframes camelWalk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes bubble { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: 0.5; } 100% { transform: translateY(-500px) scale(1.3); opacity: 0; } }
+        @keyframes sunGlow { 0%,100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
       `}</style>
-      {[20, 80, 150, 240, 300, 340].map((left, i) => (
-        <div key={i} style={{ position: "absolute", left: left, bottom: -30, width: 14 + i * 6, height: 14 + i * 6, background: "rgba(255,255,255,0.25)", borderRadius: "50%", animation: `bubble ${3 + i * 0.7}s linear infinite`, animationDelay: `${i * 0.6}s` }} />
+      {[16, 70, 130, 210, 280, 330].map((left, i) => (
+        <div key={i} style={{ position: "absolute", left: left, bottom: -20, width: 10 + i * 4, height: 10 + i * 4, background: "rgba(255,255,255,0.22)", borderRadius: "50%", animation: `bubble ${3 + i * 0.6}s linear infinite`, animationDelay: `${i * 0.5}s` }} />
       ))}
-      <div style={{ position: "relative", width: 170, height: 170, display: "flex", alignItems: "center", justifyContent: "center", animation: "fromTop 0.8s ease-out both" }}>
-        <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "linear-gradient(135deg,#D8D2C4,#A8D5DE,#3A9AA8)", animation: "logoGlow 2.5s ease-in-out infinite", transform: "rotate(15deg)" }} />
-        <div style={{ position: "absolute", inset: 10, borderRadius: "50%", background: "white", display: "flex", alignItems: "center", justifyContent: "center", border: "4px solid #3A9AA8" }}>
-          <span style={{ fontSize: 88, fontWeight: 900, color: "#1F4A4A", fontFamily: "Georgia, serif", lineHeight: 1 }}>G</span>
-        </div>
-        <div style={{ position: "absolute", bottom: 8, right: 8, fontSize: 34, zIndex: 3, animation: "camelWalk 1.8s ease-in-out infinite" }}>🐪</div>
-        <div style={{ position: "absolute", top: -8, left: 12, fontSize: 22 }}>✦</div>
-      </div>
-      <div style={{ display: "flex", alignItems: "baseline", marginTop: 28, gap: 2 }}>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromTop 0.7s 0.3s ease-out both" }}>G</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromLeft 0.7s 0.45s ease-out both" }}>O</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromRight 0.7s 0.6s ease-out both", marginLeft: 16 }}>T</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromBottom 0.7s 0.75s ease-out both" }}>R</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromTop 0.7s 0.9s ease-out both" }}>A</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromLeft 0.7s 1.05s ease-out both" }}>N</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromRight 0.7s 1.2s ease-out both" }}>S</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromBottom 0.7s 1.35s ease-out both" }}>F</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromTop 0.7s 1.5s ease-out both" }}>E</span>
-        <span style={{ fontSize: 72, fontWeight: 900, color: "white", textShadow: "0 6px 20px rgba(0,0,0,0.25)", animation: "fromLeft 0.7s 1.65s ease-out both" }}>R</span>
-      </div>
-      <div style={{ width: 220, height: 4, background: "rgba(255,255,255,0.8)", borderRadius: 99, marginTop: 14 }} />
-      <div style={{ marginTop: 28, animation: "carDrive 1.8s 1.2s ease-out both" }}>
-        <div style={{ animation: "carBounce 0.6s ease-in-out infinite", position: "relative", width: 150, height: 70 }}>
-          <div style={{ position: "absolute", top: 8, left: 18, right: 18, height: 34, background: "#3A9AA8", borderRadius: "18px 18px 8px 8px", border: "3px solid white", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-            <div style={{ width: 22, height: 16, background: "#A8D5DE", borderRadius: 4 }} />
-            <div style={{ width: 22, height: 16, background: "#A8D5DE", borderRadius: 4 }} />
-          </div>
-          <div style={{ position: "absolute", top: 36, left: 6, right: 6, height: 22, background: "#3A9AA8", borderRadius: 12, border: "3px solid white", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span style={{ color: "white", fontSize: 10, fontWeight: 900, letterSpacing: 1 }}>GO • TRANSFER</span>
-          </div>
-          <div style={{ position: "absolute", bottom: 2, left: 22, width: 26, height: 26, background: "#1F4A4A", borderRadius: "50%", border: "4px solid white", display: "flex", alignItems: "center", justifyContent: "center", animation: "wheelSpin 0.8s linear infinite" }}>
-            <div style={{ width: 6, height: 6, background: "white", borderRadius: "50%" }} />
-          </div>
-          <div style={{ position: "absolute", bottom: 2, right: 22, width: 26, height: 26, background: "#1F4A4A", borderRadius: "50%", border: "4px solid white", display: "flex", alignItems: "center", justifyContent: "center", animation: "wheelSpin 0.8s linear infinite" }}>
-            <div style={{ width: 6, height: 6, background: "white", borderRadius: "50%" }} />
+      <div style={{ position: "relative", width: 148, height: 148, display: "flex", alignItems: "center", justifyContent: "center", animation: "fromTop 0.8s ease-out both", flexShrink: 0 }}>
+        <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "conic-gradient(from 0deg,#D8D2C4,#A8D5DE,#3A9AA8,#1F4A4A,#A8D5DE,#D8D2C4)", padding: 4 }}>
+          <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "white", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", top: 18, right: 22, width: 22, height: 22, background: "#F2C94C", borderRadius: "50%", animation: "sunGlow 2s ease-in-out infinite" }} />
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 38, background: "linear-gradient(180deg,#A8D5DE,#3A9AA8)", borderRadius: "0 0 100px 100px" }} />
+            <div style={{ position: "relative", zIndex: 2 }}><ArtisticG size={86} /></div>
+            <div style={{ position: "absolute", bottom: 6, left: 8, fontSize: 9, color: "white", fontWeight: 900, letterSpacing: 1, zIndex: 3 }}>AGADIR</div>
           </div>
         </div>
-        <div style={{ width: 170, height: 6, background: "rgba(0,0,0,0.15)", borderRadius: 99, margin: "4px auto 0 auto" }} />
+        <div style={{ position: "absolute", bottom: -4, right: -14, zIndex: 4 }}><SvgCamel w={58} h={44} /></div>
       </div>
-      <div style={{ display: "flex", gap: 8, marginTop: 22 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", marginTop: 22, maxWidth: "92vw", gap: 0, lineHeight: 1 }}>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromTop 0.6s 0.3s ease-out both" }}>G</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromLeft 0.6s 0.4s ease-out both" }}>O</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromRight 0.6s 0.5s ease-out both", marginLeft: 10 }}>T</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromBottom 0.6s 0.6s ease-out both" }}>R</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromTop 0.6s 0.7s ease-out both" }}>A</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromLeft 0.6s 0.8s ease-out both" }}>N</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromRight 0.6s 0.9s ease-out both" }}>S</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromBottom 0.6s 1s ease-out both" }}>F</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromTop 0.6s 1.1s ease-out both" }}>E</span>
+        <span style={{ fontSize: "clamp(36px, 11vw, 52px)", fontWeight: 900, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.25)", animation: "fromLeft 0.6s 1.2s ease-out both" }}>R</span>
+      </div>
+      <div style={{ width: 160, height: 4, background: "rgba(255,255,255,0.85)", borderRadius: 99, marginTop: 12 }} />
+      <div style={{ marginTop: 22, animation: "carDrive 1.6s 1.1s ease-out both", maxWidth: "92vw" }}>
+        <div style={{ animation: "carBounce 0.6s ease-in-out infinite", position: "relative", width: 132, height: 62 }}>
+          <svg width="132" height="62" viewBox="0 0 132 62"><defs><linearGradient id="carGradSplash" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="#3A9AA8" /><stop offset="100%" stopColor="#1F4A4A" /></linearGradient></defs><path d="M14 38 Q 16 18 34 16 L 52 12 Q 60 10 70 12 L 96 16 Q 114 20 116 32 Q 118 40 108 42 L 20 42 Q 10 42 14 38 Z" fill="url(#carGradSplash)" stroke="white" strokeWidth="2.5" /><rect x="30" y="20" width="22" height="13" rx="3" fill="#A8D5DE" stroke="white" strokeWidth="1.5" /><rect x="58" y="20" width="22" height="13" rx="3" fill="#A8D5DE" stroke="white" strokeWidth="1.5" /><rect x="44" y="34" width="44" height="5" rx="2.5" fill="white" opacity="0.9" /><g><circle cx="34" cy="44" r="13" fill="#1F4A4A" stroke="white" strokeWidth="3" /><circle cx="34" cy="44" r="4" fill="white" style={{ transformOrigin: "34px 44px", animation: "wheelSpin 0.7s linear infinite" }} /><circle cx="96" cy="44" r="13" fill="#1F4A4A" stroke="white" strokeWidth="3" /><circle cx="96" cy="44" r="4" fill="white" style={{ transformOrigin: "96px 44px", animation: "wheelSpin 0.7s linear infinite" }} /></g><circle cx="120" cy="28" r="2.5" fill="#F2C94C" /></svg>
+        </div>
+        <div style={{ width: 150, height: 5, background: "rgba(0,0,0,0.15)", borderRadius: 99, margin: "2px auto 0 auto" }} />
+      </div>
+      <div style={{ display: "flex", gap: 7, marginTop: 18 }}>
         {[0,1,2].map(i => (
-          <div key={i} style={{ width: 10, height: 10, borderRadius: 99, background: "white", opacity: 0.9, animation: `camelWalk 0.8s ${i * 0.2}s ease-in-out infinite` }} />
+          <div key={i} style={{ width: 9, height: 9, borderRadius: 99, background: "white", opacity: 0.9, animation: `carBounce 0.8s ${i * 0.2}s ease-in-out infinite` }} />
         ))}
       </div>
     </div>
