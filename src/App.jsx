@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "./supabase";
-import Admin from "./Admin";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -30,9 +29,9 @@ function WhatsAppIcon({ size = 28 }) { return (<svg width={size} height={size} v
 
 function ZelligeStar({ size = 100 }) { return (<svg width={size} height={size} viewBox="0 0 100 100"><g fill="none" stroke={DARK} strokeWidth="2"><rect x="22" y="22" width="56" height="56" /><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" /></g><circle cx="50" cy="50" r="16" fill={GOLD} stroke="#fff" strokeWidth="1" /><circle cx="50" cy="50" r="8" fill="#FFF8EC" /><g fill={RED}><circle cx="50" cy="12" r="4" /><circle cx="50" cy="88" r="4" /><circle cx="12" cy="50" r="4" /><circle cx="88" cy="50" r="4" /></g></svg>); }
 
-function ZelligeCorner({ color1 = SKY, color2 = GOLD, position = "topRight" }) {
+function ZelligeCorner({ position = "topRight" }) {
   const pos = position === "topRight" ? { top: 0, right: 0 } : position === "bottomLeft" ? { bottom: 0, left: 0, transform: "rotate(180deg)" } : position === "topLeft" ? { top: 0, left: 0, transform: "scaleX(-1)" } : { bottom: 0, right: 0, transform: "scaleY(-1)" };
-  return (<div style={{ position: "absolute", ...pos, opacity: 0.9, pointerEvents: "none", zIndex: 0 }}><svg width="170" height="170" viewBox="0 0 170 170"><g><polygon points="170,0 110,0 170,60" fill={color1} /><polygon points="110,0 70,0 110,40 140,20" fill={DARK} /><polygon points="70,0 30,0 70,40" fill={color2} /><polygon points="170,60 170,110 130,80" fill={RED} /><polygon points="170,110 170,170 110,110" fill={color1} /><polygon points="110,110 80,80 110,50 140,80" fill="#FFF8EC" stroke={DARK} strokeWidth="1.5" /><polygon points="80,80 110,110 80,140 50,110" fill={color2} /><polygon points="50,110 20,80 50,50 80,80" fill={DARK} /></g></svg></div>);
+  return (<div style={{ position: "absolute", ...pos, opacity: 1, pointerEvents: "none", zIndex: 0 }}><svg width="180" height="180" viewBox="0 0 180 180"><g><polygon points="180,0 140,0 180,40" fill="#5FA8C9" /><polygon points="140,0 110,0 130,30 160,20" fill="#A8D5BA" /><polygon points="110,0 80,0 110,30" fill="#5FA8C9" /><polygon points="180,40 180,80 150,60" fill="#A8D5BA" /><polygon points="180,80 180,120 140,90" fill="#5FA8C9" /><polygon points="140,90 110,70 140,50 170,70" fill="#FFF8EC" stroke="#5FA8C9" strokeWidth="1.5" /><polygon points="110,70 140,90 110,120 80,100" fill="#A8D5BA" /><polygon points="80,100 50,80 80,60 110,70" fill="#5FA8C9" /><polygon points="110,120 80,100 110,80 140,90" fill="#E9A23B" opacity="0.35" /></g></svg></div>);
 }
 
 function GLogo({ size = 120 }) {
@@ -169,7 +168,6 @@ function BotChat({ open, onClose, lang, setLang, onBookVoice }) {
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [msgs, open]);
   useEffect(() => { if (open && msgs.length === 0) pushBot(getT(langLocal).hello); }, [open]);
   useEffect(() => { setLangLocal(lang); }, [lang]);
-
   const handleUserText = (raw) => {
     const text = String(raw || "").trim();
     if (!text) return;
@@ -233,7 +231,6 @@ function BotChat({ open, onClose, lang, setLang, onBookVoice }) {
     }
     setTimeout(() => pushBot(fill(T.fallback, mem)), 300);
   };
-
   const handleSend = () => { const t = input; setInput(""); handleUserText(t); };
   if (!open) return null;
   return (<div style={{ position: "fixed", bottom: 90, left: 12, right: 12, zIndex: 9999, maxWidth: 480, margin: "0 auto" }}><div style={{ background: "white", borderRadius: 24, overflow: "hidden", boxShadow: "0 12px 40px rgba(0,0,0,0.3)", border: "2px solid #E9A23B" }}><div style={{ background: GRADIENT_G, padding: "14px 16px", display: "flex", alignItems: "center", gap: 10 }}><TeaBot size={46} animated={true} /><div style={{ flex: 1 }}><div style={{ color: "white", fontWeight: 900, fontSize: 17 }}>GO BOT 🫖</div><div style={{ color: "#FFF8EC", fontSize: 12 }}>Online - Atay</div></div><div style={{ display: "flex", gap: 4 }}>{LANG_LIST.map((l) => <button key={l.code} onClick={() => { setLangLocal(l.code); if (setLang) setLang(l.code); pushBot(getT(l.code).hello); }} style={{ background: langLocal === l.code ? "white" : "rgba(255,255,255,0.3)", border: "none", borderRadius: 99, padding: "6px 8px", cursor: "pointer" }}><Flag code={l.code} size={18} /></button>)}</div><button onClick={onClose} style={{ background: "rgba(255,255,255,0.9)", color: DARK, border: "none", width: 32, height: 32, borderRadius: 99, fontWeight: 900 }}>X</button></div><div ref={scrollRef} style={{ height: 340, overflowY: "auto", padding: 14, background: "#FFF8EC", display: "flex", flexDirection: "column", gap: 8 }}>{msgs.map((m, i) => (<div key={i} style={{ alignSelf: m.who === "user" ? "flex-end" : "flex-start", background: m.who === "user" ? GRADIENT_SOFT : "#fff", color: m.who === "user" ? "white" : DARK, padding: "10px 14px", borderRadius: 16, maxWidth: "85%", fontSize: 15, lineHeight: 1.4 }}>{m.text}</div>))}</div><div style={{ display: "flex", gap: 8, padding: 12, background: "white", borderTop: "1px solid #A8D5BA" }}><input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") handleSend(); }} placeholder="Ecris ici..." style={{ flex: 1, padding: 14, borderRadius: 99, border: "1.5px solid #A8D5BA", fontSize: 15, outline: "none" }} /><button onClick={handleSend} style={{ width: 48, height: 48, borderRadius: 99, border: "none", background: GRADIENT_SOFT, color: "white", fontSize: 20, fontWeight: 900 }}>➤</button></div></div></div>);
@@ -261,7 +258,7 @@ function DriverMapPage({ bookings, drivers }) {
       marker.bindPopup("<b>" + (b.pickup || "") + " -> " + (b.dropoff || "") + "</b><br/>" + (b.price || "") + " DH<br/>" + (b.travel_date || "") + " " + (b.travel_time || ""));
     });
   }, [filtered]);
-  return (<div style={{ padding: 16, background: BG, minHeight: "100vh", paddingBottom: 110, position: "relative", overflow: "hidden" }}><ZelligeCorner position="topRight" color1={MINT} color2={SKY} /><h2 style={{ color: DARK, position: "relative", zIndex: 1 }}>Carte Live - Chauffeurs</h2><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher..." style={{ width: "100%", padding: 14, borderRadius: 14, border: "1px solid #A8D5BA", marginBottom: 12, position: "relative", zIndex: 1 }} /><div ref={mapRef} style={{ height: 320, borderRadius: 20, overflow: "hidden", border: "2px solid #E9A23B", position: "relative", zIndex: 1 }} /><div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 10, position: "relative", zIndex: 1 }}>{filtered.map((b) => (<div key={b.id} style={{ background: "white", borderRadius: 16, padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}><div><b>{b.pickup} → {b.dropoff}</b><div style={{ color: "#666", fontSize: 13 }}>{b.travel_date} {b.travel_time} - {b.price} DH - {b.status}</div></div><div style={{ fontWeight: 900, color: DARK }}>{b.price} DH</div></div>))}{drivers.map((d) => (<div key={d.id} style={{ background: "white", borderRadius: 16, padding: 14 }}><b>{d.name}</b> - {d.vehicle} - {d.is_online ? "🟢 Online" : "🔴 Offline"}</div>))}</div></div>);
+  return (<div style={{ padding: 16, background: BG, minHeight: "100vh", paddingBottom: 110, position: "relative", overflow: "hidden" }}><ZelligeCorner position="topRight" /><h2 style={{ color: DARK, position: "relative", zIndex: 1 }}>Carte Live - Chauffeurs</h2><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher..." style={{ width: "100%", padding: 14, borderRadius: 14, border: "1px solid #A8D5BA", marginBottom: 12, position: "relative", zIndex: 1 }} /><div ref={mapRef} style={{ height: 320, borderRadius: 20, overflow: "hidden", border: "2px solid #E9A23B", position: "relative", zIndex: 1 }} /><div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 10, position: "relative", zIndex: 1 }}>{filtered.map((b) => (<div key={b.id} style={{ background: "white", borderRadius: 16, padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}><div><b>{b.pickup} → {b.dropoff}</b><div style={{ color: "#666", fontSize: 13 }}>{b.travel_date} {b.travel_time} - {b.price} DH - {b.status}</div></div><div style={{ fontWeight: 900, color: DARK }}>{b.price} DH</div></div>))}{drivers.map((d) => (<div key={d.id} style={{ background: "white", borderRadius: 16, padding: 14 }}><b>{d.name}</b> - {d.vehicle} - {d.is_online ? "🟢 Online" : "🔴 Offline"}</div>))}</div></div>);
 }
 
 function DriverRegister({ onBack, onSaved }) {
@@ -366,13 +363,11 @@ function App() {
   const [showInvite, setShowInvite] = useState(false);
   const [inviteLink, setInviteLink] = useState("");
   const [showSupport, setShowSupport] = useState(false);
-
   const basePrice = getPrice(pickup, dropoff);
   const extra = getVehicleExtra(selectedCar);
   const priceBeforeCoupon = basePrice + extra;
   const currentPrice = applyCoupon(coupon, priceBeforeCoupon);
   const tripInfo = getTripInfo(pickup, dropoff);
-
   useEffect(() => { const tt = setTimeout(() => setShowSplash(false), 2500); return () => clearTimeout(tt); }, []);
   useEffect(() => {
     try {
@@ -408,7 +403,6 @@ function App() {
       .subscribe();
     return () => { supabase.removeChannel(ch); };
   }, [myBooking?.id]);
-
   const handleBotBook = (from, to, mem) => {
     if (from) setPickup(from);
     if (to) setDropoff(to);
@@ -489,28 +483,25 @@ function App() {
   };
   const openChat = (booking, me) => { setChatBooking(booking); setChatMe(me); setShowChat(true); };
   const renderStars = () => { return (<div style={{ display: "flex", gap: 4 }}>{[1, 2, 3, 4, 5].map((i) => (<button key={i} onClick={() => setRating(i)} style={{ background: "none", border: "none", fontSize: 28, cursor: "pointer" }}>{i <= rating ? "⭐" : "☆"}</button>))}</div>); };
-
   if (showSplash) return (<div style={{ background: "#1B3A6B", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, position: "relative", overflow: "hidden" }}><div style={{ position: "absolute", inset: 0, opacity: 0.18 }}><svg width="100%" height="100%"><defs><pattern id="z" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="none" /><path d="M30 5 L55 30 L30 55 L5 30 Z" fill="none" stroke="#FFF8EC" strokeWidth="1.5" /><circle cx="30" cy="30" r="6" fill="#E9A23B" /></pattern></defs><rect width="100%" height="100%" fill="url(#z)" /></svg></div><div style={{ background: "#FFF8EC", borderRadius: 32, padding: 28, position: "relative", zIndex: 2 }}><GLogo size={160} /></div><div style={{ color: "white", fontWeight: 900, fontSize: 18, position: "relative", zIndex: 2 }}>Votre Voyage Notre Priorité 🫖</div><div style={{ color: "#A8D5BA", fontSize: 13, position: "relative", zIndex: 2 }}>Agadir - Tamraght - Taghazout - Marrakech</div></div>);
-
   if (showLegal) return (<div style={{ maxWidth: 760, margin: "0 auto", padding: 20, lineHeight: 1.8, background: BG, minHeight: "100vh", color: DARK, fontSize: 16 }}><button onClick={() => setShowLegal(false)} style={{ background: GRADIENT_SOFT, color: "white", border: "none", padding: "12px 20px", borderRadius: 99, fontWeight: 800 }}>Retour</button><div style={{ margin: "20px 0", display: "flex", alignItems: "center", gap: 14 }}><GSmall size={64} /><div><h1 style={{ margin: 0, fontSize: 28, color: DARK }}>GO TRANSFER</h1><div style={{ color: "#888", fontSize: 14 }}>Votre Voyage Notre Priorite - Agadir</div></div></div><div style={{ background: "#fff", borderRadius: 20, padding: 20, border: "1px solid #A8D5BA" }}><h2 style={{ color: DARK, borderBottom: "2px solid #E9A23B", paddingBottom: 8 }}>Mentions Legales</h2><p><b>Editeur :</b> GO TRANSFER<br /><b>Responsable :</b> Ayoub Lamoiden<br /><b>Adresse :</b> Agadir 80000 Maroc<br /><b>Email :</b> ayoublamoidensupport@gmail.com<br /><b>Telephone / WhatsApp :</b> +212 695 205007<br /><b>Zone :</b> Agadir - Aourir - Tamraght - Taghazout - Imsouane - Marrakech - Aeroport Agadir</p></div><p style={{ color: "#888", fontSize: 13, textAlign: "center", marginTop: 16 }}>© 2026 GO TRANSFER - Tous droits reserves.</p></div>);
-
   if (showDriverRegister) return <DriverRegister onBack={() => setShowDriverRegister(false)} onSaved={(d) => { setDriverProfile(d); localStorage.setItem("go_driver_profile", JSON.stringify(d)); setShowDriverRegister(false); alert("Inscription envoyee - En attente validation"); }} />;
   if (showChat && chatBooking) return <ChatBox booking={chatBooking} lang={lang} me={chatMe} onBack={() => setShowChat(false)} clientName={chatBooking.name} driverName={chatBooking.driver_name} />;
-
   return (<div style={{ background: GRADIENT_G, minHeight: "100vh", paddingBottom: 120, fontFamily: "system-ui", position: "relative", overflow: "hidden" }}>
-    <ZelligeCorner position="topRight" color1={SKY} color2={RED} />
-    <ZelligeCorner position="bottomLeft" color1={DARK} color2={GOLD} />
+    <ZelligeCorner position="topRight" />
+    <ZelligeCorner position="bottomLeft" />
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", position: "relative", zIndex: 1 }}>
       <button onClick={() => setShowMenu(true)} style={{ background: "rgba(255,255,255,0.9)", border: "none", borderRadius: 99, width: 52, height: 52, display: "flex", alignItems: "center", justifyContent: "center" }}><Hamburger /></button>
       <div style={{ background: "rgba(255,255,255,0.9)", borderRadius: 999, padding: "6px 10px", display: "flex", alignItems: "center", gap: 6 }}><GLogo size={42} /></div>
       <div style={{ display: "flex", gap: 6 }}>{LANG_LIST.map((l) => (<button key={l.code} onClick={() => setLang(l.code)} style={{ background: lang === l.code ? "white" : "rgba(255,255,255,0.5)", border: "none", borderRadius: 99, padding: "8px 8px", cursor: "pointer" }}><Flag code={l.code} size={20} /></button>))}</div>
     </div>
-
     {screen === "home" && mode === "client" && (<div style={{ padding: "0 16px", position: "relative", zIndex: 1 }}>
-      <div style={{ background: "rgba(255,255,255,0.92)", borderRadius: 24, padding: 20, textAlign: "center" }}>
-        <div style={{ fontSize: 26, fontWeight: 900, color: DARK }}>{t.title}</div>
-        <div style={{ color: "#666", fontSize: 14, marginTop: 4 }}>{t.subtitle}</div>
-        <div style={{ display: "flex", gap: 8, marginTop: 14 }}><button onClick={() => { setBookingStep(1); setScreen("home"); }} style={{ flex: 1, background: GRADIENT_SOFT, color: "white", border: "none", padding: 12, borderRadius: 99, fontWeight: 800 }}>{t.bookNow}</button><button onClick={() => setScreen("track")} style={{ flex: 1, background: "white", border: "1.5px solid #E9A23B", color: DARK, padding: 12, borderRadius: 99, fontWeight: 800 }}>{t.track}</button></div>
+      <div style={{ background: "white", borderRadius: 24, padding: 4, border: "3px solid #A8D5BA", position: "relative", overflow: "hidden" }}>
+        <div style={{ background: "linear-gradient(135deg,#A8D5BA22,#5FA8C922)", borderRadius: 20, padding: 16, textAlign: "center" }}>
+          <div style={{ fontSize: 26, fontWeight: 900, color: DARK }}>{t.title}</div>
+          <div style={{ color: "#666", fontSize: 14, marginTop: 4 }}>{t.subtitle}</div>
+          <div style={{ display: "flex", gap: 8, marginTop: 14 }}><button onClick={() => { setBookingStep(1); setScreen("home"); }} style={{ flex: 1, background: GRADIENT_SOFT, color: "white", border: "none", padding: 12, borderRadius: 99, fontWeight: 800 }}>{t.bookNow}</button><button onClick={() => setScreen("track")} style={{ flex: 1, background: "white", border: "1.5px solid #E9A23B", color: DARK, padding: 12, borderRadius: 99, fontWeight: 800 }}>{t.track}</button></div>
+        </div>
       </div>
       {bookingStep === 1 && (<div style={CARD}>
         <div style={{ fontWeight: 900, fontSize: 20, color: DARK, marginBottom: 12 }}>1 - {t.from} → {t.to}</div>
@@ -544,7 +535,6 @@ function App() {
         <button onClick={() => openChat(myBooking, "client")} style={{ width: "100%", background: "white", border: "1.5px solid #E9A23B", padding: 16, borderRadius: 16, fontWeight: 800, marginTop: 10 }}>Chat avec chauffeur</button>
       </div>)}
     </div>)}
-
     {screen === "track" && (<div style={{ padding: "0 16px", position: "relative", zIndex: 1 }}>
       <div style={CARD}>
         <div style={{ fontWeight: 900, fontSize: 20, color: DARK }}>{t.track}</div>
@@ -560,31 +550,24 @@ function App() {
         </div>)}
       </div>
     </div>)}
-
     {screen === "driver" && (<div style={{ padding: "0 16px", position: "relative", zIndex: 1 }}>
       {!driverProfile ? (<div style={CARD}><h2 style={{ color: DARK, margin: 0 }}>Espace Chauffeur</h2><p style={{ color: "#666" }}>Rejoins GO TRANSFER - Gagne avec chaque course - Commission 15%</p><button onClick={() => setShowDriverRegister(true)} style={BLACK_BTN}>S inscrire comme chauffeur</button><button onClick={() => setScreen("driverMap")} style={{ width: "100%", background: "white", border: "1.5px solid #E9A23B", padding: 16, borderRadius: 16, fontWeight: 800, marginTop: 10 }}>Voir la carte</button></div>) : (<div style={CARD}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><div><b style={{ fontSize: 20 }}>{driverProfile.name}</b><div style={{ color: "#666", fontSize: 13 }}>{driverProfile.vehicle} - {driverProfile.plate}</div></div><button onClick={handleDriverOnline} style={{ background: driverStatus === "online" ? "#22C55E" : "#EF4444", color: "white", border: "none", padding: "10px 18px", borderRadius: 99, fontWeight: 800 }}>{driverStatus === "online" ? "Online" : "Offline"}</button></div><button onClick={() => setScreen("driverMap")} style={{ ...BLACK_BTN, marginTop: 14 }}>Carte Live</button></div>)}
       <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 12 }}>{driverBookings.filter((b) => b.status === "Pending" || b.driver_id === driverProfile?.id).map((b) => (<div key={b.id} style={CARD}><div style={{ display: "flex", justifyContent: "space-between" }}><b>{b.pickup} → {b.dropoff}</b><b style={{ color: DARK }}>{b.price} DH</b></div><div style={{ fontSize: 13, color: "#666", marginTop: 6 }}>{b.travel_date} {b.travel_time} - {b.name} - {b.phone} - Code {b.track_code}</div><div style={{ fontSize: 12, color: "#888" }}>Net chauffeur : {Math.round(b.price * 0.85)} DH - Commission {Math.round(b.price * 0.15)} DH</div>{b.status === "Pending" && driverProfile && (<button onClick={() => handleAccept(b)} style={{ ...BLACK_BTN, marginTop: 12 }}>Accepter - {Math.round(b.price * 0.85)} DH Net</button>)} {b.status !== "Pending" && (<div style={{ display: "flex", gap: 8, marginTop: 12 }}><button onClick={() => openChat(b, "driver")} style={{ flex: 1, background: GRADIENT_SOFT, color: "white", border: "none", padding: 12, borderRadius: 99, fontWeight: 800 }}>Chat Client</button><a href={"tel:" + b.phone} style={{ flex: 1, background: "white", border: "1.5px solid #E9A23B", padding: 12, borderRadius: 99, fontWeight: 800, textAlign: "center", textDecoration: "none", color: DARK }}>Appeler</a></div>)}</div>))}</div>
     </div>)}
     {screen === "driverMap" && <DriverMapPage bookings={driverBookings} drivers={drivers} />}
-    {screen === "Admin" && <Admin onBack={() => setScreen("home")} />}
-
     <div style={{ padding: "16px", display: "flex", gap: 12, position: "relative", zIndex: 1 }}>
       <a href={"mailto:" + SUPPORT_EMAIL + "?subject=GO TRANSFER - Support"} style={{ flex: 1, background: "white", borderRadius: 20, padding: 18, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,0,0,0.12)", textDecoration: "none" }}><GmailIcon size={42} /></a>
       <a href={SUPPORT_WHATSAPP} target="_blank" rel="noreferrer" style={{ flex: 1, background: "#25D366", borderRadius: 20, padding: 18, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(37,211,102,0.35)", textDecoration: "none" }}><WhatsAppIcon size={42} /></a>
     </div>
-
     <button onClick={() => setShowBot(!showBot)} style={{ position: "fixed", bottom: 88, right: 14, zIndex: 9990, background: "transparent", border: "none", padding: 0, cursor: "pointer" }}>
       <TeaBot size={68} animated={true} />
       {showBotTip && (<div style={{ position: "absolute", bottom: 72, right: 0, background: "white", color: DARK, padding: "8px 12px", borderRadius: 14, fontSize: 12, fontWeight: 800, whiteSpace: "nowrap", boxShadow: "0 6px 20px rgba(0,0,0,0.2)" }}>Besoin d aide ? Parle a GO BOT 🫖<button onClick={(e) => { e.stopPropagation(); setShowBotTip(false); }} style={{ background: "none", border: "none", marginLeft: 6, fontWeight: 900 }}>X</button></div>)}
     </button>
-
     <div style={BOTTOM_NAV}>
       <button onClick={() => { setMode("client"); setScreen("home"); }} style={{ flex: 1, background: mode === "client" && screen === "home" ? "white" : "transparent", border: "none", padding: 12, borderRadius: 99, fontWeight: 800, color: mode === "client" && screen === "home" ? DARK : "white" }}>🏠 Accueil</button>
       <button onClick={() => { setMode("client"); setScreen("track"); }} style={{ flex: 1, background: mode === "client" && screen === "track" ? "white" : "transparent", border: "none", padding: 12, borderRadius: 99, fontWeight: 800, color: mode === "client" && screen === "track" ? DARK : "white" }}>🔍 Suivre</button>
       <button onClick={() => { setMode("driver"); setScreen("driver"); }} style={{ flex: 1, background: mode === "driver" ? "white" : "transparent", border: "none", padding: 12, borderRadius: 99, fontWeight: 800, color: mode === "driver" ? DARK : "white" }}>🚖 Driver</button>
-      <button onClick={() => { setMode("client"); setScreen("Admin"); }} style={{ flex: 1, background: screen === "Admin" ? "white" : "transparent", border: "none", padding: 12, borderRadius: 99, fontWeight: 800, color: screen === "Admin" ? DARK : "white" }}>🛡️ Admin</button>
     </div>
-
     {showMenu && (<div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", zIndex: 10000 }} onClick={() => setShowMenu(false)}><div style={{ background: GRADIENT_G, width: "85%", maxWidth: 360, height: "100%", padding: 20, color: "white", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><GLogo size={48} /><button onClick={() => setShowMenu(false)} style={{ background: "rgba(255,255,255,0.85)", color: DARK, border: "none", width: 36, height: 36, borderRadius: 99, fontWeight: 900 }}>X</button></div><div style={{ background: "rgba(255,255,255,0.85)", borderRadius: 20, padding: 16, marginTop: 18, color: DARK }}><div style={{ fontWeight: 700, marginBottom: 10 }}>{t.settingsMode}: {mode === "client" ? t.client : t.driver}</div><button onClick={() => { setMode(mode === "client" ? "driver" : "client"); setScreen(mode === "client" ? "driver" : "home"); setShowMenu(false); }} style={{ width: "100%", padding: 14, borderRadius: 14, border: "none", background: "white", color: DARK, fontWeight: 800 }}>{mode === "client" ? t.settingsDriver : t.settingsClient}</button><div style={{ fontWeight: 700, marginTop: 16, marginBottom: 10 }}>{t.settingsLang}</div>{LANG_LIST.map((l) => <button key={l.code} onClick={() => setLang(l.code)} style={{ display: "flex", width: "100%", alignItems: "center", gap: 10, padding: "12px 6px", background: "transparent", border: "none", color: DARK, fontSize: 18 }}><Flag code={l.code} />{l.label}{lang === l.code && <span style={{ marginLeft: "auto" }}>✓</span>}</button>)}<button onClick={() => { setShowMenu(false); setShowLegal(true); }} style={{ display: "flex", width: "100%", padding: "12px 6px", background: "transparent", border: "none", color: DARK, fontSize: 18 }}>{t.settingsLegal}</button></div><div style={{ background: "rgba(255,255,255,0.85)", borderRadius: 20, padding: 16, marginTop: 12, color: DARK }}>{t.settingsPoints} : <b>{points} pts</b></div><div style={{ background: "rgba(255,255,255,0.85)", borderRadius: 20, padding: 16, marginTop: 12, display: "flex", flexDirection: "column" }}><button onClick={() => { setShowMenu(false); setShowSupport(true); }} style={{ padding: "12px 6px", background: "transparent", border: "none", color: DARK, fontSize: 18, textAlign: "left", display: "flex", alignItems: "center", gap: 10 }}><WhatsAppIcon size={24} /></button><button onClick={() => { setShowMenu(false); handleInvite(); }} style={{ padding: "12px 6px", background: "transparent", border: "none", color: DARK, fontSize: 18, textAlign: "left" }}>{t.settingsInvite}</button><button onClick={() => { if (window.confirm(t.settingsDelete + " ?")) { localStorage.clear(); setMyBooking(null); setShowMenu(false); alert("Compte supprime"); } }} style={{ padding: "12px 6px", background: "transparent", border: "none", color: "#9D4A6B", fontSize: 18, textAlign: "left" }}>{t.settingsDelete}</button></div></div></div>)}
     {showBot && <BotChat open={showBot} onClose={() => setShowBot(false)} lang={lang} setLang={setLang} onBookVoice={handleBotBook} />}
     {showPolicyModal && (<div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 10000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}><div style={{ background: "white", borderRadius: 24, padding: 20, width: "100%", maxWidth: 380 }}><h3 style={{ color: DARK, margin: 0 }}>Conditions</h3><p style={{ color: "#666", fontSize: 14, lineHeight: 1.6 }}>Prix fixe {pendingPrice} DH - Cash a bord<br />Annulation gratuite jusqu a 60 min avant<br />Attente 30 min gratuite - Apres 50 DH / 30 min<br />Chat reste visible jusqu a la fin du voyage</p><div style={{ display: "flex", gap: 8 }}><button onClick={() => setShowPolicyModal(false)} style={{ flex: 1, background: "white", border: "1px solid #A8D5BA", padding: 14, borderRadius: 14, fontWeight: 800 }}>Annuler</button><button onClick={confirmBookAfterPolicy} style={{ flex: 1, ...BLACK_BTN }}>J accepte - Reserver</button></div></div></div>)}
