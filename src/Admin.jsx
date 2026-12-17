@@ -10,21 +10,21 @@ const GRAD = "linear-gradient(90deg,#FF6B35,#FFB627,#FFD88A,#00C2A8,#0A0F1E)";
 
 const T = {
   fr: {
-    login: "Connexion Admin", sub: "GO TRANSFER - Admin", code: "Entrez le code Admin", btn: "Connexion →",
+    login: "Connexion Admin", sub: "SOGGNA - Admin", code: "Entrez le code Admin", btn: "Connexion →",
     back: "← Retour Client", revenue: "Revenu Total", bookings: "Réservations", pending: "En attente",
     all: "Toutes les réservations", refresh: "🔄 Actualiser", accept: "✅ Accepter", done: "Terminé",
     cancel: "❌ Annuler", wa: "💬 WhatsApp Client", logout: "Déconnexion Admin", no: "Aucune réservation",
     wrong: "Code incorrect", title: "Tableau de bord Admin", drivers: "Chauffeurs", dashboard: "Tableau de bord", profile: "Profil"
   },
   ar: {
-    login: "دخول الأدمن", sub: "GO TRANSFER - أدمن", code: "دخل كود الأدمن", btn: "دخول →",
+    login: "دخول الأدمن", sub: "SOGGNA - أدمن", code: "دخل كود الأدمن", btn: "دخول →",
     back: "← الرجوع للكليان", revenue: "مجموع الأرباح", bookings: "الحجوزات", pending: "معلق",
     all: "كل الحجوزات", refresh: "🔄 تحديث الحجوزات", accept: "✅ قبول", done: "تم",
     cancel: "❌ إلغاء", wa: "💬 واتساب الكليان", logout: "تسجيل خروج الأدمن", no: "ماكاينش حجوزات",
     wrong: "الكود غلط", title: "لوحة الأدمن", drivers: "الشيفورات", dashboard: "لوحة التحكم", profile: "حسابي"
   },
   en: {
-    login: "Admin Login", sub: "GO TRANSFER - Admin", code: "Enter Admin Code", btn: "Login →",
+    login: "Admin Login", sub: "SOGGNA - Admin", code: "Enter Admin Code", btn: "Login →",
     back: "← Back to Client", revenue: "Total Revenue", bookings: "Bookings", pending: "Pending",
     all: "All Bookings", refresh: "🔄 Refresh Bookings", accept: "✅ Accept", done: "Done",
     cancel: "❌ Cancel", wa: "💬 WhatsApp Client", logout: "Logout Admin", no: "No bookings yet",
@@ -93,14 +93,14 @@ export default function Admin({ lang, setLang, onBack }) {
         {bookings.length === 0 && <div style={{ background: "white", padding: 16, borderRadius: 16, textAlign: "center", color: "#888" }}>{t.no}</div>}
         {bookings.map((b, i) => (
           <div key={b.id} style={{ background: "white", borderRadius: 18, padding: 16, marginBottom: 12 }}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}><div><div style={{ fontSize: 11, color: "#999", fontWeight: 700 }}>#GT-{1000 + i} • {b.travel_date} • {b.travel_time}</div><b>{b.pickup} → {b.dropoff}</b></div><div style={{ textAlign: "right" }}><b style={{ color: GOLD }}>{b.price} MAD</b><div style={{ fontSize: 11, padding: "4px 8px", borderRadius: 20, background: b.status === "Pending" ? "#FFF4E6" : "#E6F7F3", color: b.status === "Pending" ? GOLD : TEAL, fontWeight: 800 }}>{b.status}</div></div></div>
+            <div style={{ display: "flex", justifyContent: "space-between" }}><div><div style={{ fontSize: 11, color: "#999", fontWeight: 700 }}>#SOGGNA-{1000 + i} • {b.travel_date} • {b.travel_time}</div><b>{b.pickup} → {b.dropoff}</b></div><div style={{ textAlign: "right" }}><b style={{ color: GOLD }}>{b.price} MAD</b><div style={{ fontSize: 11, padding: "4px 8px", borderRadius: 20, background: b.status === "Pending" ? "#FFF4E6" : "#E6F7F3", color: b.status === "Pending" ? GOLD : TEAL, fontWeight: 800 }}>{b.status}</div></div></div>
             <div style={{ fontSize: 13, color: "#666", marginTop: 8 }}>👤 {b.name} • 📱 {b.phone} • 💵 Cash • 👥 {b.passengers || 2}</div>
             <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
               <button onClick={() => update(b.id, "Accepted")} style={{ flex: 1, background: "#22C55E", color: "white", padding: 11, border: 0, borderRadius: 10, fontWeight: 800, cursor: "pointer" }}>{t.accept}</button>
               <button onClick={() => update(b.id, "Done")} style={{ flex: 1, background: DARK, color: "white", padding: 11, border: 0, borderRadius: 10, fontWeight: 800, cursor: "pointer" }}>{t.done}</button>
               <button onClick={() => update(b.id, "Cancelled")} style={{ flex: 1, background: "#FEE2E2", color: "#EF4444", padding: 11, border: 0, borderRadius: 10, fontWeight: 800, cursor: "pointer" }}>{t.cancel}</button>
             </div>
-            <a href={`https://wa.me/${(b.phone || "").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello " + b.name + ", your transfer " + b.pickup + " -> " + b.dropoff + " is " + b.status)}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", marginTop: 10, background: "#25D366", color: "white", padding: 11, borderRadius: 10, textDecoration: "none", fontWeight: 800 }}>{t.wa}</a>
+            <a href={`https://wa.me/${(b.phone || "").replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello " + b.name + ", your SOGGNA transfer " + b.pickup + " -> " + b.dropoff + " is " + b.status)}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", marginTop: 10, background: "#25D366", color: "white", padding: 11, borderRadius: 10, textDecoration: "none", fontWeight: 800 }}>{t.wa}</a>
           </div>
         ))}
         <button onClick={() => { setAuth(false); onBack(); }} style={{ width: "100%", background: "white", padding: 14, border: "1px solid #EEE", borderRadius: 14, fontWeight: 800, cursor: "pointer" }}>{t.logout}</button>
